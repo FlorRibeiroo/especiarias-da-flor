@@ -252,6 +252,27 @@
    "visivel": true
   },
   {
+   "id": "mp-pe-10",
+   "cat": "Marca-páginas",
+   "nome": "Marca-página pernambucano de 10 cm",
+   "foto": "img/mp-pe-10cm.jpg",
+   "contem": true,
+   "selo": "Novidade",
+   "desc": "Marca-página grande, de 10 cm. Em cima, uma sombrinha de frevo bem firme, que fica para fora do livro; o clipe prende na página e o personagem pernambucano fica para dentro, guardando o seu lugar na leitura.",
+   "preco": 20,
+   "modelos": [
+    "La Ursa",
+    "Sombrinha de frevo",
+    "Galo da Madrugada",
+    "Caranguejo",
+    "Boneco de Olinda",
+    "Mandacaru",
+    "Alfaia de maracatu",
+    "Coroa de maracatu"
+   ],
+   "visivel": true
+  },
+  {
    "id": "mp-pe",
    "cat": "Marca-páginas",
    "nome": "Marca-páginas pernambucanos",
