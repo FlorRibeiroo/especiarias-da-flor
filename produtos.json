@@ -1,0 +1,315 @@
+{
+ "produtos": [
+  {
+   "id": "kit-clipes",
+   "cat": "Clipes",
+   "nome": "Clipes pernambucanos com caixinha",
+   "foto": "img/kit-clipes.jpg",
+   "contem": true,
+   "selo": "Mais pedido",
+   "desc": "Clipes marcadores fininhos com personagens do nosso Carnaval, numa caixinha de tampa de correr.",
+   "opcoes": [
+    {
+     "n": "Kit 10 clipes + caixinha",
+     "p": 25
+    }
+   ],
+   "visivel": true
+  },
+  {
+   "id": "porta-recados",
+   "cat": "Mesa",
+   "nome": "Porta-recados",
+   "foto": "img/porta-recados.jpg",
+   "contem": true,
+   "desc": "Personagem com clipe na cabeça para prender fotos e recadinhos, numa base de encaixe.",
+   "opcoes": [
+    {
+     "n": "Porta-recados",
+     "p": 12
+    },
+    {
+     "n": "Porta-recados + 5 clipes",
+     "p": 18
+    },
+    {
+     "n": "Porta-recados + 10 clipes",
+     "p": 22
+    },
+    {
+     "n": "Porta-recados + prendedor de caneta",
+     "p": 18
+    }
+   ],
+   "modelos": [
+    "Sortidos",
+    "La Ursa",
+    "Sombrinha de frevo",
+    "Boneco de Olinda",
+    "Galo da Madrugada",
+    "Caboclo de lança",
+    "Alfaia de maracatu",
+    "Mandacaru",
+    "Coroa de maracatu",
+    "Caranguejo do mangue",
+    "Estandarte"
+   ],
+   "visivel": true
+  },
+  {
+   "id": "prendedor",
+   "cat": "Mesa",
+   "nome": "Prendedor de caneta",
+   "foto": "img/prendedor.jpg",
+   "contem": true,
+   "desc": "Prende a caneta na capa do caderno. Fininho, com personagem pernambucano.",
+   "opcoes": [
+    {
+     "n": "1 prendedor",
+     "p": 8
+    },
+    {
+     "n": "3 prendedores",
+     "p": 20
+    }
+   ],
+   "modelos": [
+    "Sortidos",
+    "La Ursa",
+    "Sombrinha de frevo",
+    "Boneco de Olinda",
+    "Galo da Madrugada",
+    "Caboclo de lança",
+    "Alfaia de maracatu",
+    "Mandacaru",
+    "Coroa de maracatu",
+    "Caranguejo do mangue",
+    "Estandarte"
+   ],
+   "visivel": true
+  },
+  {
+   "id": "mp-gatinho",
+   "cat": "Marca-páginas",
+   "nome": "Marca-página gatinho",
+   "foto": "img/gatinho.jpg",
+   "desc": "Gatinho pendurado na página, com as patinhas na borda do livro.",
+   "preco": 10,
+   "visivel": true
+  },
+  {
+   "id": "mp-espacial",
+   "cat": "Marca-páginas",
+   "nome": "Marca-páginas espaciais",
+   "foto": "img/espacial.jpg",
+   "desc": "Clipe marca-página com lua, cometa, satélite, foguete ou planeta.",
+   "preco": 10,
+   "modelos": [
+    "Lua",
+    "Cometa",
+    "Satélite",
+    "Foguete",
+    "Planeta",
+    "Kit com os 5"
+   ],
+   "visivel": true
+  },
+  {
+   "id": "mp-religiosos",
+   "cat": "Marca-páginas",
+   "nome": "Marca-páginas religiosos",
+   "foto": "img/religiosos.jpg",
+   "contem": true,
+   "desc": "Clipe marca-página para Bíblia e livros de oração, em azul ou preto.",
+   "preco": 10,
+   "modelos": [
+    "ECC",
+    "Espírito Santo",
+    "Sagrada Família",
+    "Nossa Senhora",
+    "Kit com os 4"
+   ],
+   "cores": [
+    "Azul",
+    "Preto"
+   ],
+   "visivel": true
+  },
+  {
+   "id": "mp-snoopy",
+   "cat": "Marca-páginas",
+   "nome": "Marca-páginas Turma do Snoopy",
+   "foto": "img/snoopy.jpg",
+   "contem": true,
+   "desc": "Clipe marca-página com os personagens da turma, em azul. Oito modelos para escolher ou o kit completo.",
+   "preco": 10,
+   "modelos": [
+    "Modelo 01",
+    "Modelo 02",
+    "Modelo 03",
+    "Modelo 04",
+    "Modelo 05",
+    "Modelo 06",
+    "Modelo 07",
+    "Modelo 08",
+    "Kit com os 8"
+   ],
+   "visivel": true
+  },
+  {
+   "id": "mp-stranger",
+   "cat": "Marca-páginas",
+   "nome": "Marca-páginas Stranger Things",
+   "foto": "img/stranger.jpg",
+   "contem": true,
+   "desc": "Clipe marca-página verde com brilho, com os personagens da série. Oito modelos ou o kit completo.",
+   "preco": 10,
+   "modelos": [
+    "Modelo 01",
+    "Modelo 02",
+    "Modelo 03",
+    "Modelo 04",
+    "Modelo 05",
+    "Modelo 06",
+    "Modelo 07",
+    "Modelo 08",
+    "Kit com os 8"
+   ],
+   "visivel": true
+  },
+  {
+   "id": "mp-pe",
+   "cat": "Marca-páginas",
+   "nome": "Marca-páginas pernambucanos",
+   "foto": "img/mp-pe.jpg",
+   "contem": true,
+   "desc": "Marca-páginas de 10 cm em duas cores, com personagens da cultura pernambucana.",
+   "preco": 10,
+   "modelos": [
+    "La Ursa",
+    "Sombrinha de frevo",
+    "Boneco de Olinda",
+    "Galo da Madrugada",
+    "Caboclo de lança",
+    "Alfaia de maracatu",
+    "Mandacaru",
+    "Coroa de maracatu"
+   ],
+   "visivel": true
+  },
+  {
+   "id": "mp-autorais",
+   "cat": "Marca-páginas",
+   "nome": "Marca-páginas autorais",
+   "foto": "img/mp-autorais.jpg",
+   "contem": true,
+   "desc": "Desenhos exclusivos: Sankofa, livro, gatinho leitor, coruja, girassol e inicial com nome.",
+   "preco": 10,
+   "modelos": [
+    "Sombrinha de frevo",
+    "Coração Sankofa",
+    "Livro apaixonado",
+    "Gatinho leitor",
+    "Coruja sábia",
+    "Girassol",
+    "Lua e estrelas",
+    "Inicial com nome (escreva o nome na observação)"
+   ],
+   "visivel": true
+  }
+ ],
+ "chaveiros": [
+  {
+   "nome": "Snoopy",
+   "foto": "img/chaveiros/01.jpg"
+  },
+  {
+   "nome": "Hello Kitty",
+   "foto": "img/chaveiros/02.jpg"
+  },
+  {
+   "nome": "Stitch",
+   "foto": "img/chaveiros/03.jpg"
+  },
+  {
+   "nome": "Patinha amarela",
+   "foto": "img/chaveiros/04.jpg"
+  },
+  {
+   "nome": "Patinha preta e rosé",
+   "foto": "img/chaveiros/05.jpg"
+  },
+  {
+   "nome": "Concha rosé",
+   "foto": "img/chaveiros/06.jpg"
+  },
+  {
+   "nome": "Múmia fofinha",
+   "foto": "img/chaveiros/07.jpg"
+  },
+  {
+   "nome": "Caveirinha branca",
+   "foto": "img/chaveiros/08.jpg"
+  },
+  {
+   "nome": "Caveirinha amarela",
+   "foto": "img/chaveiros/09.jpg"
+  },
+  {
+   "nome": "Caveirinha preta",
+   "foto": "img/chaveiros/10.jpg"
+  },
+  {
+   "nome": "Baby Yoda",
+   "foto": "img/chaveiros/11.jpg"
+  },
+  {
+   "nome": "Darth Vader",
+   "foto": "img/chaveiros/12.jpg"
+  },
+  {
+   "nome": "Stormtrooper",
+   "foto": "img/chaveiros/13.jpg"
+  },
+  {
+   "nome": "Alien",
+   "foto": "img/chaveiros/14.jpg"
+  },
+  {
+   "nome": "Creeper",
+   "foto": "img/chaveiros/15.jpg"
+  },
+  {
+   "nome": "Cogumelo pixel",
+   "foto": "img/chaveiros/16.jpg"
+  },
+  {
+   "nome": "GTA",
+   "foto": "img/chaveiros/17.jpg"
+  },
+  {
+   "nome": "BTS",
+   "foto": "img/chaveiros/18.jpg"
+  },
+  {
+   "nome": "Monster",
+   "foto": "img/chaveiros/19.jpg"
+  },
+  {
+   "nome": "Anilha CrossFit",
+   "foto": "img/chaveiros/20.jpg"
+  },
+  {
+   "nome": "Câmera preta",
+   "foto": "img/chaveiros/21.jpg"
+  },
+  {
+   "nome": "Câmera verde",
+   "foto": "img/chaveiros/22.jpg"
+  }
+ ],
+ "chaveiroPreco": 10,
+ "atacadoQtd": 10,
+ "atacadoPreco": 75,
+ "atualizado": "2026-12-29"
+}

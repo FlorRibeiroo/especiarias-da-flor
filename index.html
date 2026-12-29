@@ -84,6 +84,7 @@ select,input[type=text],input[type=tel],textarea{width:100%;min-height:44px;bord
 .clube{background:var(--tinta);color:var(--creme)}
 .clube .titulo p{color:#e9d6e4}
 .clube .titulo p + p{margin-top:10px}
+.capa .oi-capa{font-family:Fraunces,Georgia,serif;font-style:italic;font-size:26px;color:var(--tinta);margin:8px 0 4px;text-align:left}
 .clube .titulo .oi{font-family:Fraunces,Georgia,serif;font-style:italic;font-size:24px;color:var(--mel);margin-top:10px}
 .clube .titulo p b{color:#fff}
 .clube-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
@@ -217,7 +218,8 @@ legend{font:600 19px Fraunces,serif;margin-bottom:6px}
   <div class="wrap">
     <div>
       <h1>Clube de leitura, escrita <em>e papelaria</em></h1>
-      <p>Seja bem-vinda, que alegria te ver por aqui! 🌸 Este é um cantinho para quem ama livros, palavras e papelaria bonita. Aqui a gente lê junto no clube, escreve um pouquinho a cada semana e cuida da leitura com mimos feitos à mão no Recife, com frevo, La Ursa e muita flor. Fique à vontade, escolha o que te encanta e finalize o pedido pelo WhatsApp, sem cadastro e sem aplicativo.</p>
+      <p class="oi-capa">Oi, tudo bem? Que bom ter você por aqui! 🌸</p>
+      <p>Este é o nosso clube de leitura e escrita: um cantinho acolhedor para quem quer ler mais, escrever sem medo e ter companhia nessa caminhada. A cada dois meses a gente escolhe um livro, lê junto, cada uma no seu ritmo, e se encontra para conversar sobre ele. Você vai adorar fazer parte! E tem também a nossa papelaria, desenhada e impressa em 3D aqui no Recife: escolha o que te encanta e finalize o pedido pelo WhatsApp, sem cadastro e sem aplicativo.</p>
       <div class="chips" style="margin-bottom:26px">
         <span class="chip">Feito no Recife</span>
         <span class="chip">Pix ou cartão</span>
@@ -235,9 +237,7 @@ legend{font:600 19px Fraunces,serif;margin-bottom:6px}
     <div class="titulo">
       <div>
         <h2>Leia, escreva <em>e receba um mimo em casa</em></h2>
-        <p class="oi">Oi, tudo bem? Que bom ter você por aqui! 🌸</p>
-        <p>Este é o nosso clube de leitura e escrita: um cantinho acolhedor para quem quer ler mais, escrever sem medo e ter companhia nessa caminhada. A cada dois meses a gente escolhe um livro, lê junto, cada uma no seu ritmo, e se encontra para conversar sobre ele. Você vai adorar fazer parte!</p>
-        <p>E tem mais: o clube tem um <b>grupinho informativo no WhatsApp</b>, formado a cada ano, onde chegam os avisos do livro do bimestre, as datas dos encontros e as novidades. É um grupo de recados, não de conversa: o bate-papo sobre a leitura fica para os nossos encontros. Entrar no clube, no grupinho e nos encontros é gratuito. Quem assina recebe também o kit surpresa e os convites de escrita do mês.</p>
+        <p>O clube tem um <b>grupinho informativo no WhatsApp</b>, formado a cada ano, onde chegam os avisos do livro do bimestre, as datas dos encontros e as novidades. É um grupo de recados, não de conversa: o bate-papo sobre a leitura fica para os nossos encontros. Entrar no clube, no grupinho e nos encontros é gratuito. Quem assina recebe também o kit surpresa e os convites de escrita do mês.</p>
       </div>
     </div>
     <div class="clube-grid">
@@ -286,7 +286,7 @@ legend{font:600 19px Fraunces,serif;margin-bottom:6px}
         <p>Impressos em 3D e entregues em embalagem holográfica. Toque no + do chaveiro que você quer: ele vai direto para a sacola.</p>
       </div>
     </div>
-    <div class="atacado"><b>Atacado 25% OFF</b><span>R$ 10 cada. Levando 10 ou mais, cada grupo de 10 sai por R$ 75 e pode misturar os modelos. O desconto entra sozinho na sacola.</span></div>
+    <div class="atacado"><b>Atacado 25% OFF</b><span id="atacado-txt">R$ 10 cada. Levando 10 ou mais, cada grupo de 10 sai por R$ 75 e pode misturar os modelos. O desconto entra sozinho na sacola.</span></div>
     <div class="chav-grade" id="chav-grade"></div>
   </div>
 </section>
@@ -389,7 +389,7 @@ const ENTREGA_RECIFE = 20;             // R$ da entrega no Recife
 
 const PERSONAGENS = ['Sortidos','La Ursa','Sombrinha de frevo','Boneco de Olinda','Galo da Madrugada','Caboclo de lança','Alfaia de maracatu','Mandacaru','Coroa de maracatu','Caranguejo do mangue','Estandarte'];
 
-const PRODUTOS = [
+let PRODUTOS = [
   {id:'kit-clipes', cat:'Clipes', nome:'Clipes pernambucanos com caixinha', foto:'img/kit-clipes.jpg', contem:true, selo:'Mais pedido',
    desc:'Clipes marcadores fininhos com personagens do nosso Carnaval, numa caixinha de tampa de correr.',
    opcoes:[{n:'Kit 10 clipes + caixinha', p:25}]},
@@ -422,8 +422,9 @@ const PRODUTOS = [
    modelos:['Sombrinha de frevo','Coração Sankofa','Livro apaixonado','Gatinho leitor','Coruja sábia','Girassol','Lua e estrelas','Inicial com nome (escreva o nome na observação)']},
 ];
 
-const CHAVEIROS = ['Snoopy','Hello Kitty','Stitch','Patinha amarela','Patinha preta e rosé','Concha rosé','Múmia fofinha','Caveirinha branca','Caveirinha amarela','Caveirinha preta','Baby Yoda','Darth Vader','Stormtrooper','Alien','Creeper','Cogumelo pixel','GTA','BTS','Monster','Anilha CrossFit','Câmera preta','Câmera verde'];
-const CHAVEIRO_PRECO = 10, ATACADO_QTD = 10, ATACADO_PRECO = 75;
+let CHAV_FOTOS = [];
+let CHAVEIROS = ['Snoopy','Hello Kitty','Stitch','Patinha amarela','Patinha preta e rosé','Concha rosé','Múmia fofinha','Caveirinha branca','Caveirinha amarela','Caveirinha preta','Baby Yoda','Darth Vader','Stormtrooper','Alien','Creeper','Cogumelo pixel','GTA','BTS','Monster','Anilha CrossFit','Câmera preta','Câmera verde'];
+let CHAVEIRO_PRECO = 10, ATACADO_QTD = 10, ATACADO_PRECO = 75;
 
 const PLANOS = [
   {id:'clube-gratis', nome:'Participar do clube', valor:0, txt:'Grátis', itens:['Grupo informativo do clube no WhatsApp','Indicação do livro do bimestre (o livro não está incluso)','Encontro (meet ou live) a cada 2 meses'], botao:'Quero participar'},
@@ -452,7 +453,7 @@ flor($('logo-mini'), '#FFF6EC', '#FF3D7F', '#FFB000');
 flor($('logo-grande'), '#FFF6EC', '#FF3D7F', '#FFB000');
 
 /* vitrine */
-const cats = ['Tudo', ...new Set(PRODUTOS.map(p => p.cat))];
+let cats = ['Tudo', ...new Set(PRODUTOS.map(p => p.cat))];
 let filtro = 'Tudo';
 function desenharFiltros() {
   $('filtros').innerHTML = cats.map(c => `<button type="button" data-cat="${esc(c)}" aria-pressed="${c === filtro}">${esc(c)}</button>`).join('');
@@ -524,11 +525,12 @@ $('planos').addEventListener('click', e => {
 
 /* chaveiros: um card por modelo, com foto */
 const chavChave = n => 'chav|' + String(n).padStart(2, '0');
+const chavFoto = k => CHAV_FOTOS[k] || 'img/chaveiros/' + String(k + 1).padStart(2, '0') + '.jpg';
 function desenharChaveiros() {
   $('chav-grade').innerHTML = CHAVEIROS.map((nome, k) => {
     const num = String(k + 1).padStart(2, '0'), it = sacola.find(i => i.chave === chavChave(k + 1)), q = it ? it.qtd : 0;
     return `<article class="chav${q ? ' tem' : ''}">
-      <img src="img/chaveiros/${num}.jpg" alt="Chaveiro ${esc(nome)}" loading="lazy">
+      <img src="${esc(chavFoto(k))}" alt="Chaveiro ${esc(nome)}" loading="lazy">
       <div class="ci"><h3>${num} · ${esc(nome)}</h3>
         <div class="ctl"><button type="button" data-cmenos="${k}" aria-label="Tirar um ${esc(nome)}" ${q ? '' : 'disabled'}>−</button>
         <span aria-live="polite">${q ? q : '<small>' + brl(CHAVEIRO_PRECO) + '</small>'}</span>
@@ -541,7 +543,7 @@ $('chav-grade').addEventListener('click', e => {
   const k = +(b.dataset.cmais ?? b.dataset.cmenos), ch = chavChave(k + 1), it = sacola.find(i => i.chave === ch);
   if (b.dataset.cmais !== undefined) {
     if (it) { it.qtd = Math.min(99, it.qtd + 1); guardar(); desenharSacola(); aviso('Mais um ' + CHAVEIROS[k] + ' na sacola'); }
-    else adicionar({chave: ch, nome: 'Chaveiro ' + CHAVEIROS[k], det: 'Modelo ' + String(k + 1).padStart(2, '0'), preco: CHAVEIRO_PRECO, foto: 'img/chaveiros/' + String(k + 1).padStart(2, '0') + '.jpg', qtd: 1});
+    else adicionar({chave: ch, nome: 'Chaveiro ' + CHAVEIROS[k], det: 'Modelo ' + String(k + 1).padStart(2, '0'), preco: CHAVEIRO_PRECO, foto: chavFoto(k), qtd: 1});
   } else if (it) {
     it.qtd -= 1; if (it.qtd <= 0) sacola.splice(sacola.indexOf(it), 1);
     guardar(); desenharSacola();
@@ -634,6 +636,25 @@ $('fundo').addEventListener('click', fechar);
 addEventListener('keydown', e => { if (e.key === 'Escape') fechar(); });
 
 desenharFiltros(); desenharGrade(); desenharSacola();
+/* produtos editados no painel: o arquivo produtos.json substitui as listas acima */
+fetch('produtos.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : null).then(d => {
+  if (!d) return;
+  if (Array.isArray(d.produtos) && d.produtos.length) {
+    PRODUTOS = d.produtos.filter(p => p && p.nome && p.visivel !== false);
+    cats = ['Tudo', ...new Set(PRODUTOS.map(p => p.cat).filter(Boolean))];
+    if (!cats.includes(filtro)) filtro = 'Tudo';
+  }
+  if (Array.isArray(d.chaveiros) && d.chaveiros.length) {
+    const ch = d.chaveiros.filter(c => c && c.nome && c.visivel !== false);
+    CHAVEIROS = ch.map(c => c.nome); CHAV_FOTOS = ch.map(c => c.foto || '');
+  }
+  if (d.chaveiroPreco > 0) CHAVEIRO_PRECO = +d.chaveiroPreco;
+  if (d.atacadoQtd > 0) ATACADO_QTD = +d.atacadoQtd;
+  if (d.atacadoPreco > 0) ATACADO_PRECO = +d.atacadoPreco;
+  const at = $('atacado-txt');
+  if (at) at.textContent = `${brl(CHAVEIRO_PRECO)} cada. Levando ${ATACADO_QTD} ou mais, cada grupo de ${ATACADO_QTD} sai por ${brl(ATACADO_PRECO)} e pode misturar os modelos. O desconto entra sozinho na sacola.`;
+  desenharFiltros(); desenharGrade(); desenharSacola();
+}).catch(() => {});
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
