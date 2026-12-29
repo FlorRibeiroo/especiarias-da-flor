@@ -1017,7 +1017,7 @@ fetch('produtos.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : null).th
 <script>
 /* cadastro e área das assinantes. Os dados vão para a planilha privada (veja cadastro/README.md) */
 (function () {
-  const CADASTRO_URL = '';   // endereço do Apps Script, termina em /exec. Vazio = "abre em breve"
+  const CADASTRO_URL = 'https://script.google.com/macros/s/AKfycbyr7m2LmIvziMiaypdn6oClNH1zcG6c9rrh97qqNpqRp_9iGWWUjNg7ITzfHBZ4VSG2/exec';   // endereço do Apps Script, termina em /exec. Vazio = "abre em breve"
   const $ = i => document.getElementById(i);
   $('assin-breve').hidden = !!CADASTRO_URL; $('assin-porta').hidden = !CADASTRO_URL;
   if (!CADASTRO_URL) { $('assin-intro').hidden = true; return; }
