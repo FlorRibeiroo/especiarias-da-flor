@@ -89,6 +89,30 @@
    "visivel": true
   },
   {
+   "id": "tag-nome",
+   "cat": "Chaveiros",
+   "nome": "Chaveiro tag com nome",
+   "foto": "img/tag-nome.jpg",
+   "contem": true,
+   "selo": "Novidade",
+   "desc": "Tag com o nome em relevo para pendurar na bolsa ou na mochila e identificar as coisas da criança. Também tem a versão com anel para encaixar no lápis. Escreva o nome na observação do pedido.",
+   "opcoes": [
+    {
+     "n": "Chaveiro para bolsa ou mochila",
+     "p": 12
+    },
+    {
+     "n": "Tag para encaixar no lápis",
+     "p": 12
+    }
+   ],
+   "modelos": [
+    "Coraçãozinho",
+    "Florzinha"
+   ],
+   "visivel": true
+  },
+  {
    "id": "regua",
    "cat": "Réguas",
    "nome": "Régua de 15 cm com nome",

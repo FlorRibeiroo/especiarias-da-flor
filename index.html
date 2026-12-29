@@ -221,7 +221,7 @@ legend{font:600 19px Fraunces,serif;margin-bottom:6px}
     <div>
       <h1>Clube de leitura, escrita <em>e papelaria</em></h1>
       <p class="oi-capa">Oi, tudo bem? Que bom ter você por aqui! 🌸</p>
-      <p>Este é o nosso clube de leitura e escrita: um cantinho acolhedor para quem quer ler mais, escrever sem medo e ter companhia nessa caminhada. A cada dois meses a gente escolhe um livro, lê junto, cada uma no seu ritmo, e se encontra para conversar sobre ele. Você vai adorar fazer parte! E tem também a nossa papelaria, desenhada e impressa em 3D aqui no Recife: escolha o que te encanta e finalize o pedido pelo WhatsApp, sem cadastro e sem aplicativo.</p>
+      <p>Este é o nosso clube de leitura e escrita: um cantinho acolhedor para quem quer ler mais, escrever sem medo e ter companhia nessa caminhada. A cada dois meses a gente escolhe um livro, lê junto, cada uma no seu ritmo, e se encontra para conversar sobre ele. Você vai adorar fazer parte! E tem também a nossa papelaria, com muitos itens desenhados e impressos em 3D aqui no Recife pela Leflor3D Presentes, a nossa loja de impressão 3D: escolha o que te encanta e finalize o pedido pelo WhatsApp, sem cadastro e sem aplicativo.</p>
       <div class="chips" style="margin-bottom:26px">
         <span class="chip">Feito no Recife</span>
         <span class="chip">Pix ou cartão</span>
@@ -329,7 +329,7 @@ legend{font:600 19px Fraunces,serif;margin-bottom:6px}
   <div class="wrap">
     <div>
       <p style="font:600 22px Fraunces,serif">Especiarias da Flor</p>
-      <p>Clube de leitura, escrita e papelaria · peças feitas pela Leflor3D Presentes</p>
+      <p>Clube de leitura, escrita e papelaria · peças em 3D produzidas pela Leflor3D Presentes, a nossa loja de impressão 3D</p>
     </div>
     <div>
       <p>WhatsApp: <a id="whats-rodape" href="#">(81) 99819-7366</a></p>
@@ -402,6 +402,10 @@ let PRODUTOS = [
   {id:'prendedor', cat:'Mesa', nome:'Prendedor de caneta', foto:'img/prendedor.jpg', contem:true,
    desc:'Prende a caneta na capa do caderno. Fininho, com personagem pernambucano.',
    opcoes:[{n:'1 prendedor', p:8},{n:'3 prendedores', p:20}], modelos:PERSONAGENS},
+  {id:'tag-nome', cat:'Chaveiros', nome:'Chaveiro tag com nome', foto:'img/tag-nome.jpg', contem:true, selo:'Novidade',
+   desc:'Tag com o nome em relevo para pendurar na bolsa ou na mochila e identificar as coisas da criança. Também tem a versão com anel para encaixar no lápis. Escreva o nome na observação do pedido.',
+   opcoes:[{n:'Chaveiro para bolsa ou mochila', p:12},{n:'Tag para encaixar no lápis', p:12}],
+   modelos:['Coraçãozinho','Florzinha']},
   {id:'regua', cat:'Réguas', nome:'Régua de 15 cm com nome', foto:'img/regua.jpg', contem:true, selo:'Novidade',
    desc:'Régua com o seu nome em relevo e um personagem pernambucano. Escreva o nome na observação do pedido.',
    preco:15,
@@ -489,7 +493,7 @@ function desenharGrade() {
       <div class="info">
         <h3>${esc(p.nome)}</h3>
         <p>${esc(p.desc)}</p>
-        <div id="preco-${p.id}">${v === null ? '<span class="consulta">Preço sob consulta</span>' : `<span class="preco">${p.opcoes && p.opcoes.length > 1 ? '<small>a partir de </small>' : ''}${brl(p.opcoes ? Math.min(...p.opcoes.map(o => o.p)) : v)}</span>`}</div>
+        <div id="preco-${p.id}">${v === null ? '<span class="consulta">Preço sob consulta</span>' : `<span class="preco">${p.opcoes && new Set(p.opcoes.map(o => o.p)).size > 1 ? '<small>a partir de </small>' : ''}${brl(p.opcoes ? Math.min(...p.opcoes.map(o => o.p)) : v)}</span>`}</div>
         ${p.opcoes ? sel('Opção', 'op', p.opcoes) : ''}
         ${p.modelos ? sel('Modelo', 'mod', p.modelos) : ''}
         ${p.cores ? sel('Cor', 'cor', p.cores) : ''}
