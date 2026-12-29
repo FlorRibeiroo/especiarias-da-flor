@@ -175,10 +175,11 @@
       "id": "mp-espacial",
       "cat": "Marca-páginas",
       "nome": "Kit marca-páginas espaciais",
-      "foto": "img/espacial.jpg",
+      "foto": "img/espacial-kit.jpg",
       "desc": "Kit com os 5 clipes marca-página: lua, cometa, satélite, foguete e planeta. Vendido só o kit completo, sem unidades avulsas.",
       "preco": 10,
-      "visivel": true
+      "visivel": true,
+      "contem": true
     },
     {
       "id": "mp-religiosos",
