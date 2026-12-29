@@ -201,7 +201,7 @@ legend{font:600 19px Fraunces,serif;margin-bottom:6px}
     <div class="titulo">
       <div>
         <h2>Leia, escreva <em>e receba um mimo em casa</em></h2>
-        <p>A entrada no clube é gratuita. Quem quiser, assina e recebe o kit de papelaria de cada leitura, com chá ou cheirinho para criar o seu cantinho.</p>
+        <p>A entrada no clube é gratuita. Quem quiser, assina e recebe, a cada 2 meses, um kit com 5 itens surpresa ligados à leitura do bimestre.</p>
       </div>
     </div>
     <div class="clube-grid">
@@ -211,7 +211,8 @@ legend{font:600 19px Fraunces,serif;margin-bottom:6px}
           <li><span class="ic"><svg viewBox="0 0 64 64"><rect x="8" y="16" width="36" height="32" rx="6"/><path d="M44 28l12-8v24l-12-8z"/></svg></span><div><b>Meet ou live a cada 2 meses</b>Um encontro para conversar sobre a leitura do bimestre.</div></li>
           <li><span class="ic"><svg viewBox="0 0 64 64"><path d="M44 8l12 12-30 30-14 2 2-14z"/></svg></span><div><b>1 convite de escrita por mês</b>Com temas semanais para escrever um pouquinho de cada vez.</div></li>
         </ul>
-        <h3 class="kit-tit">O que vem no kit</h3>
+        <h3 class="kit-tit">O que pode vir no kit</h3>
+        <p class="kit" style="color:inherit;margin:0 0 14px"><b>5 itens surpresa a cada 2 meses</b>, escolhidos para combinar com a leitura do bimestre. Os itens variam de um kit para outro; abaixo estão alguns exemplos do que pode chegar.</p>
         <ul class="kit-grid">
           <li><svg viewBox="0 0 64 64"><rect x="14" y="8" width="38" height="48" rx="4"/><line x1="22" y1="8" x2="22" y2="56"/><line x1="28" y1="22" x2="44" y2="22"/><line x1="28" y1="30" x2="44" y2="30"/></svg>Caderninho de anotações</li>
           <li><svg viewBox="0 0 64 64"><path d="M20 8h24v48L32 46 20 56z"/></svg>Marca-páginas personalizados</li>
@@ -220,7 +221,7 @@ legend{font:600 19px Fraunces,serif;margin-bottom:6px}
           <li><svg viewBox="0 0 64 64"><path d="M46 8l10 10-32 32-14 4 4-14z"/><line x1="40" y1="14" x2="50" y2="24"/></svg>Caneta</li>
           <li><svg viewBox="0 0 64 64"><path d="M12 26h32v14a16 16 0 0 1-32 0z"/><path d="M44 30h4a6 6 0 0 1 0 12h-5"/><path d="M22 18c0-5 6-5 6-10M32 18c0-5 6-5 6-10"/></svg>Saquinho de chá ou um cheirinho para o ambiente</li>
         </ul>
-        <p class="kit">Um kit novo a cada leitura, pensado para o livro do bimestre.</p>
+        <p class="kit">Cada kit é uma surpresa: 5 itens que mudam a cada leitura e conversam com o livro do bimestre.</p>
       </div>
       <div class="planos" id="planos"></div>
     </div>
@@ -363,8 +364,8 @@ const PRODUTOS = [
 
 const PLANOS = [
   {id:'clube-gratis', nome:'Participar do clube', valor:0, txt:'Grátis', itens:['Leitura bimestral','Meet ou live do bimestre','Convites de escrita do mês'], botao:'Quero participar'},
-  {id:'clube-avulso', nome:'Kit avulso', valor:49.90, txt:'R$ 49,90', sub:' por kit', itens:['Tudo do clube','Kit de papelaria da leitura','Entrega no Recife: R$ 20'], botao:'Pôr na sacola'},
-  {id:'clube-anual', nome:'Assinatura anual', valor:359, txt:'R$ 359', sub:' por 6 kits', itens:['Tudo do clube','6 kits: um a cada 2 meses','Entrega grátis no Recife','Fora do Recife: frete cotado'], botao:'Assinar o ano todo', destaque:true, economia:'Economize R$ 60,40 no Recife'},
+  {id:'clube-avulso', nome:'Kit avulso', valor:49.90, txt:'R$ 49,90', sub:' por kit', itens:['Tudo do clube','1 kit com 5 itens surpresa','Entrega no Recife: R$ 20'], botao:'Pôr na sacola'},
+  {id:'clube-anual', nome:'Assinatura anual', valor:359, txt:'R$ 359', sub:' por 6 kits', itens:['Tudo do clube','6 kits surpresa, 5 itens cada, um a cada 2 meses','Entrega grátis no Recife','Fora do Recife: frete cotado'], botao:'Assinar o ano todo', destaque:true, economia:'Economize R$ 60,40 no Recife'},
 ];
 /* ===================================================================== */
 
@@ -453,7 +454,7 @@ $('planos').addEventListener('click', e => {
   const p = PLANOS.find(x => x.id === b.dataset.plano);
   if (sacola.some(i => i.chave.startsWith('clube-')) && p.id !== 'clube-gratis') sacola = sacola.filter(i => !i.chave.startsWith('clube-'));
   if (p.id === 'clube-gratis' && sacola.some(i => i.chave.startsWith('clube-'))) { aviso('Você já tem o clube na sacola'); abrir(); return; }
-  adicionar({chave: p.id, nome: 'Clube: ' + p.nome, det: p.id === 'clube-gratis' ? 'Inscrição gratuita' : (p.id === 'clube-anual' ? '6 kits, um a cada 2 meses' : '1 kit da leitura do bimestre'), preco: p.valor, foto: 'img/flor.jpg', qtd: 1, unico: true});
+  adicionar({chave: p.id, nome: 'Clube: ' + p.nome, det: p.id === 'clube-gratis' ? 'Inscrição gratuita' : (p.id === 'clube-anual' ? '6 kits surpresa (5 itens cada), um a cada 2 meses' : '1 kit surpresa (5 itens) da leitura do bimestre'), preco: p.valor, foto: 'img/flor.jpg', qtd: 1, unico: true});
   abrir();
 });
 
