@@ -14,7 +14,17 @@
           "p": 25
         }
       ],
-      "visivel": true
+      "visivel": true,
+      "cores": [
+        "Azul",
+        "Amarelo",
+        "Preto",
+        "Branco",
+        "Verde silk",
+        "Rosé silk",
+        "Rosa claro",
+        "Marrom"
+      ]
     },
     {
       "id": "porta-recados",
@@ -54,7 +64,17 @@
         "Caranguejo do mangue",
         "Estandarte"
       ],
-      "visivel": true
+      "visivel": true,
+      "cores": [
+        "Azul",
+        "Amarelo",
+        "Preto",
+        "Branco",
+        "Verde silk",
+        "Rosé silk",
+        "Rosa claro",
+        "Marrom"
+      ]
     },
     {
       "id": "prendedor",
@@ -86,7 +106,17 @@
         "Caranguejo do mangue",
         "Estandarte"
       ],
-      "visivel": true
+      "visivel": true,
+      "cores": [
+        "Azul",
+        "Amarelo",
+        "Preto",
+        "Branco",
+        "Verde silk",
+        "Rosé silk",
+        "Rosa claro",
+        "Marrom"
+      ]
     },
     {
       "id": "tag-nome",
@@ -110,7 +140,17 @@
         "Coraçãozinho",
         "Flor da nossa marca"
       ],
-      "visivel": true
+      "visivel": true,
+      "cores": [
+        "Azul",
+        "Amarelo",
+        "Preto",
+        "Branco",
+        "Verde silk",
+        "Rosé silk",
+        "Rosa claro",
+        "Marrom"
+      ]
     },
     {
       "id": "tag-mala",
@@ -125,7 +165,17 @@
         "Flor da nossa marca",
         "Coraçãozinho"
       ],
-      "visivel": true
+      "visivel": true,
+      "cores": [
+        "Azul",
+        "Amarelo",
+        "Preto",
+        "Branco",
+        "Verde silk",
+        "Rosé silk",
+        "Rosa claro",
+        "Marrom"
+      ]
     },
     {
       "id": "regua",
@@ -143,7 +193,17 @@
         "Mandacaru"
       ],
       "visivel": true,
-      "preco": 15
+      "preco": 15,
+      "cores": [
+        "Azul",
+        "Amarelo",
+        "Preto",
+        "Branco",
+        "Verde silk",
+        "Rosé silk",
+        "Rosa claro",
+        "Marrom"
+      ]
     },
     {
       "id": "apoio-livro",
@@ -160,7 +220,17 @@
         "Flor",
         "Arco com nome"
       ],
-      "visivel": true
+      "visivel": true,
+      "cores": [
+        "Azul",
+        "Amarelo",
+        "Preto",
+        "Branco",
+        "Verde silk",
+        "Rosé silk",
+        "Rosa claro",
+        "Marrom"
+      ]
     },
     {
       "id": "mp-gatinho",
@@ -169,7 +239,17 @@
       "foto": "img/gatinho.jpg",
       "desc": "Gatinho pendurado na página, com as patinhas na borda do livro.",
       "preco": 10,
-      "visivel": true
+      "visivel": true,
+      "cores": [
+        "Azul",
+        "Amarelo",
+        "Preto",
+        "Branco",
+        "Verde silk",
+        "Rosé silk",
+        "Rosa claro",
+        "Marrom"
+      ]
     },
     {
       "id": "mp10-la-ursa",
@@ -179,7 +259,17 @@
       "contem": true,
       "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo em sombrinha de frevo, duas cores.",
       "preco": 15,
-      "visivel": true
+      "visivel": true,
+      "cores": [
+        "Azul",
+        "Amarelo",
+        "Preto",
+        "Branco",
+        "Verde silk",
+        "Rosé silk",
+        "Rosa claro",
+        "Marrom"
+      ]
     },
     {
       "id": "mp10-sombrinha",
@@ -189,7 +279,17 @@
       "contem": true,
       "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo em sombrinha de frevo, duas cores.",
       "preco": 15,
-      "visivel": true
+      "visivel": true,
+      "cores": [
+        "Azul",
+        "Amarelo",
+        "Preto",
+        "Branco",
+        "Verde silk",
+        "Rosé silk",
+        "Rosa claro",
+        "Marrom"
+      ]
     },
     {
       "id": "mp10-galo",
@@ -199,7 +299,17 @@
       "contem": true,
       "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo em sombrinha de frevo, duas cores.",
       "preco": 15,
-      "visivel": true
+      "visivel": true,
+      "cores": [
+        "Azul",
+        "Amarelo",
+        "Preto",
+        "Branco",
+        "Verde silk",
+        "Rosé silk",
+        "Rosa claro",
+        "Marrom"
+      ]
     },
     {
       "id": "mp10-caranguejo",
@@ -209,7 +319,17 @@
       "contem": true,
       "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo em sombrinha de frevo, duas cores.",
       "preco": 15,
-      "visivel": true
+      "visivel": true,
+      "cores": [
+        "Azul",
+        "Amarelo",
+        "Preto",
+        "Branco",
+        "Verde silk",
+        "Rosé silk",
+        "Rosa claro",
+        "Marrom"
+      ]
     },
     {
       "id": "mp10-boneco",
@@ -219,7 +339,17 @@
       "contem": true,
       "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo em sombrinha de frevo, duas cores.",
       "preco": 15,
-      "visivel": true
+      "visivel": true,
+      "cores": [
+        "Azul",
+        "Amarelo",
+        "Preto",
+        "Branco",
+        "Verde silk",
+        "Rosé silk",
+        "Rosa claro",
+        "Marrom"
+      ]
     },
     {
       "id": "mp10-mandacaru",
@@ -229,7 +359,17 @@
       "contem": true,
       "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo em sombrinha de frevo, duas cores.",
       "preco": 15,
-      "visivel": true
+      "visivel": true,
+      "cores": [
+        "Azul",
+        "Amarelo",
+        "Preto",
+        "Branco",
+        "Verde silk",
+        "Rosé silk",
+        "Rosa claro",
+        "Marrom"
+      ]
     },
     {
       "id": "mp10-alfaia",
@@ -239,7 +379,17 @@
       "contem": true,
       "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo em sombrinha de frevo, duas cores.",
       "preco": 15,
-      "visivel": true
+      "visivel": true,
+      "cores": [
+        "Azul",
+        "Amarelo",
+        "Preto",
+        "Branco",
+        "Verde silk",
+        "Rosé silk",
+        "Rosa claro",
+        "Marrom"
+      ]
     },
     {
       "id": "mp10-coroa",
@@ -249,7 +399,17 @@
       "contem": true,
       "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo em sombrinha de frevo, duas cores.",
       "preco": 15,
-      "visivel": true
+      "visivel": true,
+      "cores": [
+        "Azul",
+        "Amarelo",
+        "Preto",
+        "Branco",
+        "Verde silk",
+        "Rosé silk",
+        "Rosa claro",
+        "Marrom"
+      ]
     },
     {
       "id": "aut-sombrinha",
@@ -259,7 +419,17 @@
       "contem": true,
       "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Desenho autoral da sombrinha, duas cores.",
       "preco": 15,
-      "visivel": true
+      "visivel": true,
+      "cores": [
+        "Azul",
+        "Amarelo",
+        "Preto",
+        "Branco",
+        "Verde silk",
+        "Rosé silk",
+        "Rosa claro",
+        "Marrom"
+      ]
     },
     {
       "id": "aut-sankofa",
@@ -269,7 +439,17 @@
       "contem": true,
       "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo em sombrinha de frevo, duas cores.",
       "preco": 15,
-      "visivel": true
+      "visivel": true,
+      "cores": [
+        "Azul",
+        "Amarelo",
+        "Preto",
+        "Branco",
+        "Verde silk",
+        "Rosé silk",
+        "Rosa claro",
+        "Marrom"
+      ]
     },
     {
       "id": "aut-livro",
@@ -279,7 +459,17 @@
       "contem": true,
       "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo em sombrinha de frevo, duas cores.",
       "preco": 15,
-      "visivel": true
+      "visivel": true,
+      "cores": [
+        "Azul",
+        "Amarelo",
+        "Preto",
+        "Branco",
+        "Verde silk",
+        "Rosé silk",
+        "Rosa claro",
+        "Marrom"
+      ]
     },
     {
       "id": "aut-gatinho",
@@ -289,7 +479,17 @@
       "contem": true,
       "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo em sombrinha de frevo, duas cores.",
       "preco": 15,
-      "visivel": true
+      "visivel": true,
+      "cores": [
+        "Azul",
+        "Amarelo",
+        "Preto",
+        "Branco",
+        "Verde silk",
+        "Rosé silk",
+        "Rosa claro",
+        "Marrom"
+      ]
     },
     {
       "id": "aut-coruja",
@@ -299,7 +499,17 @@
       "contem": true,
       "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo em sombrinha de frevo, duas cores.",
       "preco": 15,
-      "visivel": true
+      "visivel": true,
+      "cores": [
+        "Azul",
+        "Amarelo",
+        "Preto",
+        "Branco",
+        "Verde silk",
+        "Rosé silk",
+        "Rosa claro",
+        "Marrom"
+      ]
     },
     {
       "id": "aut-girassol",
@@ -309,7 +519,17 @@
       "contem": true,
       "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo em sombrinha de frevo, duas cores.",
       "preco": 15,
-      "visivel": true
+      "visivel": true,
+      "cores": [
+        "Azul",
+        "Amarelo",
+        "Preto",
+        "Branco",
+        "Verde silk",
+        "Rosé silk",
+        "Rosa claro",
+        "Marrom"
+      ]
     },
     {
       "id": "aut-lua",
@@ -319,7 +539,17 @@
       "contem": true,
       "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo em sombrinha de frevo, duas cores.",
       "preco": 15,
-      "visivel": true
+      "visivel": true,
+      "cores": [
+        "Azul",
+        "Amarelo",
+        "Preto",
+        "Branco",
+        "Verde silk",
+        "Rosé silk",
+        "Rosa claro",
+        "Marrom"
+      ]
     },
     {
       "id": "aut-sinos",
@@ -329,7 +559,17 @@
       "contem": true,
       "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo em sombrinha de frevo, duas cores.",
       "preco": 15,
-      "visivel": true
+      "visivel": true,
+      "cores": [
+        "Azul",
+        "Amarelo",
+        "Preto",
+        "Branco",
+        "Verde silk",
+        "Rosé silk",
+        "Rosa claro",
+        "Marrom"
+      ]
     },
     {
       "id": "aut-bengala",
@@ -339,7 +579,17 @@
       "contem": true,
       "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo em sombrinha de frevo, duas cores.",
       "preco": 15,
-      "visivel": true
+      "visivel": true,
+      "cores": [
+        "Azul",
+        "Amarelo",
+        "Preto",
+        "Branco",
+        "Verde silk",
+        "Rosé silk",
+        "Rosa claro",
+        "Marrom"
+      ]
     },
     {
       "id": "aut-inicial",
@@ -349,7 +599,17 @@
       "contem": true,
       "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo em sombrinha de frevo, duas cores. Escreva a letra na observação do pedido.",
       "preco": 15,
-      "visivel": true
+      "visivel": true,
+      "cores": [
+        "Azul",
+        "Amarelo",
+        "Preto",
+        "Branco",
+        "Verde silk",
+        "Rosé silk",
+        "Rosa claro",
+        "Marrom"
+      ]
     },
     {
       "id": "esp-lua",
