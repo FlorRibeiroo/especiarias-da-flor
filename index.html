@@ -100,6 +100,11 @@ select,input[type=text],input[type=tel],textarea{width:100%;min-height:44px;bord
 .plano.destaque .valor{color:var(--tinta)}
 .plano ul{margin:0;padding-left:18px}
 .plano .cta{align-self:flex-start;margin-top:6px}
+.frete-plano{margin:4px 0 0;font-size:14px;line-height:1.5;background:rgba(255,255,255,.55);border-radius:12px;padding:10px 12px;text-align:justify}
+.frete-plano a{color:var(--vinho);font-weight:700}
+.plano.destaque .frete-plano{background:rgba(255,255,255,.4)}
+.plano .gratis-nota{font-size:13px;color:#7a6580;margin:0}
+.ritmo .so-assin{display:inline-block;margin-left:6px;background:var(--mel);color:var(--tinta);font:700 11px "DM Sans";letter-spacing:.03em;text-transform:uppercase;border-radius:99px;padding:2px 8px;vertical-align:middle}
 
 /* como comprar */
 .passos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;counter-reset:p;padding:0;margin:0;list-style:none}
@@ -209,7 +214,7 @@ legend{font:600 19px Fraunces,serif;margin-bottom:6px}
     <div class="titulo">
       <div>
         <h2>Leia, escreva <em>e receba um mimo em casa</em></h2>
-        <p>A entrada no clube é gratuita. Quem quiser, assina e recebe, a cada 2 meses, um kit com 5 itens surpresa ligados à leitura do bimestre.</p>
+        <p>Participar do clube e dos encontros bimestrais é gratuito. Quem assina ganha muito mais: o kit surpresa com 5 itens ligados à leitura, os convites de escrita de todo mês e um cuidado especial a cada bimestre.</p>
       </div>
     </div>
     <div class="clube-grid">
@@ -217,9 +222,9 @@ legend{font:600 19px Fraunces,serif;margin-bottom:6px}
         <ul class="ritmo">
           <li><span class="ic"><svg viewBox="0 0 64 64"><path d="M8 14c8-4 16-4 24 2v38c-8-6-16-6-24-2z"/><path d="M56 14c-8-4-16-4-24 2v38c8-6 16-6 24-2z"/></svg></span><div><b>1 leitura a cada 2 meses</b>Um livro escolhido para lermos juntas, no nosso ritmo.</div></li>
           <li><span class="ic"><svg viewBox="0 0 64 64"><rect x="8" y="16" width="36" height="32" rx="6"/><path d="M44 28l12-8v24l-12-8z"/></svg></span><div><b>Meet ou live a cada 2 meses</b>Um encontro para conversar sobre a leitura do bimestre.</div></li>
-          <li><span class="ic"><svg viewBox="0 0 64 64"><path d="M44 8l12 12-30 30-14 2 2-14z"/></svg></span><div><b>1 convite de escrita por mês</b>Com temas semanais para escrever um pouquinho de cada vez.</div></li>
+          <li><span class="ic"><svg viewBox="0 0 64 64"><path d="M44 8l12 12-30 30-14 2 2-14z"/></svg></span><div><b>1 convite de escrita por mês <span class="so-assin">Assinantes</span></b>Com temas semanais para escrever um pouquinho de cada vez.</div></li>
         </ul>
-        <h3 class="kit-tit">O que pode vir no kit</h3>
+        <h3 class="kit-tit">O que pode vir no kit <span class="so-assin" style="font-size:12px;vertical-align:middle;display:inline-block;background:var(--mel);color:var(--tinta);border-radius:99px;padding:3px 10px;font-family:'DM Sans';font-weight:700;text-transform:uppercase">Assinantes</span></h3>
         <p class="kit" style="color:inherit;margin:0 0 14px"><b>5 itens surpresa a cada 2 meses</b>, escolhidos para combinar com a leitura do bimestre. Os itens variam de um kit para outro; abaixo estão alguns exemplos do que pode chegar.</p>
         <ul class="kit-grid">
           <li><svg viewBox="0 0 64 64"><rect x="14" y="8" width="38" height="48" rx="4"/><line x1="22" y1="8" x2="22" y2="56"/><line x1="28" y1="22" x2="44" y2="22"/><line x1="28" y1="30" x2="44" y2="30"/></svg>Caderninho de anotações</li>
@@ -386,9 +391,9 @@ const PRODUTOS = [
 ];
 
 const PLANOS = [
-  {id:'clube-gratis', nome:'Participar do clube', valor:0, txt:'Grátis', itens:['Leitura bimestral','Meet ou live do bimestre','Convites de escrita do mês'], botao:'Quero participar'},
-  {id:'clube-avulso', nome:'Kit avulso', valor:49.90, txt:'R$ 49,90', sub:' por kit', itens:['Tudo do clube','1 kit com 5 itens surpresa','Entrega no Recife: R$ 20'], botao:'Pôr na sacola'},
-  {id:'clube-anual', nome:'Assinatura anual', valor:359, txt:'R$ 359', sub:' por 6 kits', itens:['Tudo do clube','6 kits surpresa, 5 itens cada, um a cada 2 meses','Entrega grátis no Recife','Fora do Recife: frete cotado'], botao:'Assinar o ano todo', destaque:true, economia:'Economize R$ 60,40 no Recife'},
+  {id:'clube-gratis', nome:'Participar do clube', valor:0, txt:'Grátis', itens:['Entrar na comunidade do clube','Livro do bimestre indicado','Encontro (meet ou live) a cada 2 meses'], botao:'Quero participar'},
+  {id:'clube-avulso', nome:'Assinatura do bimestre', valor:49.90, txt:'R$ 49,90', sub:' por bimestre', itens:['Tudo do plano grátis','Kit surpresa com 5 itens ligados à leitura','Convites de escrita mensais, com temas semanais','Entrega no Recife: R$ 20'], botao:'Assinar este bimestre', frete:true},
+  {id:'clube-anual', nome:'Assinatura anual', valor:359, txt:'R$ 359', sub:' por 1 ano (6 kits)', selo:'Mais vantajosa', itens:['Tudo do plano grátis','6 kits surpresa, com 5 itens cada, um a cada 2 meses','Convites de escrita o ano inteiro, com temas semanais','Entrega grátis no Recife','Cada kit sai por R$ 59,83 com entrega, contra R$ 69,90 no bimestre'], botao:'Assinar o ano todo', destaque:true, economia:'Economize R$ 60,40 no Recife', frete:true},
 ];
 /* ===================================================================== */
 
@@ -470,6 +475,7 @@ $('planos').innerHTML = PLANOS.map(p => `<div class="plano${p.destaque ? ' desta
   <h3>${esc(p.nome)}</h3>
   <div class="valor">${esc(p.txt)}<small>${esc(p.sub || '')}</small></div>
   <ul>${p.itens.map(i => `<li>${esc(i)}</li>`).join('')}</ul>
+  ${p.frete ? `<p class="frete-plano">Fora do Recife: enviamos pelos Correios. <a href="https://www.correios.com.br/enviar/precos-e-prazos" target="_blank" rel="noopener">Calcule o frete aqui</a> com o CEP de origem <b>52030-172</b>.</p>` : ''}
   <button type="button" class="cta ${p.destaque ? 'pink' : 'pink'}" data-plano="${p.id}">${esc(p.botao)}</button>
 </div>`).join('');
 $('planos').addEventListener('click', e => {
