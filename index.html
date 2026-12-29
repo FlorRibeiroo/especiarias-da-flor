@@ -436,7 +436,7 @@ html.a11y-links a{text-decoration:underline!important;outline:2px dashed current
     </div>
     <div class="atalhos">
       <a class="cta contorno" href="#regrinhas">Ler as regrinhas do clube</a>
-      <a class="cta pink" href="#assinantes">Já assinei: fazer meu cadastro</a>
+      <a class="cta pink" href="#assinantes">Já sou assinante: entrar</a>
     </div>
   </div>
 </section>
@@ -465,7 +465,7 @@ html.a11y-links a{text-decoration:underline!important;outline:2px dashed current
 <section class="painel" id="assinantes">
   <div class="wrap">
     <div class="titulo"><div><h2>Área <em>das assinantes</em></h2>
-      <p id="assin-intro">Um cantinho só para quem assina o clube. O pagamento continua na <a href="#clube">loja</a>: aqui você faz o seu cadastro e entra na área com o seu código.</p></div></div>
+      <p id="assin-intro">Um cantinho só para quem assina o clube. Entre com o e-mail do seu cadastro e o código que você recebeu.</p></div></div>
     <div id="assin-breve" class="cartao" hidden>
       <h3>O cadastro abre em breve 🌸</h3>
       <p>Enquanto isso, você já pode conhecer as regrinhas e escolher o seu plano.</p>
@@ -480,9 +480,16 @@ html.a11y-links a{text-decoration:underline!important;outline:2px dashed current
         <button class="link" type="button" id="reenviar">Não achei meu código</button>
         <p class="msg" id="msg-entrar" role="status"></p>
       </form>
+      <div class="cartao" id="assin-convite">
+        <h3>Ainda não é assinante?</h3>
+        <p>Escolha o seu plano na loja. O cadastro abre ali mesmo, junto com o pedido.</p>
+        <div class="chips"><a class="cta pink" href="#clube">Ver os planos</a><a class="cta contorno" href="#regrinhas">Ler as regrinhas</a></div>
+      </div>
+    </div>
+    <div id="assin-cadastro" hidden>
       <form class="cartao" id="form-cadastro" novalidate>
-        <h3>Primeira vez? Faça seu cadastro</h3>
-        <p>Para quem já assinou ou está assinando agora. Leva um minutinho.</p>
+        <h3>Cadastro da assinante</h3>
+        <p id="cad-intro">Leva um minutinho.</p>
         <label class="campo">Nome completo<input type="text" id="cad-nome" autocomplete="name" maxlength="120" required></label>
         <div class="dois">
           <label class="campo">Data de nascimento<input type="date" id="cad-nasc" autocomplete="bday" min="1917-01-01" required></label>
@@ -500,7 +507,13 @@ html.a11y-links a{text-decoration:underline!important;outline:2px dashed current
         <button class="cta pink" type="submit">Enviar cadastro</button>
         <p class="msg" id="msg-cadastro" role="status"></p>
         <p class="aviso">Seus dados ficam numa planilha privada da Flor, no Google, e não aparecem no site. Para corrigir ou apagar, é só chamar no <a href="https://wa.me/5581998197366" target="_blank" rel="noopener">WhatsApp</a>.</p>
+        <p class="aviso" id="cad-pular" hidden>Já tem cadastro no clube? <a id="cad-pular-link" href="#" target="_blank" rel="noopener">Ir direto para o WhatsApp</a>.</p>
       </form>
+      <div class="cartao" id="cad-pronto" hidden>
+        <h3 tabindex="-1" id="cad-pronto-tit">Recebemos seu cadastro! 🌸</h3>
+        <p id="cad-pronto-txt"></p>
+        <div class="chips"><a class="cta verde" id="cad-whats" href="#" target="_blank" rel="noopener">Finalizar no WhatsApp</a></div>
+      </div>
     </div>
     <div id="assin-area" hidden>
       <div class="cartao"><h3 id="area-oi" tabindex="-1"></h3><p id="area-plano"></p>
@@ -949,8 +962,12 @@ function mensagem() {
   if ($('obs').value.trim()) L.push('Observação: ' + $('obs').value.trim());
   return L.join('\n');
 }
+/* quem põe uma assinatura na sacola passa pelo cadastro antes do WhatsApp */
+const planoNaSacola = () => sacola.some(i => i.chave === 'clube-anual') ? 'anual' : sacola.some(i => i.chave === 'clube-avulso') ? 'bimestre' : '';
+const pedeCadastro = () => window.cadastroAberto && !window.cadastroFeito && planoNaSacola();
 function atualizarLink() {
   const a = $('finalizar');
+  a.textContent = pedeCadastro() ? 'Continuar para o cadastro' : 'Finalizar no WhatsApp';
   let erro = '';
   if (!sacola.length) erro = 'Coloque algo na sacola primeiro.';
   else if (!$('nome').value.trim()) erro = 'Escreva seu nome para finalizar.';
@@ -967,6 +984,12 @@ $('itens').addEventListener('click', e => {
 document.querySelectorAll('input[name=entrega],input[name=pag]').forEach(r => r.addEventListener('change', desenharSacola));
 $('finalizar').addEventListener('click', e => {
   if ($('finalizar').getAttribute('aria-disabled') === 'true') { e.preventDefault(); return; }
+  if (pedeCadastro()) {
+    e.preventDefault();
+    window.pedidoClube = {plano: planoNaSacola(), nome: $('nome').value.trim(), endereco: $('local').value.trim(), link: $('finalizar').href};
+    fechar(); location.hash = '#cadastro';
+    return;
+  }
   setTimeout(() => { codigo = novoCodigo(); atualizarLink(); }, 800);
 });
 $('whats-rodape').href = 'https://wa.me/' + WHATSAPP;
@@ -984,7 +1007,7 @@ desenharFiltros(); desenharGrade(); desenharSacola();
 const PAINEIS = ['inicio', 'clube', 'regrinhas', 'assinantes', 'loja', 'chaveiros', 'sobre', 'como-comprar'];
 function mostrarPainel(rolar) {
   const id = (location.hash || '#inicio').slice(1);
-  const alvo = PAINEIS.includes(id) ? id : 'inicio';
+  const alvo = id === 'cadastro' ? 'assinantes' : PAINEIS.includes(id) ? id : 'inicio';
   PAINEIS.forEach(p => { const el = $(p); if (el) el.classList.toggle('ativo', p === alvo); });
   document.querySelectorAll('#menu a').forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + alvo ? 'page' : 'false'));
   if (rolar) window.scrollTo(0, 0);
@@ -1019,8 +1042,27 @@ fetch('produtos.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : null).th
 (function () {
   const CADASTRO_URL = 'https://script.google.com/macros/s/AKfycbyr7m2LmIvziMiaypdn6oClNH1zcG6c9rrh97qqNpqRp_9iGWWUjNg7ITzfHBZ4VSG2/exec';   // endereço do Apps Script, termina em /exec. Vazio = "abre em breve"
   const $ = i => document.getElementById(i);
-  $('assin-breve').hidden = !!CADASTRO_URL; $('assin-porta').hidden = !CADASTRO_URL;
+  $('assin-breve').hidden = !!CADASTRO_URL;
   if (!CADASTRO_URL) { $('assin-intro').hidden = true; return; }
+
+  /* #assinantes = entrar; #cadastro = formulário (vem da sacola, ou do link enviado pela administradora) */
+  let dentro = false;
+  function telas() {
+    const cad = location.hash === '#cadastro', p = window.pedidoClube;
+    $('assin-intro').hidden = cad;
+    $('assin-area').hidden = cad || !dentro; $('assin-porta').hidden = cad || dentro; $('assin-cadastro').hidden = !cad;
+    if (!cad) return;
+    $('cad-intro').textContent = p ? 'Falta pouco! Preencha o cadastro e, em seguida, finalize o pagamento no WhatsApp.' : 'Leva um minutinho.';
+    $('cad-pular').hidden = !p;
+    if (p) {
+      $('form-cadastro').hidden = false; $('cad-pronto').hidden = true;
+      $('cad-plano').value = p.plano; $('cad-pular-link').href = p.link;
+      if (!$('cad-nome').value) $('cad-nome').value = p.nome;
+      if (!$('cad-end').value) $('cad-end').value = p.endereco;
+    }
+  }
+  addEventListener('hashchange', telas); telas();
+  window.cadastroAberto = true; $('nome').dispatchEvent(new Event('input'));   // atualiza o botão da sacola
 
   async function pedir(dados) {
     const c = new AbortController(), t = setTimeout(() => c.abort(), 40000);
@@ -1055,7 +1097,11 @@ fetch('produtos.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : null).th
       respNome: $('cad-resp-nome').value, respWhatsapp: $('cad-resp-fone').value, aceite: $('cad-aceite').checked, site: $('cad-site').value});
     if (!r.ok) return;
     f.reset(); $('cad-resp').hidden = true; $('cad-resp-nome').required = $('cad-resp-fone').required = false;
-    dizer('msg-cadastro', 'Recebemos seu cadastro! 🌸 Você vai receber um e-mail de confirmação e, assim que o pagamento for confirmado, outro com o seu código.', true);
+    const p = window.pedidoClube;
+    window.cadastroFeito = true; window.pedidoClube = null; $('nome').dispatchEvent(new Event('input'));
+    $('cad-pronto-txt').textContent = (p ? 'Agora é só enviar o pedido pelo WhatsApp para combinar o pagamento. ' : '') + 'Você vai receber um e-mail de confirmação e, assim que o pagamento for confirmado, outro com o seu código de acesso.';
+    $('cad-whats').hidden = !p; if (p) $('cad-whats').href = p.link;
+    f.hidden = true; $('cad-pronto').hidden = false; scrollTo({top: 0, behavior: 'instant'}); $('cad-pronto-tit').focus({preventScroll: true});
   });
   $('form-entrar').addEventListener('submit', async e => {
     e.preventDefault(); if (!valido(e.target, 'msg-entrar')) return;
@@ -1073,7 +1119,7 @@ fetch('produtos.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : null).th
     });
     if (!nos.length) { const p = document.createElement('p'); p.textContent = 'As novidades do bimestre vão aparecer aqui.'; nos.push(p); }
     $('mural').replaceChildren(...nos);
-    $('assin-porta').hidden = true; $('assin-area').hidden = false; $('area-oi').focus();
+    dentro = true; telas(); scrollTo({top: 0, behavior: 'instant'}); $('area-oi').focus({preventScroll: true});
   });
   $('reenviar').addEventListener('click', async () => {
     if (!$('ent-email').value || !$('ent-email').checkValidity()) { dizer('msg-entrar', 'Escreva seu e-mail ali em cima primeiro.'); $('ent-email').focus(); return; }
@@ -1082,7 +1128,7 @@ fetch('produtos.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : null).th
     $('reenviar').disabled = false;
     dizer('msg-entrar', r.ok ? 'Se este e-mail tiver uma assinatura ativa, o código chega em instantes. Olhe também o spam.' : r.erro, r.ok);
   });
-  $('sair').addEventListener('click', () => { $('mural').replaceChildren(); $('area-oi').textContent = $('area-plano').textContent = ''; $('assin-area').hidden = true; $('assin-porta').hidden = false; });
+  $('sair').addEventListener('click', () => { $('mural').replaceChildren(); $('area-oi').textContent = $('area-plano').textContent = ''; dentro = false; telas(); });
 })();
 </script>
 <script>
