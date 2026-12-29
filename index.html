@@ -238,12 +238,12 @@ legend{font:600 19px Fraunces,serif;margin-bottom:6px}
     <div class="clube-grid">
       <div>
         <ul class="ritmo">
-          <li><span class="ic"><svg viewBox="0 0 64 64"><path d="M8 14c8-4 16-4 24 2v38c-8-6-16-6-24-2z"/><path d="M56 14c-8-4-16-4-24 2v38c8-6 16-6 24-2z"/></svg></span><div><b>1 leitura a cada 2 meses</b>Um livro escolhido para lermos juntas, no nosso ritmo.</div></li>
+          <li><span class="ic"><svg viewBox="0 0 64 64"><path d="M8 14c8-4 16-4 24 2v38c-8-6-16-6-24-2z"/><path d="M56 14c-8-4-16-4-24 2v38c8-6 16-6 24-2z"/></svg></span><div><b>1 leitura a cada 2 meses</b>A gente indica o livro do bimestre para lermos juntas, no nosso ritmo. O livro não vem no kit: cada pessoa providencia o seu.</div></li>
           <li><span class="ic"><svg viewBox="0 0 64 64"><rect x="8" y="16" width="36" height="32" rx="6"/><path d="M44 28l12-8v24l-12-8z"/></svg></span><div><b>Meet ou live a cada 2 meses</b>Um encontro para conversar sobre a leitura do bimestre.</div></li>
           <li><span class="ic"><svg viewBox="0 0 64 64"><path d="M44 8l12 12-30 30-14 2 2-14z"/></svg></span><div><b>1 convite de escrita por mês <span class="so-assin">Assinantes</span></b>Com temas semanais para escrever um pouquinho de cada vez.</div></li>
         </ul>
         <h3 class="kit-tit">O que pode vir no kit <span class="so-assin" style="font-size:12px;vertical-align:middle;display:inline-block;background:var(--mel);color:var(--tinta);border-radius:99px;padding:3px 10px;font-family:'DM Sans';font-weight:700;text-transform:uppercase">Assinantes</span></h3>
-        <p class="kit" style="color:inherit;margin:0 0 14px"><b>5 itens surpresa a cada 2 meses</b>, escolhidos para combinar com a leitura do bimestre. Os itens variam de um kit para outro e podem vir destas categorias:</p>
+        <p class="kit" style="color:inherit;margin:0 0 14px"><b>5 itens surpresa a cada 2 meses</b>, escolhidos para combinar com a leitura do bimestre. O livro não vem no kit, a gente só indica a leitura. Os itens variam de um kit para outro e podem vir destas categorias:</p>
         <ul class="kit-grid">
           <li><svg viewBox="0 0 64 64"><rect x="14" y="8" width="38" height="48" rx="4"/><line x1="22" y1="8" x2="22" y2="56"/><line x1="28" y1="22" x2="44" y2="22"/><line x1="28" y1="30" x2="44" y2="30"/></svg>Itens de papelaria</li>
           <li><svg viewBox="0 0 64 64"><path d="M22 22h20v30a4 4 0 0 1-4 4H26a4 4 0 0 1-4-4z"/><path d="M28 22v-8h8v8"/><path d="M32 8c-4 0-6 3-6 6"/></svg>Cheirinhos para o ambiente</li>
@@ -421,7 +421,7 @@ const CHAVEIROS = ['Snoopy','Hello Kitty','Stitch','Patinha amarela','Patinha pr
 const CHAVEIRO_PRECO = 10, ATACADO_QTD = 10, ATACADO_PRECO = 75;
 
 const PLANOS = [
-  {id:'clube-gratis', nome:'Participar do clube', valor:0, txt:'Grátis', itens:['Entrar na comunidade do clube','Livro do bimestre indicado','Encontro (meet ou live) a cada 2 meses'], botao:'Quero participar'},
+  {id:'clube-gratis', nome:'Participar do clube', valor:0, txt:'Grátis', itens:['Entrar na comunidade do clube','Indicação do livro do bimestre (o livro não está incluso)','Encontro (meet ou live) a cada 2 meses'], botao:'Quero participar'},
   {id:'clube-avulso', nome:'Assinatura do bimestre', valor:49.90, txt:'R$ 49,90', sub:' por bimestre', itens:['Tudo do plano grátis','Kit surpresa com 5 itens ligados à leitura','Convites de escrita mensais, com temas semanais','Entrega no Recife: R$ 20'], botao:'Assinar este bimestre', frete:true},
   {id:'clube-anual', nome:'Assinatura anual', valor:359, txt:'R$ 359', sub:' por 1 ano (6 kits)', selo:'Mais vantajosa', itens:['Tudo do plano grátis','6 kits surpresa, com 5 itens cada, um a cada 2 meses','Convites de escrita o ano inteiro, com temas semanais','Entrega grátis no Recife','Cada kit sai por R$ 59,83 com entrega, contra R$ 69,90 no bimestre'], botao:'Assinar o ano todo', destaque:true, economia:'Economize R$ 60,40 no Recife', frete:true},
 ];
