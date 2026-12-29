@@ -16,9 +16,9 @@ const curl = u => execFileSync('curl', ['-sSfL', '-A', 'Mozilla/5.0 (X11; Linux 
   li{counter-increment:r;background:#fff;border:.3mm solid #DCE3F7;border-radius:4mm;padding:3.8mm 5mm 3.8mm 17mm;position:relative}
   li::before{content:counter(r);position:absolute;left:4.5mm;top:4.5mm;width:9mm;height:9mm;border-radius:50%;background:#FF3D7F;color:#fff;display:grid;place-items:center;font:600 13pt Fraunces}
   h3{font:600 13pt/1.2 Fraunces;margin:0 0 1.5mm}li p{margin:0;text-align:justify;hyphens:auto}
-  footer{padding:5mm 16mm 7mm;display:flex;justify-content:space-between;align-items:end;font-size:9.5pt;color:#4A5280}footer i{font:italic 400 14pt Fraunces;color:#C2185B}</style>
+  footer{padding:5mm 16mm 7mm;display:flex;justify-content:space-between;align-items:end;font-size:9.5pt;color:#4A5280}a{color:#C2185B;font-weight:700}footer i{font:italic 400 14pt Fraunces;color:#C2185B}</style>
   <header><svg viewBox="-105 -105 210 210">${flor}</svg><div><h1>Regrinhas <em>do clube</em></h1><p>Especiarias da Flor · clube de leitura, escrita e papelaria</p></div></header>
-  <ol>${regras}</ol><footer><i>Com carinho, Flor Ribeiro</i><span>@clubeespeciariasdaflor · WhatsApp (81) 99819-7366</span></footer></html>`);
+  <ol>${regras}</ol><footer><i>Com carinho, Flor Ribeiro</i><span>@clubeespeciariasdaflor · <a href="https://wa.me/5581998197366">Falar no WhatsApp</a></span></footer></html>`);
   await p.evaluate(() => document.fonts.ready);
   await p.pdf({path: path.join(raiz, 'regrinhas-do-clube.pdf'), preferCSSPageSize: true, printBackground: true, tagged: true});
   await b.close();
