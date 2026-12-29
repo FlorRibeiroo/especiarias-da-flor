@@ -100,6 +100,23 @@ select,input[type=text],input[type=tel],textarea{width:100%;min-height:44px;bord
 .plano.destaque .valor{color:var(--tinta)}
 .plano ul{margin:0;padding-left:18px}
 .plano .cta{align-self:flex-start;margin-top:6px}
+.chav-sec{background:#FFF0F5}
+.atacado{display:flex;flex-wrap:wrap;align-items:center;gap:12px;background:var(--tinta);color:var(--creme);border-radius:18px;padding:14px 18px;margin-bottom:22px}
+.atacado b{background:var(--mel);color:var(--tinta);border-radius:99px;padding:4px 12px;font-size:15px}
+.atacado span{flex:1;min-width:220px;text-align:justify}
+.chav-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px}
+.chav{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 8px 22px rgba(120,20,60,.08);display:flex;flex-direction:column;border:3px solid transparent;transition:border-color .2s}
+.chav.tem{border-color:var(--pink)}
+.chav img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.chav .ci{padding:10px 12px 12px;display:flex;flex-direction:column;gap:8px;flex:1}
+.chav h3{font:600 15px "DM Sans";margin:0;line-height:1.3;flex:1}
+.chav .pr{font-weight:700;color:var(--vinho)}
+.chav .ctl{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.chav .ctl button{width:34px;height:34px;border-radius:50%;border:0;background:var(--pink);color:#fff;font:700 20px/1 "DM Sans";cursor:pointer}
+.chav .ctl button:disabled{background:#e8d6de;cursor:default}
+.chav .ctl span{font-weight:700;min-width:2ch;text-align:center}
+.chav .ctl small{font-size:12px;color:#7a6580}
+
 .frete-plano{margin:4px 0 0;font-size:14px;line-height:1.5;background:rgba(255,255,255,.55);border-radius:12px;padding:10px 12px;text-align:justify}
 .frete-plano a{color:var(--vinho);font-weight:700}
 .plano.destaque .frete-plano{background:rgba(255,255,255,.4)}
@@ -185,6 +202,7 @@ legend{font:600 19px Fraunces,serif;margin-bottom:6px}
     <nav aria-label="Seções">
       <a href="#clube">Clube</a>
       <a href="#loja">Papelaria</a>
+      <a href="#chaveiros">Chaveiros</a>
       <a href="#sobre">Sobre mim</a>
       <a href="#como-comprar">Como comprar</a>
     </nav>
@@ -245,7 +263,7 @@ legend{font:600 19px Fraunces,serif;margin-bottom:6px}
     <div class="titulo">
       <div>
         <h2>Papelaria <em>com afeto</em></h2>
-        <p>Peças leves de PLA, impressas uma a uma. Onde aparece "preço sob consulta", é só pôr na sacola: a gente confirma o valor no WhatsApp.</p>
+        <p>Peças leves de PLA, impressas uma a uma, com carinho, aqui no Recife.</p>
       </div>
       <div class="filtros" id="filtros" role="group" aria-label="Filtrar produtos"></div>
     </div>
@@ -254,6 +272,19 @@ legend{font:600 19px Fraunces,serif;margin-bottom:6px}
 </section>
 
 
+
+<section class="chav-sec" id="chaveiros">
+  <div class="wrap">
+    <div class="titulo">
+      <div>
+        <h2>Chaveiros <em>fofos</em></h2>
+        <p>Impressos em 3D e entregues em embalagem holográfica. Toque no + do chaveiro que você quer: ele vai direto para a sacola.</p>
+      </div>
+    </div>
+    <div class="atacado"><b>Atacado 25% OFF</b><span>R$ 10 cada. Levando 10 ou mais, cada grupo de 10 sai por R$ 75 e pode misturar os modelos. O desconto entra sozinho na sacola.</span></div>
+    <div class="chav-grade" id="chav-grade"></div>
+  </div>
+</section>
 
 <section class="sobre" id="sobre">
   <div class="wrap">
@@ -364,30 +395,30 @@ const PRODUTOS = [
   {id:'prendedor', cat:'Mesa', nome:'Prendedor de caneta', foto:'img/prendedor.jpg', contem:true,
    desc:'Prende a caneta na capa do caderno. Fininho, com personagem pernambucano.',
    opcoes:[{n:'1 prendedor', p:8},{n:'3 prendedores', p:20}], modelos:PERSONAGENS},
-  {id:'chaveiros', cat:'Chaveiros', nome:'Chaveiros fofos', foto:'img/chaveiros.jpg', selo:'Atacado 25% OFF',
-   desc:'Chaveiros impressos em 3D, para enfeitar a mochila, o estojo e o caderno. 22 modelos, entregues em embalagem holográfica.',
-   opcoes:[{n:'1 chaveiro', p:10},{n:'10 chaveiros (atacado, pode misturar)', p:75}], modelos:['01 Snoopy','02 Hello Kitty','03 Stitch','04 Patinha amarela','05 Patinha preta e rosé','06 Concha rosé','07 Múmia fofinha','08 Caveirinha branca','09 Caveirinha amarela','10 Caveirinha preta','11 Baby Yoda','12 Darth Vader','13 Stormtrooper','14 Alien','15 Creeper','16 Cogumelo pixel','17 GTA','18 BTS','19 Monster','20 Anilha CrossFit','21 Câmera preta','22 Câmera verde']},
   {id:'mp-gatinho', cat:'Marca-páginas', nome:'Marca-página gatinho', foto:'img/gatinho.jpg',
-   desc:'Gatinho pendurado na página, com as patinhas na borda do livro.', preco:null},
+   desc:'Gatinho pendurado na página, com as patinhas na borda do livro.', preco:10},
   {id:'mp-espacial', cat:'Marca-páginas', nome:'Marca-páginas espaciais', foto:'img/espacial.jpg',
-   desc:'Clipe marca-página com lua, cometa, satélite, foguete ou planeta.', preco:null,
+   desc:'Clipe marca-página com lua, cometa, satélite, foguete ou planeta.', preco:10,
    modelos:['Lua','Cometa','Satélite','Foguete','Planeta','Kit com os 5']},
   {id:'mp-religiosos', cat:'Marca-páginas', nome:'Marca-páginas religiosos', foto:'img/religiosos.jpg', contem:true,
-   desc:'Clipe marca-página para Bíblia e livros de oração, em azul ou preto.', preco:null,
+   desc:'Clipe marca-página para Bíblia e livros de oração, em azul ou preto.', preco:10,
    modelos:['ECC','Espírito Santo','Sagrada Família','Nossa Senhora','Kit com os 4'], cores:['Azul','Preto']},
   {id:'mp-snoopy', cat:'Marca-páginas', nome:'Marca-páginas Turma do Snoopy', foto:'img/snoopy.jpg', contem:true,
-   desc:'Clipe marca-página com os personagens da turma, em azul. Oito modelos para escolher ou o kit completo.', preco:null,
+   desc:'Clipe marca-página com os personagens da turma, em azul. Oito modelos para escolher ou o kit completo.', preco:10,
    modelos:['Modelo 01','Modelo 02','Modelo 03','Modelo 04','Modelo 05','Modelo 06','Modelo 07','Modelo 08','Kit com os 8']},
   {id:'mp-stranger', cat:'Marca-páginas', nome:'Marca-páginas Stranger Things', foto:'img/stranger.jpg', contem:true,
-   desc:'Clipe marca-página verde com brilho, com os personagens da série. Oito modelos ou o kit completo.', preco:null,
+   desc:'Clipe marca-página verde com brilho, com os personagens da série. Oito modelos ou o kit completo.', preco:10,
    modelos:['Modelo 01','Modelo 02','Modelo 03','Modelo 04','Modelo 05','Modelo 06','Modelo 07','Modelo 08','Kit com os 8']},
   {id:'mp-pe', cat:'Marca-páginas', nome:'Marca-páginas pernambucanos', foto:'img/mp-pe.jpg', contem:true,
-   desc:'Marca-páginas de 10 cm em duas cores, com personagens da cultura pernambucana.', preco:null,
+   desc:'Marca-páginas de 10 cm em duas cores, com personagens da cultura pernambucana.', preco:10,
    modelos:['La Ursa','Sombrinha de frevo','Boneco de Olinda','Galo da Madrugada','Caboclo de lança','Alfaia de maracatu','Mandacaru','Coroa de maracatu']},
   {id:'mp-autorais', cat:'Marca-páginas', nome:'Marca-páginas autorais', foto:'img/mp-autorais.jpg', contem:true,
-   desc:'Desenhos exclusivos: Sankofa, livro, gatinho leitor, coruja, girassol e inicial com nome.', preco:null,
+   desc:'Desenhos exclusivos: Sankofa, livro, gatinho leitor, coruja, girassol e inicial com nome.', preco:10,
    modelos:['Sombrinha de frevo','Coração Sankofa','Livro apaixonado','Gatinho leitor','Coruja sábia','Girassol','Lua e estrelas','Inicial com nome (escreva o nome na observação)']},
 ];
+
+const CHAVEIROS = ['Snoopy','Hello Kitty','Stitch','Patinha amarela','Patinha preta e rosé','Concha rosé','Múmia fofinha','Caveirinha branca','Caveirinha amarela','Caveirinha preta','Baby Yoda','Darth Vader','Stormtrooper','Alien','Creeper','Cogumelo pixel','GTA','BTS','Monster','Anilha CrossFit','Câmera preta','Câmera verde'];
+const CHAVEIRO_PRECO = 10, ATACADO_QTD = 10, ATACADO_PRECO = 75;
 
 const PLANOS = [
   {id:'clube-gratis', nome:'Participar do clube', valor:0, txt:'Grátis', itens:['Entrar na comunidade do clube','Livro do bimestre indicado','Encontro (meet ou live) a cada 2 meses'], botao:'Quero participar'},
@@ -435,7 +466,7 @@ function desenharGrade() {
       <div class="info">
         <h3>${esc(p.nome)}</h3>
         <p>${esc(p.desc)}</p>
-        <div id="preco-${p.id}">${v === null ? '<span class="consulta">Preço sob consulta</span>' : `<span class="preco">${p.opcoes && p.opcoes.length > 1 ? '<small>a partir de </small>' : ''}${brl(Math.min(...p.opcoes.map(o => o.p)))}</span>`}</div>
+        <div id="preco-${p.id}">${v === null ? '<span class="consulta">Preço sob consulta</span>' : `<span class="preco">${p.opcoes && p.opcoes.length > 1 ? '<small>a partir de </small>' : ''}${brl(p.opcoes ? Math.min(...p.opcoes.map(o => o.p)) : v)}</span>`}</div>
         ${p.opcoes ? sel('Opção', 'op', p.opcoes) : ''}
         ${p.modelos ? sel('Modelo', 'mod', p.modelos) : ''}
         ${p.cores ? sel('Cor', 'cor', p.cores) : ''}
@@ -486,6 +517,32 @@ $('planos').addEventListener('click', e => {
   abrir();
 });
 
+/* chaveiros: um card por modelo, com foto */
+const chavChave = n => 'chav|' + String(n).padStart(2, '0');
+function desenharChaveiros() {
+  $('chav-grade').innerHTML = CHAVEIROS.map((nome, k) => {
+    const num = String(k + 1).padStart(2, '0'), it = sacola.find(i => i.chave === chavChave(k + 1)), q = it ? it.qtd : 0;
+    return `<article class="chav${q ? ' tem' : ''}">
+      <img src="img/chaveiros/${num}.jpg" alt="Chaveiro ${esc(nome)}" loading="lazy">
+      <div class="ci"><h3>${num} · ${esc(nome)}</h3>
+        <div class="ctl"><button type="button" data-cmenos="${k}" aria-label="Tirar um ${esc(nome)}" ${q ? '' : 'disabled'}>−</button>
+        <span aria-live="polite">${q ? q : '<small>' + brl(CHAVEIRO_PRECO) + '</small>'}</span>
+        <button type="button" data-cmais="${k}" aria-label="Pôr um ${esc(nome)} na sacola">+</button></div>
+      </div></article>`;
+  }).join('');
+}
+$('chav-grade').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || b.disabled) return;
+  const k = +(b.dataset.cmais ?? b.dataset.cmenos), ch = chavChave(k + 1), it = sacola.find(i => i.chave === ch);
+  if (b.dataset.cmais !== undefined) {
+    if (it) { it.qtd = Math.min(99, it.qtd + 1); guardar(); desenharSacola(); aviso('Mais um ' + CHAVEIROS[k] + ' na sacola'); }
+    else adicionar({chave: ch, nome: 'Chaveiro ' + CHAVEIROS[k], det: 'Modelo ' + String(k + 1).padStart(2, '0'), preco: CHAVEIRO_PRECO, foto: 'img/chaveiros/' + String(k + 1).padStart(2, '0') + '.jpg', qtd: 1});
+  } else if (it) {
+    it.qtd -= 1; if (it.qtd <= 0) sacola.splice(sacola.indexOf(it), 1);
+    guardar(); desenharSacola();
+  }
+});
+
 /* sacola */
 function adicionar(it) {
   const j = sacola.find(x => x.chave === it.chave);
@@ -496,13 +553,16 @@ function aviso(txt) { const t = $('toast'); t.textContent = txt; t.classList.add
 const temAnual = () => sacola.some(i => i.chave === 'clube-anual');
 const soGratis = () => sacola.length > 0 && sacola.every(i => i.chave === 'clube-gratis');
 function contas() {
-  const conhecido = sacola.filter(i => i.preco !== null).reduce((s, i) => s + i.preco * i.qtd, 0);
+  const nChav = sacola.filter(i => i.chave.startsWith('chav|')).reduce((s, i) => s + i.qtd, 0);
+  const desconto = Math.floor(nChav / ATACADO_QTD) * (ATACADO_QTD * CHAVEIRO_PRECO - ATACADO_PRECO);
+  const conhecido = sacola.filter(i => i.preco !== null).reduce((s, i) => s + i.preco * i.qtd, 0) - desconto;
   const consulta = sacola.some(i => i.preco === null);
   const recife = $('ent-recife').checked;
   const entrega = soGratis() ? 0 : (recife ? (temAnual() ? 0 : ENTREGA_RECIFE) : null);
-  return {conhecido, consulta, entrega, total: conhecido + (entrega || 0)};
+  return {conhecido, consulta, entrega, desconto, nChav, total: conhecido + (entrega || 0)};
 }
 function desenharSacola() {
+  if ($('chav-grade')) desenharChaveiros();
   $('frete').hidden = !$('ent-fora').checked;
   $('conta').textContent = sacola.reduce((s, i) => s + i.qtd, 0);
   $('txt-recife').textContent = temAnual() ? 'Entrega grátis (clube anual)' : 'Entrega por ' + brl(ENTREGA_RECIFE);
@@ -513,7 +573,7 @@ function desenharSacola() {
     <button type="button" class="rem" data-rem="${k}">Tirar</button>
   </div>`).join('');
   const c = contas();
-  $('resumo').innerHTML = `<div><span>Produtos</span><span>${brl(c.conhecido)}${c.consulta ? ' + a consultar' : ''}</span></div>
+  $('resumo').innerHTML = `${c.desconto ? `<div><span>Atacado chaveiros (${c.nChav} un.)</span><span>− ${brl(c.desconto)}</span></div>` : ''}<div><span>Produtos</span><span>${brl(c.conhecido)}${c.consulta ? ' + a consultar' : ''}</span></div>
     <div><span>Entrega</span><span>${c.entrega === null ? 'a cotar' : (c.entrega === 0 ? 'grátis' : brl(c.entrega))}</span></div>
     <div class="total"><span>Total</span><span>${brl(c.total)}${c.consulta || c.entrega === null ? ' +' : ''}</span></div>
     ${c.consulta || c.entrega === null ? '<p class="aviso">O valor que falta é confirmado no WhatsApp antes do pagamento.</p>' : ''}`;
@@ -524,6 +584,7 @@ function mensagem() {
   const L = ['Olá! Quero fazer um pedido pelo site Especiarias da Flor 🌸', 'Pedido: ' + codigo, ''];
   sacola.forEach(i => L.push(`• ${i.qtd}x ${i.nome}${i.det ? ' (' + i.det + ')' : ''}: ${i.preco === null ? 'preço a consultar' : (i.preco === 0 ? 'grátis' : brl(i.preco * i.qtd))}`));
   L.push('');
+  if (c.desconto) L.push(`Desconto atacado chaveiros: -${brl(c.desconto)}`);
   L.push(`Produtos: ${brl(c.conhecido)}${c.consulta ? ' + itens a consultar' : ''}`);
   if (!soGratis()) L.push(`Entrega: ${recife ? 'Recife, ' + (c.entrega === 0 ? 'grátis' : brl(c.entrega)) : 'fora do Recife, frete a cotar'}`);
   L.push(`Total: ${brl(c.total)}${c.consulta || c.entrega === null ? ' + valores a confirmar' : ''}`);
