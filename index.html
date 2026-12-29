@@ -837,7 +837,7 @@ fetch('produtos.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : null).th
   if (!d) return;
   if (Array.isArray(d.produtos) && d.produtos.length) {
     PRODUTOS = d.produtos.filter(p => p && p.nome && p.visivel !== false);
-    cats = ordenarCats(PRODUTOS.map(p => p.cat).filter(Boolean));
+    cats = [...new Set(ordenarCats(PRODUTOS.map(p => p.cat).filter(Boolean)).map(aba))];
     if (!cats.includes(filtro)) filtro = cats[0];
   }
   if (Array.isArray(d.chaveiros) && d.chaveiros.length) {
