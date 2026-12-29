@@ -214,8 +214,8 @@
     },
     {
       "id": "mp-snoopy",
-      "cat": "Marca-páginas",
-      "nome": "Kit marca-páginas Turma do Snoopy",
+      "cat": "Clipes",
+      "nome": "Kit clipes Turma do Snoopy",
       "foto": "img/snoopy.jpg",
       "contem": true,
       "desc": "Kit com os 8 clipes marca-página da turma, em azul. Vendido só o kit completo, sem unidades avulsas.",
@@ -224,8 +224,8 @@
     },
     {
       "id": "mp-stranger",
-      "cat": "Marca-páginas",
-      "nome": "Kit marca-páginas Stranger Things",
+      "cat": "Clipes",
+      "nome": "Kit clipes Stranger Things",
       "foto": "img/stranger.jpg",
       "contem": true,
       "desc": "Kit com os 8 clipes marca-página verdes com brilho, com os personagens da série. Vendido só o kit completo, sem unidades avulsas.",
