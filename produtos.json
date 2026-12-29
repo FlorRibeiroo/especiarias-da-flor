@@ -283,8 +283,9 @@
       "nome": "Marca-páginas autorais",
       "foto": "img/mp-autorais.jpg",
       "contem": true,
-      "desc": "Desenhos exclusivos: Sankofa, livro, gatinho leitor, coruja, girassol e inicial com nome.",
-      "preco": 12,
+      "desc": "Desenhos exclusivos, vendidos por unidade: escolha o modelo. Para a inicial, escreva o nome na observação.",
+      "preco": 15,
+      "visivel": true,
       "modelos": [
         "Sombrinha de frevo",
         "Coração Sankofa",
@@ -293,9 +294,10 @@
         "Coruja sábia",
         "Girassol",
         "Lua e estrelas",
+        "Sinos de Natal",
+        "Bengala de Natal",
         "Inicial com nome (escreva o nome na observação)"
-      ],
-      "visivel": true
+      ]
     }
   ],
   "chaveiros": [
