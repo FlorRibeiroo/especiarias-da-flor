@@ -959,6 +959,7 @@ function mensagem() {
   L.push('');
   L.push('Nome: ' + $('nome').value.trim());
   L.push('Endereço: ' + $('local').value.trim().replace(/\s*\n\s*/g, ', '));
+  if (planoNaSacola() && window.emailCadastro) L.push('E-mail do cadastro: ' + window.emailCadastro);
   if ($('obs').value.trim()) L.push('Observação: ' + $('obs').value.trim());
   return L.join('\n');
 }
@@ -1102,6 +1103,7 @@ fetch('produtos.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : null).th
       respNome: $('cad-resp-nome').value, respWhatsapp: $('cad-resp-fone').value, aceite: $('cad-aceite').checked, site: $('cad-site').value});
     if (!r.ok) return;
     const nome = $('cad-nome').value.trim(), ende = $('cad-end').value.trim();
+    window.emailCadastro = $('cad-email').value.trim();   // vai na mensagem do pedido, para achar o cadastro
     f.reset(); $('cad-resp').hidden = true; $('cad-resp-nome').required = $('cad-resp-fone').required = false;
     const p = window.pedidoClube;
     if (p && nome) $('nome').value = nome; if (p && ende) $('local').value = ende;
