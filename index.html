@@ -306,9 +306,39 @@ section{padding:64px 0}
  .grade{grid-template-columns:1fr}
  .sobre-grid img{max-width:150px}
  section{padding:40px 0}.titulo{margin-bottom:22px}}
+
+/* acessibilidade */
+.pular{position:absolute;left:-999px;top:8px;z-index:200;background:var(--mel);color:var(--noite);padding:10px 16px;border-radius:10px;font-weight:700}
+.pular:focus{left:8px}
+.a11y-btn{position:fixed;left:16px;bottom:16px;z-index:150;width:54px;height:54px;border-radius:50%;border:3px solid #fff;background:var(--anil);color:#fff;font-size:26px;box-shadow:0 8px 24px rgba(11,18,51,.35);cursor:pointer}
+.a11y-painel{position:fixed;left:16px;bottom:80px;z-index:150;background:#fff;color:var(--tinta);border-radius:18px;padding:16px;width:260px;box-shadow:0 14px 40px rgba(11,18,51,.3);display:none}
+.a11y-painel.aberto{display:block}
+.a11y-painel h2{font-size:18px;margin:0 0 10px}
+.a11y-painel button{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px;border-radius:12px;border:2px solid #E3E8FA;background:#fff;color:var(--tinta);font-size:15px;font-weight:600;cursor:pointer;min-height:44px}
+.a11y-painel button[aria-pressed=true]{background:var(--anil);border-color:var(--anil);color:#fff}
+html.a11y-legivel body,html.a11y-legivel h1,html.a11y-legivel h2,html.a11y-legivel h3{font-family:Verdana,Arial,sans-serif!important;letter-spacing:.02em}
+html.a11y-legivel p,html.a11y-legivel li{line-height:1.9!important;text-align:left!important}
+html.a11y-contraste body{background:#000!important;color:#fff!important}
+html.a11y-contraste body *:not(svg):not(svg *):not(img){background:#000!important;color:#FFEB3B!important;border-color:#FFEB3B!important;box-shadow:none!important;text-shadow:none!important}
+html.a11y-contraste a,html.a11y-contraste button{text-decoration:underline!important}
+html.a11y-semmov *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+html.a11y-links a{text-decoration:underline!important;outline:2px dashed currentColor;outline-offset:2px}
 </style>
 </head>
 <body>
+<a class="pular" href="#loja">Pular para os produtos</a>
+<button type="button" class="a11y-btn" id="a11y-btn" aria-expanded="false" aria-controls="a11y-painel" aria-label="Abrir opções de acessibilidade" title="Acessibilidade">♿</button>
+<div class="a11y-painel" id="a11y-painel" role="dialog" aria-label="Opções de acessibilidade">
+  <h2>Acessibilidade</h2>
+  <button type="button" data-a11y="mais">A+ Aumentar letra</button>
+  <button type="button" data-a11y="menos">A− Diminuir letra</button>
+  <button type="button" data-a11y="contraste" aria-pressed="false">◐ Alto contraste</button>
+  <button type="button" data-a11y="legivel" aria-pressed="false">Aa Letra mais fácil de ler</button>
+  <button type="button" data-a11y="links" aria-pressed="false">🔗 Destacar links</button>
+  <button type="button" data-a11y="semmov" aria-pressed="false">⏸ Parar animações</button>
+  <button type="button" data-a11y="limpar">↺ Voltar ao normal</button>
+</div>
+<div vw class="enabled"><div vw-access-button class="active"></div><div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div></div>
 
 <header>
   <div class="wrap">
@@ -654,10 +684,48 @@ function desenharGrade() {
       </div>
     </article>`;
   }).join('');
+  for (const k in fotoOriginal) delete fotoOriginal[k];
+  if (typeof tingirTodos === 'function') setTimeout(tingirTodos, 0);
 }
 $('filtros').addEventListener('click', e => {
   const b = e.target.closest('button[data-cat]'); if (!b) return;
   filtro = b.dataset.cat; desenharFiltros(); desenharGrade();
+});
+/* a foto muda para a cor escolhida (só nos desenhos 3D) */
+const COR_HEX = {'Azul':[47,95,208],'Amarelo':[242,194,48],'Preto':[45,45,48],'Branco':[245,245,245],'Verde silk':[52,160,100],'Rosé silk':[226,150,160],'Rosa claro':[247,183,207],'Marrom':[122,74,42]};
+const SEM_TINGIR = ['mp-gatinho'];
+const fotoOriginal = {};
+function tingir(p, nomeCor) {
+  const img = $('foto-' + p.id); const alvo = COR_HEX[nomeCor];
+  if (!img || !alvo || SEM_TINGIR.includes(p.id)) return;
+  const src = fotoOriginal[p.id] || (fotoOriginal[p.id] = img.getAttribute('src'));
+  const base = new Image();
+  base.onload = () => {
+    try {
+      const c = document.createElement('canvas'); c.width = base.naturalWidth; c.height = base.naturalHeight;
+      const x = c.getContext('2d'); x.drawImage(base, 0, 0);
+      const d = x.getImageData(0, 0, c.width, c.height), px = d.data;
+      for (let i = 0; i < px.length; i += 4) {
+        const r = px[i], g = px[i+1], b = px[i+2], mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+        const sat = mx ? (mx - mn) / mx : 0;
+        if (sat < 0.2 || !(r === mx && b <= r && g < r * 0.75)) continue;   /* só os tons rosa/vermelho do desenho */
+        const w = Math.min(1, (sat - 0.2) / 0.25), luz = (r + g + b) / 3 - 120;
+        for (let k = 0; k < 3; k++) {
+          const t = Math.max(0, Math.min(255, alvo[k] + luz * 0.7));
+          px[i+k] = px[i+k] * (1 - w) + t * w;
+        }
+      }
+      x.putImageData(d, 0, 0); img.src = c.toDataURL('image/jpeg', 0.9);
+    } catch (e) { img.src = src; }
+  };
+  base.src = src;
+}
+function tingirTodos() {
+  PRODUTOS.filter(p => aba(p.cat) === filtro && p.cores).forEach(p => { const s = $('cor-' + p.id); if (s) tingir(p, p.cores[+s.value]); });
+}
+$('grade').addEventListener('change', e => {
+  const m = e.target.id && e.target.id.match(/^cor-(.+)$/); if (!m) return;
+  const p = PRODUTOS.find(x => x.id === m[1]); if (p && p.cores) tingir(p, p.cores[+e.target.value]);
 });
 /* foto muda conforme o modelo escolhido */
 $('grade').addEventListener('change', e => {
@@ -854,5 +922,33 @@ fetch('produtos.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : null).th
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+
+<script>
+/* acessibilidade: tamanho de letra, contraste, fonte legível; guarda a escolha no navegador */
+(function () {
+  const h = document.documentElement, btn = document.getElementById('a11y-btn'), pn = document.getElementById('a11y-painel');
+  let est = {}; try { est = JSON.parse(localStorage.getItem('a11y') || '{}'); } catch (e) {}
+  const aplicar = () => {
+    document.body.style.zoom = (est.tam || 100) / 100;
+    ['contraste', 'legivel', 'links', 'semmov'].forEach(k => {
+      h.classList.toggle('a11y-' + k, !!est[k]);
+      const b = pn.querySelector('[data-a11y="' + k + '"]'); if (b) b.setAttribute('aria-pressed', !!est[k]);
+    });
+    try { localStorage.setItem('a11y', JSON.stringify(est)); } catch (e) {}
+  };
+  btn.addEventListener('click', () => { const ab = pn.classList.toggle('aberto'); btn.setAttribute('aria-expanded', ab); if (ab) pn.querySelector('button').focus(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && pn.classList.contains('aberto')) { pn.classList.remove('aberto'); btn.setAttribute('aria-expanded', false); btn.focus(); } });
+  pn.addEventListener('click', e => {
+    const b = e.target.closest('[data-a11y]'); if (!b) return; const k = b.dataset.a11y;
+    if (k === 'mais') est.tam = Math.min(150, (est.tam || 100) + 10);
+    else if (k === 'menos') est.tam = Math.max(90, (est.tam || 100) - 10);
+    else if (k === 'limpar') est = {};
+    else est[k] = !est[k];
+    aplicar();
+  });
+  aplicar();
+})();
+</script>
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js" defer onload="try{new window.VLibras.Widget('https://vlibras.gov.br/app')}catch(e){}"></script>
 </body>
 </html>
