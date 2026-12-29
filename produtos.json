@@ -187,20 +187,30 @@
       "nome": "Marca-páginas religiosos",
       "foto": "img/religiosos.jpg",
       "contem": true,
-      "desc": "Clipe marca-página para Bíblia e livros de oração, em azul ou preto.",
-      "preco": 10,
+      "desc": "Clipe marca-página para Bíblia e livros de oração, em azul ou preto. Por unidade ou o kit com os 4.",
+      "preco": null,
       "modelos": [
+        "Todos (para o kit)",
         "ECC",
         "Espírito Santo",
         "Sagrada Família",
-        "Nossa Senhora",
-        "Kit com os 4"
+        "Nossa Senhora"
       ],
       "cores": [
         "Azul",
         "Preto"
       ],
-      "visivel": true
+      "visivel": true,
+      "opcoes": [
+        {
+          "n": "1 marca-página",
+          "p": 10
+        },
+        {
+          "n": "Kit com os 4",
+          "p": 40
+        }
+      ]
     },
     {
       "id": "mp-snoopy",
