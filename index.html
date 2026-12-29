@@ -273,6 +273,8 @@ aside .cab{background:linear-gradient(90deg,var(--noite),var(--anil))}
 aside{background:var(--ceu)}
 .fundo{background:rgba(11,18,51,.55)}
 nav a,.loja-layout .filtros button{flex:none}
+.sub-cat{grid-column:1/-1;margin:18px 0 -4px;font-family:'Fraunces',serif;font-size:22px;color:var(--anil);border-bottom:2px solid #E3E8FA;padding-bottom:6px}
+.sub-cat:first-child{margin-top:0}
 /* espaçamento e larguras iguais em todas as seções */
 section{padding:64px 0}
 .titulo{display:block;margin-bottom:32px}
@@ -617,20 +619,25 @@ flor($('logo-grande'), '#FFF6EC', '#FF3D7F', '#FFC233');
 /* vitrine */
 const ORDEM_CATS = ['Marca-páginas pernambucanos','Marca-páginas autorais','Marca-páginas espaciais','Marca-páginas','Clipes','Tags com nome','Réguas','Mesa','Estante'];
 const ordenarCats = l => [...new Set(l)].sort((a, b) => ((ORDEM_CATS.indexOf(a) + 1) || 99) - ((ORDEM_CATS.indexOf(b) + 1) || 99));
-let cats = ordenarCats(PRODUTOS.map(p => p.cat));
+const aba = c => c.startsWith('Marca-páginas') ? 'Marca-páginas' : c;
+const SUBTITULO = {'Marca-páginas pernambucanos':'Pernambucanos · 10 cm','Marca-páginas autorais':'Autorais · 10 cm','Marca-páginas espaciais':'Espaciais · 10 cm','Marca-páginas':'Clipe e kits'};
+let cats = [...new Set(ordenarCats(PRODUTOS.map(p => p.cat)).map(aba))];
 let filtro = cats[0];
 function desenharFiltros() {
-  $('filtros').innerHTML = cats.map(c => `<button type="button" data-cat="${esc(c)}" aria-pressed="${c === filtro}">${esc(c)} <small>${PRODUTOS.filter(p => p.cat === c).length}</small></button>`).join('');
+  $('filtros').innerHTML = cats.map(c => `<button type="button" data-cat="${esc(c)}" aria-pressed="${c === filtro}">${esc(c)} <small>${PRODUTOS.filter(p => aba(p.cat) === c).length}</small></button>`).join('');
 }
 function precoDe(p, iop) {
   if (p.opcoes) return p.opcoes[iop].p;
   return p.preco ?? null;
 }
 function desenharGrade() {
-  $('grade').innerHTML = PRODUTOS.filter(p => p.cat === filtro).map(p => {
+  const lista = PRODUTOS.filter(p => aba(p.cat) === filtro).sort((a, b) => ((ORDEM_CATS.indexOf(a.cat) + 1) || 99) - ((ORDEM_CATS.indexOf(b.cat) + 1) || 99));
+  const subs = new Set(lista.map(p => p.cat)).size > 1;
+  $('grade').innerHTML = lista.map((p, i) => {
+    const tit = subs && (i === 0 || lista[i - 1].cat !== p.cat) ? `<h3 class="sub-cat">${esc(SUBTITULO[p.cat] || p.cat)}</h3>` : '';
     const sel = (lab, k, arr) => `<label class="campo">${lab}<select id="${k}-${p.id}">${arr.map((o, i) => `<option value="${i}">${esc(o.n ? o.n + ' · ' + brl(o.p) : o)}</option>`).join('')}</select></label>`;
     const v = precoDe(p, 0);
-    return `<article class="prod">
+    return tit + `<article class="prod">
       ${p.selo ? `<span class="selo">${esc(p.selo)}</span>` : ''}
       <div class="foto${p.contem ? ' contem' : ''}"><img id="foto-${p.id}" src="${esc(p.fotosModelos && p.fotosModelos[0] ? p.fotosModelos[0] : p.foto)}" alt="${esc(p.nome)}" loading="lazy"></div>
       <div class="info">
