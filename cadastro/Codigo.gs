@@ -7,6 +7,7 @@
    ===================================================================== */
 
 const SITE = 'https://florribeiroo.github.io/especiarias-da-flor/#assinantes';
+const WHATS = 'https://wa.me/5581998197366';
 const FUSO = 'America/Recife';
 const COLUNAS = ['Cadastro em', 'Status', 'Válida até', 'Nome', 'Nascimento', 'WhatsApp', 'E-mail', 'Plano', 'Endereço', 'Responsável (menor de 18)', 'WhatsApp do responsável', 'Aceites', 'Código', 'Código enviado em'];
 const C = {status: 2, validade: 3, nome: 4, email: 7, plano: 8, codigo: 13, enviado: 14};
@@ -79,7 +80,7 @@ function cadastrar(d) {
   try {
     if (achar(email)) {
       // a tela responde igual, para não revelar quem já é do clube
-      if (!passouDoLimite('dup-' + email, 1, 3600)) MailApp.sendEmail(email, 'Você já tem cadastro no clube', 'Oi! Este e-mail já tem cadastro no clube Especiarias da Flor.\n\nPara entrar ou receber seu código de novo: ' + SITE + '\nSe quiser corrigir algum dado, fale com a gente pelo WhatsApp.\n\nCom carinho, Flor Ribeiro');
+      if (!passouDoLimite('dup-' + email, 1, 3600)) enviarEmail(email, 'Você já tem cadastro no clube', 'Oi! Este e-mail já tem cadastro no clube Especiarias da Flor.\n\nPara entrar ou receber seu código de novo: ' + SITE + '\nSe quiser corrigir algum dado, fale com a gente no WhatsApp: ' + WHATS + '\n\nCom carinho, Flor Ribeiro');
       return {ok: true};
     }
     const n = t(d.nascimento, 10).split('-');
@@ -96,12 +97,12 @@ function cadastrar(d) {
    Se o envio falhar (o Gmail tem limite por dia), o cadastro continua salvo. */
 function avisarCadastro(email, plano) {
   try {
-    MailApp.sendEmail(email, 'Recebemos seu cadastro no clube 🌸',
-      'Oi! Recebemos seu cadastro no clube Especiarias da Flor (' + plano + ').\n\nO pagamento é combinado pela loja, no WhatsApp (81) 99819-7366. Assim que ele for confirmado, você recebe outro e-mail com o seu código para entrar na área das assinantes.\n\nSe não foi você que se cadastrou, é só avisar pelo WhatsApp que a gente apaga.\n\nCom carinho, Flor Ribeiro');
+    enviarEmail(email, 'Recebemos seu cadastro no clube 🌸',
+      'Oi! Recebemos seu cadastro no clube Especiarias da Flor (' + plano + ').\n\nO pagamento é combinado pela loja, no WhatsApp: ' + WHATS + '\n\nAssim que ele for confirmado, você recebe outro e-mail com o seu código para entrar na área das assinantes.\n\nSe não foi você que se cadastrou, é só avisar pelo WhatsApp e a gente apaga.\n\nCom carinho, Flor Ribeiro');
   } catch (x) { console.error(x); }
   try {
     const adm = PropertiesService.getScriptProperties().getProperty('ADMIN');
-    if (adm) MailApp.sendEmail(adm, 'Cadastro novo no clube', 'Chegou um cadastro novo (' + plano + ').\n\nConfira o pagamento e mude o Status para "Ativa" na planilha: ' + planilha().getUrl());
+    if (adm) enviarEmail(adm, 'Cadastro novo no clube', 'Chegou um cadastro novo (' + plano + ').\n\nConfira o pagamento e mude o Status para "Ativa" na planilha: ' + planilha().getUrl());
   } catch (x) { console.error(x); }
 }
 
@@ -145,12 +146,21 @@ function aoEditar(e) {
 }
 
 function enviarCodigo(p) {
-  MailApp.sendEmail(p.email, 'Seu acesso à área das assinantes 🌸',
+  enviarEmail(p.email, 'Seu acesso à área das assinantes 🌸',
     'Oi, ' + p.nome.split(/\s+/)[0] + '!\n\nSua assinatura do clube Especiarias da Flor está ativa. Que bom ter você com a gente!\n\nSeu código de acesso: ' + p.codigo +
     '\nEntre com este e-mail e o código em: ' + SITE + '\n\nO código é só seu, não compartilhe.\n\nCom carinho, Flor Ribeiro');
 }
 
 /* ---------- ajudantes ---------- */
+/* manda o texto simples e também uma versão em que os endereços viram links com nome */
+function enviarEmail(para, assunto, corpo) {
+  const html = corpo.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+    .replace(/(?:WhatsApp: )?https:\/\/[^\s<]+/g, u => {
+      const url = u.replace('WhatsApp: ', '');
+      return '<a href="' + url + '">' + (url === WHATS ? 'WhatsApp' : url === SITE ? 'Área das assinantes' : 'Abrir a planilha') + '</a>';
+    }).replace(/\n/g, '<br>');
+  MailApp.sendEmail(para, assunto, corpo, {name: 'Especiarias da Flor', htmlBody: html});
+}
 function planilha() { return SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty('PLANILHA')); }
 function aba(n) { return planilha().getSheetByName(n); }
 function erro(m) { return {ok: false, erro: m}; }
