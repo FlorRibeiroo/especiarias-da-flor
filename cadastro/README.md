@@ -12,7 +12,7 @@ O site é estático e público, então os cadastros ficam numa **planilha privad
 
 ## No dia a dia
 
-- **Quem assina pela loja** passa pelo cadastro antes de ir para o WhatsApp.
+- **Quem assina pela loja** abre o cadastro ao tocar em "Assinar" e depois finaliza pela sacola.
 - **Assinou por fora do site?** Mande o link direto do formulário: <https://florribeiroo.github.io/especiarias-da-flor/#cadastro>
 - **Cadastro novo** chega na aba *Assinantes* como "Aguardando pagamento". A pessoa recebe na hora um e-mail de confirmação, e você recebe um aviso.
 - **Pagou?** Mude o Status para **Ativa**. O código de acesso vai sozinho por e-mail e a validade é preenchida (2 meses ou 1 ano).
