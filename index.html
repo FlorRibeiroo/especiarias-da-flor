@@ -83,6 +83,9 @@ select,input[type=text],input[type=tel],textarea{width:100%;min-height:44px;bord
 /* clube */
 .clube{background:var(--tinta);color:var(--creme)}
 .clube .titulo p{color:#e9d6e4}
+.clube .titulo p + p{margin-top:10px}
+.clube .titulo .oi{font-family:Fraunces,Georgia,serif;font-style:italic;font-size:24px;color:var(--mel);margin-top:10px}
+.clube .titulo p b{color:#fff}
 .clube-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
 @media(max-width:820px){.clube-grid{grid-template-columns:1fr}}
 .ritmo{display:grid;gap:14px;margin:0;padding:0;list-style:none}
@@ -232,7 +235,9 @@ legend{font:600 19px Fraunces,serif;margin-bottom:6px}
     <div class="titulo">
       <div>
         <h2>Leia, escreva <em>e receba um mimo em casa</em></h2>
-        <p>Participar do clube e dos encontros bimestrais é gratuito. Quem assina ganha muito mais: o kit surpresa com 5 itens ligados à leitura, os convites de escrita de todo mês e um cuidado especial a cada bimestre.</p>
+        <p class="oi">Oi, tudo bem? Que bom ter você por aqui! 🌸</p>
+        <p>Este é o nosso clube de leitura e escrita: um cantinho acolhedor para quem quer ler mais, escrever sem medo e ter companhia nessa caminhada. A cada dois meses a gente escolhe um livro, lê junto, cada uma no seu ritmo, e se encontra para conversar sobre ele. Você vai adorar fazer parte!</p>
+        <p>E tem mais: o clube tem um <b>grupinho informativo no WhatsApp</b>, formado a cada ano, onde chegam os avisos do livro do bimestre, as datas dos encontros e as novidades. É um grupo de recados, não de conversa: o bate-papo sobre a leitura fica para os nossos encontros. Entrar no clube, no grupinho e nos encontros é gratuito. Quem assina recebe também o kit surpresa e os convites de escrita do mês.</p>
       </div>
     </div>
     <div class="clube-grid">
@@ -421,7 +426,7 @@ const CHAVEIROS = ['Snoopy','Hello Kitty','Stitch','Patinha amarela','Patinha pr
 const CHAVEIRO_PRECO = 10, ATACADO_QTD = 10, ATACADO_PRECO = 75;
 
 const PLANOS = [
-  {id:'clube-gratis', nome:'Participar do clube', valor:0, txt:'Grátis', itens:['Entrar na comunidade do clube','Indicação do livro do bimestre (o livro não está incluso)','Encontro (meet ou live) a cada 2 meses'], botao:'Quero participar'},
+  {id:'clube-gratis', nome:'Participar do clube', valor:0, txt:'Grátis', itens:['Grupo informativo do clube no WhatsApp','Indicação do livro do bimestre (o livro não está incluso)','Encontro (meet ou live) a cada 2 meses'], botao:'Quero participar'},
   {id:'clube-avulso', nome:'Assinatura do bimestre', valor:49.90, txt:'R$ 49,90', sub:' por bimestre', itens:['Tudo do plano grátis','Kit surpresa com 5 itens ligados à leitura','Convites de escrita mensais, com temas semanais','Entrega no Recife: R$ 20'], botao:'Assinar este bimestre', frete:true},
   {id:'clube-anual', nome:'Assinatura anual', valor:359, txt:'R$ 359', sub:' por 1 ano (6 kits)', selo:'Mais vantajosa', itens:['Tudo do plano grátis','6 kits surpresa, com 5 itens cada, um a cada 2 meses','Convites de escrita o ano inteiro, com temas semanais','Entrega grátis no Recife','Cada kit sai por R$ 59,83 com entrega, contra R$ 69,90 no bimestre'], botao:'Assinar o ano todo', destaque:true, economia:'Economize R$ 60,40 no Recife', frete:true},
 ];
