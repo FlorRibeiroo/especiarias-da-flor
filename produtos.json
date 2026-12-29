@@ -251,7 +251,17 @@
         "Alfaia de maracatu",
         "Coroa de maracatu"
       ],
-      "visivel": true
+      "visivel": true,
+      "fotosModelos": [
+        "img/mp10-la-ursa.jpg",
+        "img/mp10-sombrinha.jpg",
+        "img/mp10-galo.jpg",
+        "img/mp10-caranguejo.jpg",
+        "img/mp10-boneco.jpg",
+        "img/mp10-mandacaru.jpg",
+        "img/mp10-alfaia.jpg",
+        "img/mp10-coroa.jpg"
+      ]
     },
     {
       "id": "mp-pe",
