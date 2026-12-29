@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Especiarias da Flor | Clube e Papelaria</title>
+<meta name="claude:search" content="Loja online de papelaria feita em impressão 3D e clube de leitura e escrita. A pessoa escolhe marca-páginas, clipes, caixinhas e o kit do clube, põe no carrinho e finaliza o pedido pelo WhatsApp. Visual rosa-pink com flor de páginas creme, como uma vitrine de lojinha.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ===== CORES DA MARCA ===== */
+:root{color-scheme:light;--pink:#FF3D7F;--rosa:#FFE1EA;--creme:#FFF6EC;--tinta:#2A1530;--mel:#FFB000;--salvia:#5E8C6E;--vinho:#B3124F;--linha:#F1D9D0}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--creme);color:var(--tinta);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+h1 em,h2 em{font-weight:400;font-style:italic}
+a{color:inherit}
+button,select,input,textarea{font:inherit;font-size:16px}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--mel);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+
+/* topo */
+header{position:sticky;top:0;z-index:20;background:var(--pink);color:var(--creme)}
+header .wrap{display:flex;align-items:center;gap:14px;height:64px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 20px Fraunces,serif}
+.marca svg{width:36px;height:36px;flex:none}
+nav{margin-left:auto;display:flex;gap:18px;font-weight:500}
+nav a{text-decoration:none;opacity:.92}
+.btn-sacola{display:flex;align-items:center;gap:8px;background:var(--creme);color:var(--vinho);border:0;border-radius:999px;padding:10px 16px;font-weight:700;min-height:44px}
+.btn-sacola b{background:var(--pink);color:#fff;border-radius:999px;padding:0 8px;font-size:14px}
+@media(max-width:720px){nav{display:none}.btn-sacola{margin-left:auto}.marca span{font-size:17px}}
+
+/* capa */
+.capa{background:var(--pink);color:var(--creme);position:relative;overflow:hidden}
+.capa .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:30px;align-items:center;padding-top:40px;padding-bottom:56px}
+.capa h1{font-size:clamp(38px,6vw,64px)}
+.capa p{font-size:18px;max-width:34em;margin:18px 0 26px;opacity:.95}
+.capa .flor{width:100%;max-width:440px;justify-self:center;filter:drop-shadow(0 20px 40px rgba(120,10,50,.25))}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{border:2px solid rgba(255,246,236,.55);border-radius:999px;padding:8px 16px;font-weight:500}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:999px;padding:12px 24px;font-weight:700;text-decoration:none;border:0}
+.cta.creme{background:var(--creme);color:var(--vinho)}
+.cta.pink{background:var(--pink);color:#fff}
+.cta.verde{background:#1f9d55;color:#fff}
+.cta.contorno{background:transparent;border:2px solid currentColor}
+@media(max-width:720px){.capa .wrap{grid-template-columns:1fr}.capa .flor{max-width:230px;order:-1}}
+
+/* seções */
+section{padding:56px 0}
+.titulo{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin-bottom:24px}
+.titulo h2{font-size:clamp(32px,4.5vw,46px)}
+.titulo p{margin:6px 0 0;max-width:40em;color:#5a4560}
+.filtros{display:flex;flex-wrap:wrap;gap:8px}
+.filtros button{border:2px solid var(--linha);background:#fff;border-radius:999px;padding:8px 16px;min-height:44px;font-weight:500}
+.filtros button[aria-pressed=true]{background:var(--tinta);border-color:var(--tinta);color:#fff}
+
+/* vitrine */
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.prod{background:#fff;border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 10px 30px rgba(120,20,60,.08)}
+.prod .foto{aspect-ratio:4/3;background:#F7EFE6;display:flex;align-items:center;justify-content:center}
+.prod .foto img{width:100%;height:100%;object-fit:cover}
+.prod .foto.contem img{object-fit:contain;padding:10px}
+.prod .info{padding:18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.prod h3{font-size:22px}
+.prod p{margin:0;color:#5a4560;font-size:15px}
+.preco{font:700 22px "DM Sans";color:var(--vinho)}
+.preco small{font-weight:500;font-size:14px;color:#7a6580}
+.consulta{color:var(--salvia);font-weight:700;font-size:17px}
+label.campo{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:500}
+select,input[type=text],input[type=tel],textarea{width:100%;min-height:44px;border:2px solid var(--linha);border-radius:12px;padding:8px 12px;background:#fff;color:var(--tinta)}
+.linha-qtd{display:flex;gap:10px;align-items:center;margin-top:auto}
+.qtd{display:flex;align-items:center;border:2px solid var(--linha);border-radius:999px}
+.qtd button{width:40px;height:40px;border:0;background:none;font-size:20px;color:var(--vinho)}
+.qtd span{min-width:26px;text-align:center;font-weight:700}
+.add{flex:1;min-height:44px;border:0;border-radius:999px;background:var(--pink);color:#fff;font-weight:700}
+.add.ok{background:var(--salvia)}
+.selo{position:absolute;margin:12px;background:var(--mel);color:var(--tinta);font-weight:700;font-size:13px;border-radius:999px;padding:4px 12px}
+.prod{position:relative}
+
+/* clube */
+.clube{background:var(--tinta);color:var(--creme)}
+.clube .titulo p{color:#e9d6e4}
+.clube-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+@media(max-width:820px){.clube-grid{grid-template-columns:1fr}}
+.ritmo{display:grid;gap:14px;margin:0;padding:0;list-style:none}
+.ritmo li{display:flex;gap:14px;align-items:flex-start;background:rgba(255,246,236,.07);border-radius:18px;padding:16px}
+.ritmo b{display:block;font:600 20px Fraunces,serif}
+.ritmo .ic{flex:none;width:44px;height:44px;border-radius:50%;background:var(--pink);display:grid;place-items:center}
+.ritmo .ic svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.kit{margin-top:18px;color:#e9d6e4}
+.planos{display:grid;gap:14px}
+.plano{background:var(--creme);color:var(--tinta);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.plano h3{font-size:26px}
+.plano .valor{font:700 30px "DM Sans";color:var(--vinho)}
+.plano .valor small{font-size:15px;font-weight:500;color:#7a6580}
+.plano.destaque{background:var(--mel)}
+.plano.destaque .valor{color:var(--tinta)}
+.plano ul{margin:0;padding-left:18px}
+.plano .cta{align-self:flex-start;margin-top:6px}
+
+/* como comprar */
+.passos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;counter-reset:p;padding:0;margin:0;list-style:none}
+.passos li{background:#fff;border-radius:20px;padding:20px;counter-increment:p}
+.passos li::before{content:counter(p);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--pink);color:#fff;font:600 20px Fraunces,serif;margin-bottom:10px}
+.passos b{display:block;font:600 19px Fraunces,serif;margin-bottom:4px}
+.passos p{margin:0;color:#5a4560}
+
+.kit-tit{font-size:24px;margin:26px 0 12px}
+.kit-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.kit-grid li{background:var(--creme);color:var(--tinta);border-radius:16px;padding:14px;font-weight:500;font-size:15px;display:flex;flex-direction:column;gap:8px}
+.kit-grid svg{width:32px;height:32px;fill:none;stroke:var(--pink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.economia{background:var(--tinta);color:var(--mel);border-radius:999px;padding:4px 12px;font-weight:700;font-size:14px;align-self:flex-start}
+.clube{background:var(--tinta) radial-gradient(circle at 90% 10%,rgba(255,61,127,.35),transparent 45%)}
+.frete{background:#fff;border:2px dashed var(--pink);border-radius:14px;padding:12px;font-size:14px;display:grid;gap:8px}
+.frete .cep{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.frete code{font:700 18px "DM Sans";color:var(--vinho);letter-spacing:.04em}
+.mini{border:2px solid var(--pink);background:#fff;color:var(--vinho);border-radius:999px;padding:6px 14px;font-weight:700;min-height:36px;text-decoration:none;display:inline-flex;align-items:center}
+.politica{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:22px}
+.politica div{background:var(--rosa);border-radius:18px;padding:16px;font-size:15px}
+.politica b{display:block;font:600 18px Fraunces,serif;margin-bottom:4px}
+.capa p,.titulo p,.prod p,.passos p,.politica div,.kit,.ritmo li div,.plano li,.frete span,.aviso{text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto}
+.prod p{min-height:4.7em}
+.prod h3{min-height:2.1em;display:flex;align-items:flex-end}
+.titulo p{max-width:46em}
+footer{background:var(--pink);color:var(--creme);padding:36px 0}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
+footer p{margin:4px 0}
+
+/* sacola (gaveta) */
+.fundo{position:fixed;inset:0;background:rgba(42,21,48,.45);z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
+.fundo.aberto{opacity:1;pointer-events:auto}
+aside{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--creme);z-index:50;transform:translateX(102%);transition:transform .25s;display:flex;flex-direction:column}
+aside.aberto{transform:none}
+aside .cab{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;background:var(--pink);color:var(--creme)}
+aside .cab h2{font-size:26px}
+aside .cab button{background:none;border:0;color:inherit;font-size:30px;width:44px;height:44px}
+aside .corpo{overflow-y:auto;padding:16px 20px;flex:1;display:flex;flex-direction:column;gap:14px}
+.item{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;background:#fff;border-radius:16px;padding:10px}
+.item img{width:64px;height:64px;object-fit:cover;border-radius:10px;background:#F7EFE6}
+.item b{display:block;font-size:15px}
+.item small{color:#7a6580;display:block}
+.item .rem{background:none;border:0;color:var(--vinho);font-size:14px;text-decoration:underline;min-height:32px;padding:0}
+.vazio{text-align:center;color:#7a6580;padding:30px 0}
+.resumo{border-top:2px dashed var(--linha);padding-top:12px;display:grid;gap:4px}
+.resumo div{display:flex;justify-content:space-between}
+.resumo .total{font:700 20px "DM Sans";color:var(--vinho)}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:10px}
+legend{font:600 19px Fraunces,serif;margin-bottom:6px}
+.opcoes{display:grid;gap:8px}
+.opcoes label{display:flex;gap:10px;align-items:flex-start;background:#fff;border:2px solid var(--linha);border-radius:14px;padding:10px 12px;cursor:pointer}
+.opcoes input{margin-top:4px;accent-color:var(--pink);width:18px;height:18px}
+.opcoes label:has(input:checked){border-color:var(--pink)}
+.aviso{font-size:14px;color:#7a6580;margin:0}
+.rodape-sacola{padding:14px 20px;border-top:1px solid var(--linha);background:#fff}
+.rodape-sacola .cta{width:100%}
+.rodape-sacola .cta[aria-disabled=true]{opacity:.45;pointer-events:none}
+.erro{color:var(--vinho);font-size:14px;font-weight:500;margin:6px 0 0;min-height:1em}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,120px);background:var(--tinta);color:#fff;padding:12px 20px;border-radius:999px;z-index:60;transition:transform .25s;font-weight:500}
+.toast.on{transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="marca" href="#inicio" aria-label="Especiarias da Flor, início">
+      <svg viewBox="-105 -105 210 210" aria-hidden="true" id="logo-mini"></svg>
+      <span>Especiarias da Flor</span>
+    </a>
+    <nav aria-label="Seções">
+      <a href="#clube">Clube</a>
+      <a href="#loja">Papelaria</a>
+      <a href="#como-comprar">Como comprar</a>
+    </nav>
+    <button class="btn-sacola" id="abrir-sacola" aria-label="Abrir sacola">Sacola <b id="conta">0</b></button>
+  </div>
+</header>
+
+<div class="capa" id="inicio">
+  <div class="wrap">
+    <div>
+      <h1>Clube de leitura, escrita <em>e papelaria</em></h1>
+      <p>Marca-páginas, clipes e mimos impressos em 3D aqui no Recife, com a cara da nossa cultura. Escolha, coloque na sacola e finalize o pedido pelo WhatsApp. Sem cadastro, sem aplicativo.</p>
+      <div class="chips" style="margin-bottom:26px">
+        <span class="chip">Feito no Recife</span>
+        <span class="chip">Pix ou cartão</span>
+        <span class="chip">Pedido pelo WhatsApp</span>
+      </div>
+      <div class="chips"><a class="cta creme" href="#clube">Assinar o clube</a>
+      <a class="cta contorno" href="#loja">Ver a papelaria</a></div>
+    </div>
+    <svg class="flor" viewBox="-105 -105 210 210" id="logo-grande" role="img" aria-label="Flor de páginas, símbolo da loja"></svg>
+  </div>
+</div>
+
+<section class="clube" id="clube">
+  <div class="wrap">
+    <div class="titulo">
+      <div>
+        <h2>Leia, escreva <em>e receba um mimo em casa</em></h2>
+        <p>A entrada no clube é gratuita. Quem quiser, assina e recebe o kit de papelaria de cada leitura, com chá ou cheirinho para criar o seu cantinho.</p>
+      </div>
+    </div>
+    <div class="clube-grid">
+      <div>
+        <ul class="ritmo">
+          <li><span class="ic"><svg viewBox="0 0 64 64"><path d="M8 14c8-4 16-4 24 2v38c-8-6-16-6-24-2z"/><path d="M56 14c-8-4-16-4-24 2v38c8-6 16-6 24-2z"/></svg></span><div><b>1 leitura a cada 2 meses</b>Um livro escolhido para lermos juntas, no nosso ritmo.</div></li>
+          <li><span class="ic"><svg viewBox="0 0 64 64"><rect x="8" y="16" width="36" height="32" rx="6"/><path d="M44 28l12-8v24l-12-8z"/></svg></span><div><b>Meet ou live a cada 2 meses</b>Um encontro para conversar sobre a leitura do bimestre.</div></li>
+          <li><span class="ic"><svg viewBox="0 0 64 64"><path d="M44 8l12 12-30 30-14 2 2-14z"/></svg></span><div><b>1 convite de escrita por mês</b>Com temas semanais para escrever um pouquinho de cada vez.</div></li>
+        </ul>
+        <h3 class="kit-tit">O que vem no kit</h3>
+        <ul class="kit-grid">
+          <li><svg viewBox="0 0 64 64"><rect x="14" y="8" width="38" height="48" rx="4"/><line x1="22" y1="8" x2="22" y2="56"/><line x1="28" y1="22" x2="44" y2="22"/><line x1="28" y1="30" x2="44" y2="30"/></svg>Caderninho de anotações</li>
+          <li><svg viewBox="0 0 64 64"><path d="M20 8h24v48L32 46 20 56z"/></svg>Marca-páginas personalizados</li>
+          <li><svg viewBox="0 0 64 64"><path d="M12 12h40v26L38 52H12z"/><path d="M52 38H38v14"/></svg>Adesivos</li>
+          <li><svg viewBox="0 0 64 64"><path d="M40 8l16 16-26 26H14V34z"/><line x1="10" y1="56" x2="30" y2="56"/></svg>Marca-texto</li>
+          <li><svg viewBox="0 0 64 64"><path d="M46 8l10 10-32 32-14 4 4-14z"/><line x1="40" y1="14" x2="50" y2="24"/></svg>Caneta</li>
+          <li><svg viewBox="0 0 64 64"><path d="M12 26h32v14a16 16 0 0 1-32 0z"/><path d="M44 30h4a6 6 0 0 1 0 12h-5"/><path d="M22 18c0-5 6-5 6-10M32 18c0-5 6-5 6-10"/></svg>Saquinho de chá ou um cheirinho para o ambiente</li>
+        </ul>
+        <p class="kit">Um kit novo a cada leitura, pensado para o livro do bimestre.</p>
+      </div>
+      <div class="planos" id="planos"></div>
+    </div>
+  </div>
+</section>
+
+<section id="loja">
+  <div class="wrap">
+    <div class="titulo">
+      <div>
+        <h2>Papelaria <em>com afeto</em></h2>
+        <p>Peças leves de PLA, impressas uma a uma. Onde aparece "preço sob consulta", é só pôr na sacola: a gente confirma o valor no WhatsApp.</p>
+      </div>
+      <div class="filtros" id="filtros" role="group" aria-label="Filtrar produtos"></div>
+    </div>
+    <div class="grade" id="grade"></div>
+  </div>
+</section>
+
+
+
+<section id="como-comprar">
+  <div class="wrap">
+    <div class="titulo"><div><h2>Como <em>comprar</em></h2></div></div>
+    <ol class="passos">
+      <li><b>Escolha</b><p>Veja a papelaria e o clube, escolha o modelo e a quantidade.</p></li>
+      <li><b>Sacola</b><p>Toque em "Pôr na sacola". Pode juntar vários produtos.</p></li>
+      <li><b>Entrega e pagamento</b><p>Na sacola, diga se é do Recife ou de fora e se paga com Pix ou cartão.</p></li>
+      <li><b>WhatsApp</b><p>Toque em "Finalizar no WhatsApp". O pedido vai prontinho e a gente responde por lá.</p></li>
+    </ol>
+    <div class="politica">
+      <div><b>Entrega no Recife</b>R$ 20. Na assinatura anual do clube, a entrega no Recife é grátis.</div>
+      <div><b>Fora do Recife</b>Enviamos pelos Correios. Simule o frete na <a href="https://www.correios.com.br/enviar/precos-e-prazos" target="_blank" rel="noopener">calculadora dos Correios</a> com o CEP de origem <b style="display:inline;font:inherit;font-weight:700">52030-172</b> (Encruzilhada, Recife). O valor final é confirmado no WhatsApp.</div>
+      <div><b>Pagamento</b>Depois que você envia o pedido, mandamos pelo WhatsApp a chave Pix ou o link do cartão (InfinitePay).</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <p style="font:600 22px Fraunces,serif">Especiarias da Flor</p>
+      <p>Clube de leitura, escrita e papelaria · peças feitas pela Leflor3D Presentes</p>
+    </div>
+    <div>
+      <p>WhatsApp: <a id="whats-rodape" href="#">(81) 99819-7366</a></p>
+      <p>Rua Marechal Deodoro, 94, Encruzilhada, Recife/PE</p>
+      <p><a href="https://claude.ai/artifact/Cwh6wgPbAjHhq9mNX485Aw" target="_blank" rel="noopener" style="opacity:.8;font-size:14px">Área da administradora</a></p>
+    </div>
+  </div>
+</footer>
+
+<div class="fundo" id="fundo"></div>
+<aside id="sacola" aria-label="Sacola" aria-hidden="true">
+  <div class="cab"><h2>Sua sacola</h2><button id="fechar" aria-label="Fechar sacola">×</button></div>
+  <div class="corpo">
+    <div id="itens"></div>
+    <div class="resumo" id="resumo"></div>
+    <fieldset>
+      <legend>Seus dados</legend>
+      <label class="campo">Nome<input type="text" id="nome" autocomplete="name"></label>
+      <label class="campo">Endereço de entrega<textarea id="local" rows="3" autocomplete="street-address" placeholder="Rua, número, complemento, bairro, cidade e CEP"></textarea></label>
+      <p class="aviso">Seus dados vão só para o nosso WhatsApp, para combinar o pagamento e a entrega.</p>
+    </fieldset>
+    <fieldset>
+      <legend>Entrega</legend>
+      <div class="opcoes">
+        <label><input type="radio" name="entrega" id="ent-recife" value="recife" checked><span><b>Recife</b><br><span id="txt-recife">Entrega por R$ 20</span></span></label>
+        <label><input type="radio" name="entrega" id="ent-fora" value="fora"><span><b>Fora do Recife</b><br>Correios: frete cotado no WhatsApp</span></label>
+      </div>
+      <div class="frete" id="frete" hidden>
+        <span>Quer ter uma ideia do frete antes? Use a calculadora dos Correios com o nosso CEP de origem:</span>
+        <span class="cep"><code>52030-172</code><button type="button" class="mini" id="copiar-cep">Copiar CEP</button><a class="mini" href="https://www.correios.com.br/enviar/precos-e-prazos" target="_blank" rel="noopener">Calcular nos Correios</a></span>
+        <span>Origem: Rua Marechal Deodoro, 94, Encruzilhada, Recife/PE.</span>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Pagamento</legend>
+      <div class="opcoes">
+        <label><input type="radio" name="pag" id="pag-pix" value="Pix" checked><span><b>Pix</b></span></label>
+        <label><input type="radio" name="pag" id="pag-cartao" value="Cartão (link InfinitePay)"><span><b>Cartão</b><br>Enviamos o link de pagamento InfinitePay</span></label>
+      </div>
+      <p class="aviso">Você recebe a chave Pix ou o link do cartão pelo WhatsApp, depois que confirmarmos o pedido.</p>
+    </fieldset>
+    <label class="campo">Observação (opcional)<textarea id="obs" rows="2" placeholder="Nome para personalizar, cor preferida..."></textarea></label>
+  </div>
+  <div class="rodape-sacola">
+    <a class="cta verde" id="finalizar" href="#" target="_blank" rel="noopener">Finalizar no WhatsApp</a>
+    <p class="erro" id="erro"></p>
+  </div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+/* =====================================================================
+   CONFIGURAÇÃO DA LOJA: para mudar preço, produto ou número, edite aqui.
+   preco: null  = "preço sob consulta" (vai para a sacola e é combinado no WhatsApp)
+   ===================================================================== */
+const WHATSAPP = '5581998197366';      // 55 + DDD + número, só algarismos
+const ENTREGA_RECIFE = 20;             // R$ da entrega no Recife
+
+const PERSONAGENS = ['Sortidos','La Ursa','Sombrinha de frevo','Boneco de Olinda','Galo da Madrugada','Caboclo de lança','Alfaia de maracatu','Mandacaru','Coroa de maracatu','Caranguejo do mangue','Estandarte'];
+
+const PRODUTOS = [
+  {id:'kit-clipes', cat:'Clipes', nome:'Clipes pernambucanos com caixinha', foto:'img/kit-clipes.jpg', contem:true, selo:'Mais pedido',
+   desc:'Clipes marcadores fininhos com personagens do nosso Carnaval, numa caixinha de tampa de correr.',
+   opcoes:[{n:'Kit 10 clipes + caixinha', p:25},{n:'Caixinha + 5 clipes', p:20},{n:'Só a caixinha', p:12}]},
+  {id:'porta-recados', cat:'Mesa', nome:'Porta-recados', foto:'img/porta-recados.jpg', contem:true,
+   desc:'Personagem com clipe na cabeça para prender fotos e recadinhos, numa base de encaixe.',
+   opcoes:[{n:'Porta-recados', p:12},{n:'Porta-recados + 5 clipes', p:18},{n:'Porta-recados + 10 clipes', p:22},{n:'Porta-recados + prendedor de caneta', p:18}],
+   modelos:PERSONAGENS},
+  {id:'prendedor', cat:'Mesa', nome:'Prendedor de caneta', foto:'img/prendedor.jpg', contem:true,
+   desc:'Prende a caneta na capa do caderno. Fininho, com personagem pernambucano.',
+   opcoes:[{n:'1 prendedor', p:8},{n:'3 prendedores', p:20}], modelos:PERSONAGENS},
+  {id:'chaveiros', cat:'Chaveiros', nome:'Chaveiros fofos', foto:'img/chaveiros.jpg', selo:'Atacado 25% OFF',
+   desc:'Chaveiros impressos em 3D, para enfeitar a mochila, o estojo e o caderno. 22 modelos, entregues em embalagem holográfica.',
+   opcoes:[{n:'1 chaveiro', p:10},{n:'10 chaveiros (atacado, pode misturar)', p:75}], modelos:['01 Snoopy','02 Hello Kitty','03 Stitch','04 Patinha amarela','05 Patinha preta e rosé','06 Concha rosé','07 Múmia fofinha','08 Caveirinha branca','09 Caveirinha amarela','10 Caveirinha preta','11 Baby Yoda','12 Darth Vader','13 Stormtrooper','14 Alien','15 Creeper','16 Cogumelo pixel','17 GTA','18 BTS','19 Monster','20 Anilha CrossFit','21 Câmera preta','22 Câmera verde']},
+  {id:'mp-gatinho', cat:'Marca-páginas', nome:'Marca-página gatinho', foto:'img/gatinho.jpg',
+   desc:'Gatinho pendurado na página, com as patinhas na borda do livro.', preco:null},
+  {id:'mp-espacial', cat:'Marca-páginas', nome:'Marca-páginas espaciais', foto:'img/espacial.jpg',
+   desc:'Clipe marca-página com lua, cometa, satélite, foguete ou planeta.', preco:null,
+   modelos:['Lua','Cometa','Satélite','Foguete','Planeta','Kit com os 5']},
+  {id:'mp-religiosos', cat:'Marca-páginas', nome:'Marca-páginas religiosos', foto:'img/religiosos.jpg', contem:true,
+   desc:'Clipe marca-página para Bíblia e livros de oração, em azul ou preto.', preco:null,
+   modelos:['ECC','Espírito Santo','Sagrada Família','Nossa Senhora','Kit com os 4'], cores:['Azul','Preto']},
+  {id:'mp-snoopy', cat:'Marca-páginas', nome:'Marca-páginas Turma do Snoopy', foto:'img/snoopy.jpg', contem:true,
+   desc:'Clipe marca-página com os personagens da turma, em azul. Oito modelos para escolher ou o kit completo.', preco:null,
+   modelos:['Modelo 01','Modelo 02','Modelo 03','Modelo 04','Modelo 05','Modelo 06','Modelo 07','Modelo 08','Kit com os 8']},
+  {id:'mp-stranger', cat:'Marca-páginas', nome:'Marca-páginas Stranger Things', foto:'img/stranger.jpg', contem:true,
+   desc:'Clipe marca-página verde com brilho, com os personagens da série. Oito modelos ou o kit completo.', preco:null,
+   modelos:['Modelo 01','Modelo 02','Modelo 03','Modelo 04','Modelo 05','Modelo 06','Modelo 07','Modelo 08','Kit com os 8']},
+  {id:'mp-pe', cat:'Marca-páginas', nome:'Marca-páginas pernambucanos', foto:'img/mp-pe.jpg', contem:true,
+   desc:'Marca-páginas de 10 cm em duas cores, com personagens da cultura pernambucana.', preco:null,
+   modelos:['La Ursa','Sombrinha de frevo','Boneco de Olinda','Galo da Madrugada','Caboclo de lança','Alfaia de maracatu','Mandacaru','Coroa de maracatu']},
+  {id:'mp-autorais', cat:'Marca-páginas', nome:'Marca-páginas autorais', foto:'img/mp-autorais.jpg', contem:true,
+   desc:'Desenhos exclusivos: Sankofa, livro, gatinho leitor, coruja, girassol e inicial com nome.', preco:null,
+   modelos:['Sombrinha de frevo','Coração Sankofa','Livro apaixonado','Gatinho leitor','Coruja sábia','Girassol','Lua e estrelas','Inicial com nome (escreva o nome na observação)']},
+];
+
+const PLANOS = [
+  {id:'clube-gratis', nome:'Participar do clube', valor:0, txt:'Grátis', itens:['Leitura bimestral','Meet ou live do bimestre','Convites de escrita do mês'], botao:'Quero participar'},
+  {id:'clube-avulso', nome:'Kit avulso', valor:49.90, txt:'R$ 49,90', sub:' por kit', itens:['Tudo do clube','Kit de papelaria da leitura','Entrega no Recife: R$ 20'], botao:'Pôr na sacola'},
+  {id:'clube-anual', nome:'Assinatura anual', valor:359, txt:'R$ 359', sub:' por 6 kits', itens:['Tudo do clube','6 kits: um a cada 2 meses','Entrega grátis no Recife','Fora do Recife: frete cotado'], botao:'Assinar o ano todo', destaque:true, economia:'Economize R$ 60,40 no Recife'},
+];
+/* ===================================================================== */
+
+const $ = i => document.getElementById(i);
+const novoCodigo = () => { const d = new Date(), p = n => String(n).padStart(2, '0'); return 'ED-' + String(d.getFullYear()).slice(2) + p(d.getMonth() + 1) + p(d.getDate()) + '-' + Math.random().toString(36).slice(2, 6).toUpperCase(); };
+let codigo = novoCodigo();
+const brl = v => 'R$ ' + v.toFixed(2).replace('.', ',');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let sacola = [];
+try { sacola = JSON.parse(localStorage.getItem('sacola-especiarias') || '[]'); } catch (e) { sacola = []; }
+const guardar = () => { try { localStorage.setItem('sacola-especiarias', JSON.stringify(sacola)); } catch (e) {} };
+
+/* flor de páginas (símbolo) */
+function flor(el, petala, linha, miolo) {
+  const P = []; for (let i = 0; i <= 40; i++) { const t = i/40, w = 34*Math.sin(Math.PI*t)**0.8*(1-0.15*t); P.push([w, -100*t]); }
+  for (let i = 40; i >= 0; i--) { const t = i/40, w = 34*Math.sin(Math.PI*t)**0.8*(1-0.15*t); P.push([-w, -100*t]); }
+  const d = 'M' + P.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' L') + 'Z';
+  el.innerHTML = [0,60,120,180,240,300].map(a => `<g transform="rotate(${a})"><path d="${d}" fill="${petala}"/><line x1="0" y1="-12" x2="0" y2="-88" stroke="${linha}" stroke-width="2.6"/></g>`).join('') + `<circle r="24" fill="${miolo}"/>`;
+}
+flor($('logo-mini'), '#FFF6EC', '#FF3D7F', '#FFB000');
+flor($('logo-grande'), '#FFF6EC', '#FF3D7F', '#FFB000');
+
+/* vitrine */
+const cats = ['Tudo', ...new Set(PRODUTOS.map(p => p.cat))];
+let filtro = 'Tudo';
+function desenharFiltros() {
+  $('filtros').innerHTML = cats.map(c => `<button type="button" data-cat="${esc(c)}" aria-pressed="${c === filtro}">${esc(c)}</button>`).join('');
+}
+function precoDe(p, iop) {
+  if (p.opcoes) return p.opcoes[iop].p;
+  return p.preco ?? null;
+}
+function desenharGrade() {
+  $('grade').innerHTML = PRODUTOS.filter(p => filtro === 'Tudo' || p.cat === filtro).map(p => {
+    const sel = (lab, k, arr) => `<label class="campo">${lab}<select id="${k}-${p.id}">${arr.map((o, i) => `<option value="${i}">${esc(o.n ? o.n + ' · ' + brl(o.p) : o)}</option>`).join('')}</select></label>`;
+    const v = precoDe(p, 0);
+    return `<article class="prod">
+      ${p.selo ? `<span class="selo">${esc(p.selo)}</span>` : ''}
+      <div class="foto${p.contem ? ' contem' : ''}"><img src="${esc(p.foto)}" alt="${esc(p.nome)}" loading="lazy"></div>
+      <div class="info">
+        <h3>${esc(p.nome)}</h3>
+        <p>${esc(p.desc)}</p>
+        <div id="preco-${p.id}">${v === null ? '<span class="consulta">Preço sob consulta</span>' : `<span class="preco">${p.opcoes && p.opcoes.length > 1 ? '<small>a partir de </small>' : ''}${brl(Math.min(...p.opcoes.map(o => o.p)))}</span>`}</div>
+        ${p.opcoes ? sel('Opção', 'op', p.opcoes) : ''}
+        ${p.modelos ? sel('Modelo', 'mod', p.modelos) : ''}
+        ${p.cores ? sel('Cor', 'cor', p.cores) : ''}
+        <div class="linha-qtd">
+          <div class="qtd"><button type="button" data-menos="${p.id}" aria-label="Menos">−</button><span id="q-${p.id}">1</span><button type="button" data-mais="${p.id}" aria-label="Mais">+</button></div>
+          <button type="button" class="add" data-add="${p.id}">Pôr na sacola</button>
+        </div>
+      </div>
+    </article>`;
+  }).join('');
+}
+$('filtros').addEventListener('click', e => {
+  const b = e.target.closest('button[data-cat]'); if (!b) return;
+  filtro = b.dataset.cat; desenharFiltros(); desenharGrade();
+});
+$('grade').addEventListener('click', e => {
+  const t = e.target;
+  if (t.dataset.mais || t.dataset.menos) {
+    const id = t.dataset.mais || t.dataset.menos, s = $('q-' + id);
+    s.textContent = Math.max(1, Math.min(99, +s.textContent + (t.dataset.mais ? 1 : -1)));
+  }
+  if (t.dataset.add) {
+    const p = PRODUTOS.find(x => x.id === t.dataset.add);
+    const g = k => $(k + '-' + p.id);
+    const iop = g('op') ? +g('op').value : 0;
+    const det = [p.opcoes ? p.opcoes[iop].n : '', p.modelos ? p.modelos[+g('mod').value] : '', p.cores ? p.cores[+g('cor').value] : ''].filter(Boolean).join(' · ');
+    adicionar({chave: p.id + '|' + det, nome: p.nome, det, preco: precoDe(p, iop), foto: p.foto, qtd: +$('q-' + p.id).textContent});
+    t.textContent = 'Na sacola ✓'; t.classList.add('ok');
+    setTimeout(() => { t.textContent = 'Pôr na sacola'; t.classList.remove('ok'); }, 1400);
+  }
+});
+
+/* planos do clube */
+$('planos').innerHTML = PLANOS.map(p => `<div class="plano${p.destaque ? ' destaque' : ''}">
+  ${p.economia ? `<span class="economia">${esc(p.economia)}</span>` : ''}
+  <h3>${esc(p.nome)}</h3>
+  <div class="valor">${esc(p.txt)}<small>${esc(p.sub || '')}</small></div>
+  <ul>${p.itens.map(i => `<li>${esc(i)}</li>`).join('')}</ul>
+  <button type="button" class="cta ${p.destaque ? 'pink' : 'pink'}" data-plano="${p.id}">${esc(p.botao)}</button>
+</div>`).join('');
+$('planos').addEventListener('click', e => {
+  const b = e.target.closest('[data-plano]'); if (!b) return;
+  const p = PLANOS.find(x => x.id === b.dataset.plano);
+  if (sacola.some(i => i.chave.startsWith('clube-')) && p.id !== 'clube-gratis') sacola = sacola.filter(i => !i.chave.startsWith('clube-'));
+  if (p.id === 'clube-gratis' && sacola.some(i => i.chave.startsWith('clube-'))) { aviso('Você já tem o clube na sacola'); abrir(); return; }
+  adicionar({chave: p.id, nome: 'Clube: ' + p.nome, det: p.id === 'clube-gratis' ? 'Inscrição gratuita' : (p.id === 'clube-anual' ? '6 kits, um a cada 2 meses' : '1 kit da leitura do bimestre'), preco: p.valor, foto: 'img/flor.jpg', qtd: 1, unico: true});
+  abrir();
+});
+
+/* sacola */
+function adicionar(it) {
+  const j = sacola.find(x => x.chave === it.chave);
+  if (j && !it.unico) j.qtd = Math.min(99, j.qtd + it.qtd); else if (!j) sacola.push(it);
+  guardar(); desenharSacola(); aviso('Adicionado à sacola');
+}
+function aviso(txt) { const t = $('toast'); t.textContent = txt; t.classList.add('on'); clearTimeout(aviso.t); aviso.t = setTimeout(() => t.classList.remove('on'), 1600); }
+const temAnual = () => sacola.some(i => i.chave === 'clube-anual');
+const soGratis = () => sacola.length > 0 && sacola.every(i => i.chave === 'clube-gratis');
+function contas() {
+  const conhecido = sacola.filter(i => i.preco !== null).reduce((s, i) => s + i.preco * i.qtd, 0);
+  const consulta = sacola.some(i => i.preco === null);
+  const recife = $('ent-recife').checked;
+  const entrega = soGratis() ? 0 : (recife ? (temAnual() ? 0 : ENTREGA_RECIFE) : null);
+  return {conhecido, consulta, entrega, total: conhecido + (entrega || 0)};
+}
+function desenharSacola() {
+  $('frete').hidden = !$('ent-fora').checked;
+  $('conta').textContent = sacola.reduce((s, i) => s + i.qtd, 0);
+  $('txt-recife').textContent = temAnual() ? 'Entrega grátis (clube anual)' : 'Entrega por ' + brl(ENTREGA_RECIFE);
+  if (!sacola.length) { $('itens').innerHTML = '<p class="vazio">Sua sacola está vazia.<br>Escolha algo na papelaria ou no clube.</p>'; $('resumo').innerHTML = ''; atualizarLink(); return; }
+  $('itens').innerHTML = sacola.map((i, k) => `<div class="item">
+    <img src="${esc(i.foto)}" alt="">
+    <div><b>${i.qtd} × ${esc(i.nome)}</b><small>${esc(i.det)}</small><small>${i.preco === null ? 'Preço sob consulta' : (i.preco === 0 ? 'Grátis' : brl(i.preco * i.qtd))}</small></div>
+    <button type="button" class="rem" data-rem="${k}">Tirar</button>
+  </div>`).join('');
+  const c = contas();
+  $('resumo').innerHTML = `<div><span>Produtos</span><span>${brl(c.conhecido)}${c.consulta ? ' + a consultar' : ''}</span></div>
+    <div><span>Entrega</span><span>${c.entrega === null ? 'a cotar' : (c.entrega === 0 ? 'grátis' : brl(c.entrega))}</span></div>
+    <div class="total"><span>Total</span><span>${brl(c.total)}${c.consulta || c.entrega === null ? ' +' : ''}</span></div>
+    ${c.consulta || c.entrega === null ? '<p class="aviso">O valor que falta é confirmado no WhatsApp antes do pagamento.</p>' : ''}`;
+  atualizarLink();
+}
+function mensagem() {
+  const c = contas(), recife = $('ent-recife').checked;
+  const L = ['Olá! Quero fazer um pedido pelo site Especiarias da Flor 🌸', 'Pedido: ' + codigo, ''];
+  sacola.forEach(i => L.push(`• ${i.qtd}x ${i.nome}${i.det ? ' (' + i.det + ')' : ''}: ${i.preco === null ? 'preço a consultar' : (i.preco === 0 ? 'grátis' : brl(i.preco * i.qtd))}`));
+  L.push('');
+  L.push(`Produtos: ${brl(c.conhecido)}${c.consulta ? ' + itens a consultar' : ''}`);
+  if (!soGratis()) L.push(`Entrega: ${recife ? 'Recife, ' + (c.entrega === 0 ? 'grátis' : brl(c.entrega)) : 'fora do Recife, frete a cotar'}`);
+  L.push(`Total: ${brl(c.total)}${c.consulta || c.entrega === null ? ' + valores a confirmar' : ''}`);
+  if (!soGratis()) L.push(`Pagamento: ${document.querySelector('input[name=pag]:checked').value}`);
+  L.push('');
+  L.push('Nome: ' + $('nome').value.trim());
+  L.push('Endereço: ' + $('local').value.trim().replace(/\s*\n\s*/g, ', '));
+  if ($('obs').value.trim()) L.push('Observação: ' + $('obs').value.trim());
+  return L.join('\n');
+}
+function atualizarLink() {
+  const a = $('finalizar');
+  let erro = '';
+  if (!sacola.length) erro = 'Coloque algo na sacola primeiro.';
+  else if (!$('nome').value.trim()) erro = 'Escreva seu nome para finalizar.';
+  else if (!$('local').value.trim()) erro = 'Escreva o endereço de entrega.';
+  $('erro').textContent = erro;
+  a.setAttribute('aria-disabled', erro ? 'true' : 'false');
+  a.href = erro ? '#' : 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(mensagem());
+}
+$('itens').addEventListener('click', e => {
+  const k = e.target.dataset.rem; if (k === undefined) return;
+  sacola.splice(+k, 1); guardar(); desenharSacola();
+});
+['nome', 'local', 'obs'].forEach(i => $(i).addEventListener('input', atualizarLink));
+document.querySelectorAll('input[name=entrega],input[name=pag]').forEach(r => r.addEventListener('change', desenharSacola));
+$('finalizar').addEventListener('click', e => {
+  if ($('finalizar').getAttribute('aria-disabled') === 'true') { e.preventDefault(); return; }
+  setTimeout(() => { codigo = novoCodigo(); atualizarLink(); }, 800);
+});
+$('copiar-cep').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText('52030172'); aviso('CEP copiado'); } catch (e) { aviso('CEP: 52030-172'); }
+});
+$('whats-rodape').href = 'https://wa.me/' + WHATSAPP;
+$('whats-rodape').target = '_blank'; $('whats-rodape').rel = 'noopener';
+
+function abrir() { $('sacola').classList.add('aberto'); $('fundo').classList.add('aberto'); $('sacola').setAttribute('aria-hidden', 'false'); $('fechar').focus(); }
+function fechar() { $('sacola').classList.remove('aberto'); $('fundo').classList.remove('aberto'); $('sacola').setAttribute('aria-hidden', 'true'); }
+$('abrir-sacola').addEventListener('click', abrir);
+$('fechar').addEventListener('click', fechar);
+$('fundo').addEventListener('click', fechar);
+addEventListener('keydown', e => { if (e.key === 'Escape') fechar(); });
+
+desenharFiltros(); desenharGrade(); desenharSacola();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
