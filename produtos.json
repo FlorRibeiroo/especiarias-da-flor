@@ -91,25 +91,11 @@
   {
    "id": "regua",
    "cat": "Réguas",
-   "nome": "Régua personalizada com nome",
+   "nome": "Régua de 15 cm com nome",
    "foto": "img/regua.jpg",
    "contem": true,
    "selo": "Novidade",
    "desc": "Régua com o seu nome em relevo e um personagem pernambucano. Escreva o nome na observação do pedido.",
-   "opcoes": [
-    {
-     "n": "15 cm",
-     "p": 15
-    },
-    {
-     "n": "20 cm",
-     "p": 15
-    },
-    {
-     "n": "30 cm (2 partes que se encaixam)",
-     "p": 15
-    }
-   ],
    "modelos": [
     "La Ursa",
     "Sombrinha de frevo",
@@ -117,7 +103,8 @@
     "Caranguejo",
     "Mandacaru"
    ],
-   "visivel": true
+   "visivel": true,
+   "preco": 15
   },
   {
    "id": "apoio-livro",
