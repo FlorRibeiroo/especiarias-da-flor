@@ -12,7 +12,7 @@ O site é estático e público, então os cadastros ficam numa **planilha privad
 
 ## No dia a dia
 
-- **Cadastro novo** chega na aba *Assinantes* como "Aguardando pagamento".
+- **Cadastro novo** chega na aba *Assinantes* como "Aguardando pagamento". A pessoa recebe na hora um e-mail de confirmação, e você recebe um aviso.
 - **Pagou?** Mude o Status para **Ativa**. O código de acesso vai sozinho por e-mail e a validade é preenchida (2 meses ou 1 ano).
 - **Renovou?** Mude a data em "Válida até".
 - **Saiu?** Mude para **Encerrada**. Se ela pedir para apagar os dados, apague a linha.

@@ -39,6 +39,7 @@ function instalar() {
 
   ScriptApp.newTrigger('aoEditar').forSpreadsheet(ss).onEdit().create();
   props.setProperty('PLANILHA', ss.getId());
+  props.setProperty('ADMIN', Session.getEffectiveUser().getEmail());   // quem recebe o aviso de cadastro novo
   Logger.log('Pronto! Sua planilha: ' + ss.getUrl());
 }
 
@@ -71,7 +72,7 @@ function cadastrar(d) {
   if (endereco.length < 10) return erro('Escreva o endereço completo para o kit.');
   if (anos < 18 && (respNome.length < 3 || respFone.length < 10)) return erro('Para menores de 18 anos, preencha os dados da pessoa responsável.');
   if (d.aceite !== true) return erro('Para se cadastrar, é preciso aceitar as regrinhas e o uso dos dados.');
-  if (passouDoLimite('geral-cad', 60, 3600)) return erro('Muitos cadastros agora. Tente de novo daqui a pouco.');
+  if (passouDoLimite('geral-cad', 20, 3600)) return erro('Muitos cadastros agora. Tente de novo daqui a pouco.');
 
   const trava = LockService.getScriptLock();
   trava.waitLock(15000);
@@ -87,7 +88,21 @@ function cadastrar(d) {
     aba('Assinantes').appendRow(linha.map(semFormula));
     SpreadsheetApp.flush();
   } finally { trava.releaseLock(); }
+  avisarCadastro(email, plano);
   return {ok: true};
+}
+
+/* e-mails que saem na hora do cadastro: um para a pessoa, outro para a administradora.
+   Se o envio falhar (o Gmail tem limite por dia), o cadastro continua salvo. */
+function avisarCadastro(email, plano) {
+  try {
+    MailApp.sendEmail(email, 'Recebemos seu cadastro no clube 🌸',
+      'Oi! Recebemos seu cadastro no clube Especiarias da Flor (' + plano + ').\n\nO pagamento é combinado pela loja, no WhatsApp (81) 99819-7366. Assim que ele for confirmado, você recebe outro e-mail com o seu código para entrar na área das assinantes.\n\nSe não foi você que se cadastrou, é só avisar pelo WhatsApp que a gente apaga.\n\nCom carinho, Flor Ribeiro');
+  } catch (x) { console.error(x); }
+  try {
+    const adm = PropertiesService.getScriptProperties().getProperty('ADMIN');
+    if (adm) MailApp.sendEmail(adm, 'Cadastro novo no clube', 'Chegou um cadastro novo (' + plano + ').\n\nConfira o pagamento e mude o Status para "Ativa" na planilha: ' + planilha().getUrl());
+  } catch (x) { console.error(x); }
 }
 
 function entrar(d) {
