@@ -95,7 +95,7 @@
    "foto": "img/tag-nome.jpg",
    "contem": true,
    "selo": "Novidade",
-   "desc": "Para identificar as coisas da criança: chaveiro para pendurar na bolsa ou na mochila, ou a tag que encaixa ao longo do lápis. O nome vai em relevo, com coraçãozinho ou florzinha. Escreva o nome na observação do pedido. A partir de 10 tags (pode misturar chaveiro, lápis e mala) cada uma sai por R$ 7,50, e o desconto entra sozinho na sacola.",
+   "desc": "Para identificar as coisas da criança: chaveiro para pendurar na bolsa ou na mochila, ou a tag que encaixa ao longo do lápis. O nome vai em relevo, com coraçãozinho ou com a flor da nossa marca. Escreva o nome na observação do pedido. A partir de 10 tags (pode misturar chaveiro, lápis e mala) cada uma sai por R$ 7,50, e o desconto entra sozinho na sacola.",
    "opcoes": [
     {
      "n": "Chaveiro para bolsa ou mochila",
@@ -108,7 +108,7 @@
    ],
    "modelos": [
     "Coraçãozinho",
-    "Florzinha"
+    "Flor da nossa marca"
    ],
    "visivel": true
   },
@@ -122,7 +122,7 @@
    "desc": "Tag maior, com o seu nome e um contato em relevo, para pendurar na mala, na bolsa ou na mochila. Escreva o nome e o contato na observação do pedido. A partir de 10 tags (pode misturar chaveiro, lápis e mala) cada uma sai por R$ 7,50, e o desconto entra sozinho na sacola.",
    "preco": 15,
    "modelos": [
-    "Florzinha",
+    "Flor da nossa marca",
     "Coraçãozinho"
    ],
    "visivel": true

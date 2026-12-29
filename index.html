@@ -195,6 +195,7 @@ legend{font:600 19px Fraunces,serif;margin-bottom:6px}
 .erro{color:var(--vinho);font-size:14px;font-weight:500;margin:6px 0 0;min-height:1em}
 .toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,120px);background:var(--tinta);color:#fff;padding:12px 20px;border-radius:999px;z-index:60;transition:transform .25s;font-weight:500}
 .toast.on{transform:translate(-50%,0)}
+.nossa-flor{margin:22px 0 10px;padding:18px 20px;background:var(--rosa);border-radius:18px;border-left:5px solid var(--pink)}.nossa-flor h3{margin:0 0 8px;font:600 22px/1.2 Fraunces,serif;color:var(--vinho)}.nossa-flor h3 em{font-style:italic;font-weight:400}.nossa-flor p{margin:0 0 10px}
 </style>
 </head>
 <body>
@@ -302,6 +303,12 @@ legend{font:600 19px Fraunces,serif;margin-bottom:6px}
         <p>Sou Flor Ribeiro, mulher parda e nordestina, do Recife. Já fui muitas coisas ao mesmo tempo: enfermeira, pesquisadora de saúde e tecnologia, professora de programação, passista e educadora de frevo. Por muito tempo achei que eram caminhos separados, um sério e outro afetivo. Até perceber que todos falavam da mesma coisa: cuidar de gente e escutar a memória que mora no corpo e nas palavras.</p>
         <p>A Especiarias da Flor nasceu desse encontro. Aqui, a papelaria é desenhada e impressa por mim, com La Ursa, sombrinha de frevo, caranguejo e mandacaru. E a leitura vira roda: a gente lê junto, conversa sobre o livro e escreve um pouquinho a cada semana. Em cada kit vai um saquinho de chá ou um cheirinho para o ambiente, porque ler também é um jeito de se cuidar.</p>
         <p>Aprendi com Conceição Evaristo que, quando a gente escreve a própria vida, conta também a história de muitas. É isso que eu desejo para você: um cantinho florido e sem pressa, para ler, escrever e florescer.</p>
+      <div class="nossa-flor">
+        <h3>A nossa <em>flor</em></h3>
+        <p>A flor da Especiarias nasceu de um livro aberto. Cada uma das seis pétalas é uma página que se levanta, e o risquinho no meio delas é a lombada, o lugar onde a história se dobra e se guarda. Seis pétalas, como as seis leituras do nosso ano: uma a cada dois meses, uma pétala de cada vez, sem pressa.</p>
+        <p>No centro mora o miolo amarelo, o sol do Recife e o coração de quem lê. Ele lembra que nenhuma página floresce sozinha: o livro só desabrocha quando encontra alguém, e a gente só floresce quando encontra outras pessoas. Cultivar e cultura vêm da mesma raiz, que é cuidar. Ler, escrever e se reunir em roda é o nosso jeito de cultivar memória, palavra e afeto.</p>
+        <p>Por isso ela aparece nas nossas peças: para lembrar que florescer é se abrir, como um livro, e que cada leitura deixa uma semente.</p>
+      </div>
         <p class="assina">Com carinho, Flor 🌸</p>
       </div>
     </div>
@@ -402,8 +409,8 @@ let PRODUTOS = [
   {id:'prendedor', cat:'Mesa', nome:'Prendedor de caneta', foto:'img/prendedor.jpg', contem:true,
    desc:'Prende a caneta na capa do caderno. Fininho, com personagem pernambucano.',
    opcoes:[{n:'1 prendedor', p:8},{n:'3 prendedores', p:20}], modelos:PERSONAGENS},
-  {id:'tag-nome', cat:'Tags com nome', nome:'Tag com nome: chaveiro ou lápis', foto:'img/tag-nome.jpg', contem:true, selo:'Novidade', desc:'Para identificar as coisas da criança: chaveiro para pendurar na bolsa ou na mochila, ou a tag que encaixa ao longo do lápis. O nome vai em relevo, com coraçãozinho ou florzinha. Escreva o nome na observação do pedido. A partir de 10 tags (pode misturar chaveiro, lápis e mala) cada uma sai por R$ 7,50, e o desconto entra sozinho na sacola.', opcoes:[{n:'Chaveiro para bolsa ou mochila', p:15},{n:'Tag para encaixar no lápis', p:15}], modelos:['Coraçãozinho','Florzinha']},
-  {id:'tag-mala', cat:'Tags com nome', nome:'Tag de mala ou bolsa com nome', foto:'img/tag-mala.jpg', contem:true, selo:'Novidade', desc:'Tag maior, com o seu nome e um contato em relevo, para pendurar na mala, na bolsa ou na mochila. Escreva o nome e o contato na observação do pedido. A partir de 10 tags (pode misturar chaveiro, lápis e mala) cada uma sai por R$ 7,50, e o desconto entra sozinho na sacola.', preco:15, modelos:['Florzinha','Coraçãozinho']},
+  {id:'tag-nome', cat:'Tags com nome', nome:'Tag com nome: chaveiro ou lápis', foto:'img/tag-nome.jpg', contem:true, selo:'Novidade', desc:'Para identificar as coisas da criança: chaveiro para pendurar na bolsa ou na mochila, ou a tag que encaixa ao longo do lápis. O nome vai em relevo, com coraçãozinho ou com a flor da nossa marca. Escreva o nome na observação do pedido. A partir de 10 tags (pode misturar chaveiro, lápis e mala) cada uma sai por R$ 7,50, e o desconto entra sozinho na sacola.', opcoes:[{n:'Chaveiro para bolsa ou mochila', p:15},{n:'Tag para encaixar no lápis', p:15}], modelos:['Coraçãozinho','Flor da nossa marca']},
+  {id:'tag-mala', cat:'Tags com nome', nome:'Tag de mala ou bolsa com nome', foto:'img/tag-mala.jpg', contem:true, selo:'Novidade', desc:'Tag maior, com o seu nome e um contato em relevo, para pendurar na mala, na bolsa ou na mochila. Escreva o nome e o contato na observação do pedido. A partir de 10 tags (pode misturar chaveiro, lápis e mala) cada uma sai por R$ 7,50, e o desconto entra sozinho na sacola.', preco:15, modelos:['Flor da nossa marca','Coraçãozinho']},
   {id:'regua', cat:'Réguas', nome:'Régua de 15 cm com nome', foto:'img/regua.jpg', contem:true, selo:'Novidade',
    desc:'Régua com o seu nome em relevo e um personagem pernambucano. Escreva o nome na observação do pedido.',
    preco:15,
