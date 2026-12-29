@@ -319,7 +319,7 @@ legend{font:600 19px Fraunces,serif;margin-bottom:6px}
     </ol>
     <div class="politica">
       <div><b>Entrega no Recife</b>R$ 20. Na assinatura anual do clube, a entrega no Recife é grátis.</div>
-      <div><b>Fora do Recife</b>Enviamos pelos Correios. Simule o frete na <a href="https://www.correios.com.br/enviar/precos-e-prazos" target="_blank" rel="noopener">calculadora dos Correios</a> com o CEP de origem <b style="display:inline;font:inherit;font-weight:700">52030-172</b> (Encruzilhada, Recife). O valor final é confirmado no WhatsApp.</div>
+      <div><b>Fora do Recife</b>Enviamos pelos Correios. Simule o frete na <a href="https://www.correios.com.br/estrutura-da-pagina/mais-acessados/precos-e-prazos" target="_blank" rel="noopener">calculadora dos Correios</a> com o CEP de origem <b style="display:inline;font:inherit;font-weight:700">52030-172</b> (Encruzilhada, Recife). O valor final é confirmado no WhatsApp.</div>
       <div><b>Pagamento</b>Depois que você envia o pedido, mandamos pelo WhatsApp a chave Pix ou o link do cartão (InfinitePay).</div>
     </div>
   </div>
@@ -359,7 +359,7 @@ legend{font:600 19px Fraunces,serif;margin-bottom:6px}
       </div>
       <div class="frete" id="frete" hidden>
         <span>Quer ter uma ideia do frete antes? Use a calculadora dos Correios com o nosso CEP de origem:</span>
-        <span class="cep"><code>52030-172</code><button type="button" class="mini" id="copiar-cep">Copiar CEP</button><a class="mini" href="https://www.correios.com.br/enviar/precos-e-prazos" target="_blank" rel="noopener">Calcular nos Correios</a></span>
+        <span class="cep"><code>52030-172</code><button type="button" class="mini" id="copiar-cep">Copiar CEP</button><a class="mini" href="https://www.correios.com.br/estrutura-da-pagina/mais-acessados/precos-e-prazos" target="_blank" rel="noopener">Calcular nos Correios</a></span>
         <span>Origem: Rua Marechal Deodoro, 94, Encruzilhada, Recife/PE.</span>
       </div>
     </fieldset>
@@ -522,7 +522,7 @@ $('planos').innerHTML = PLANOS.map(p => `<div class="plano${p.destaque ? ' desta
   <div class="valor">${esc(p.txt)}<small>${esc(p.sub || '')}</small></div>
   ${p.depois ? `<p class="lanc">${esc(p.depois)}</p>` : ''}
   <ul>${p.itens.map(i => `<li>${esc(i)}</li>`).join('')}</ul>
-  ${p.frete ? `<p class="frete-plano">Fora do Recife: enviamos pelos Correios. <a href="https://www.correios.com.br/enviar/precos-e-prazos" target="_blank" rel="noopener">Calcule o frete aqui</a> com o CEP de origem <b>52030-172</b>.</p>` : ''}
+  ${p.frete ? `<p class="frete-plano">Fora do Recife: enviamos pelos Correios. <a href="https://www.correios.com.br/estrutura-da-pagina/mais-acessados/precos-e-prazos" target="_blank" rel="noopener">Calcule o frete aqui</a> com o CEP de origem <b>52030-172</b>.</p>` : ''}
   <button type="button" class="cta ${p.destaque ? 'pink' : 'pink'}" data-plano="${p.id}">${esc(p.botao)}</button>
 </div>`).join('');
 $('planos').addEventListener('click', e => {
