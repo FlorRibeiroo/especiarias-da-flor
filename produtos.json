@@ -264,41 +264,6 @@
       ]
     },
     {
-      "id": "mp-pe",
-      "cat": "Marca-páginas",
-      "nome": "Marca-páginas pernambucanos",
-      "foto": "img/mp-pe.jpg",
-      "contem": true,
-      "desc": "Marca-páginas de 10 cm em duas cores, com personagens da cultura pernambucana.",
-      "preco": null,
-      "opcoes": [
-        {
-          "n": "1 marca-página",
-          "p": 15
-        },
-        {
-          "n": "Kit sortido, sem caixinha",
-          "p": 20
-        },
-        {
-          "n": "Kit sortido com caixinha",
-          "p": 30
-        }
-      ],
-      "modelos": [
-        "Sortidos (para o kit)",
-        "La Ursa",
-        "Sombrinha de frevo",
-        "Boneco de Olinda",
-        "Galo da Madrugada",
-        "Caboclo de lança",
-        "Alfaia de maracatu",
-        "Mandacaru",
-        "Coroa de maracatu"
-      ],
-      "visivel": true
-    },
-    {
       "id": "mp-autorais",
       "cat": "Marca-páginas",
       "nome": "Marca-páginas autorais",
