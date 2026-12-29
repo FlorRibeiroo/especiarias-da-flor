@@ -267,10 +267,10 @@
       "id": "mp-autorais",
       "cat": "Marca-páginas",
       "nome": "Marca-páginas autorais",
-      "foto": "img/mp-autorais.jpg",
+      "foto": "img/mp-autorais-10.jpg",
       "contem": true,
-      "desc": "Desenhos exclusivos, vendidos por unidade: escolha o modelo. Para a inicial, escreva o nome na observação.",
-      "preco": 15,
+      "desc": "Marca-página de 10 cm numa peça só e firme: a sombrinha de frevo fica para fora do livro, o clipe prende na página e o desenho autoral fica para dentro. Vendido por unidade: escolha o modelo. Para a inicial, escreva a letra na observação.",
+      "preco": 10,
       "visivel": true,
       "modelos": [
         "Sombrinha de frevo",
@@ -282,7 +282,19 @@
         "Lua e estrelas",
         "Sinos de Natal",
         "Bengala de Natal",
-        "Inicial com nome (escreva o nome na observação)"
+        "Inicial no coração (escreva a letra na observação)"
+      ],
+      "fotosModelos": [
+        "img/autoral-sombrinha.jpg",
+        "img/autoral-sankofa.jpg",
+        "img/autoral-livro.jpg",
+        "img/autoral-gatinho.jpg",
+        "img/autoral-coruja.jpg",
+        "img/autoral-girassol.jpg",
+        "img/autoral-lua.jpg",
+        "img/autoral-sinos.jpg",
+        "img/autoral-bengala.jpg",
+        "img/autoral-inicial.jpg"
       ]
     }
   ],
