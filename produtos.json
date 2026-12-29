@@ -128,17 +128,6 @@
    "visivel": true
   },
   {
-   "id": "gancho-bolsa",
-   "cat": "Acessórios",
-   "nome": "Suporte de bolsa para mesa",
-   "foto": "img/gancho-bolsa.jpg",
-   "contem": false,
-   "selo": "Novidade",
-   "desc": "Prende na borda da mesa com um grampo de rosca regulável (mesas de 1 a 4 cm de espessura) e deixa a bolsa pendurada embaixo, longe do chão.",
-   "preco": 50,
-   "visivel": true
-  },
-  {
    "id": "regua",
    "cat": "Réguas",
    "nome": "Régua de 15 cm com nome",
