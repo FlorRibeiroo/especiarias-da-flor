@@ -402,10 +402,9 @@ let PRODUTOS = [
   {id:'prendedor', cat:'Mesa', nome:'Prendedor de caneta', foto:'img/prendedor.jpg', contem:true,
    desc:'Prende a caneta na capa do caderno. Fininho, com personagem pernambucano.',
    opcoes:[{n:'1 prendedor', p:8},{n:'3 prendedores', p:20}], modelos:PERSONAGENS},
-  {id:'tag-nome', cat:'Chaveiros', nome:'Chaveiro tag com nome', foto:'img/tag-nome.jpg', contem:true, selo:'Novidade',
-   desc:'Tag com o nome em relevo para pendurar na bolsa ou na mochila e identificar as coisas da criança. Também tem a versão com anel para encaixar no lápis. Escreva o nome na observação do pedido.',
-   opcoes:[{n:'Chaveiro para bolsa ou mochila', p:12},{n:'Tag para encaixar no lápis', p:12}],
-   modelos:['Coraçãozinho','Florzinha']},
+  {id:'tag-nome', cat:'Tags com nome', nome:'Tag com nome: chaveiro ou lápis', foto:'img/tag-nome.jpg', contem:true, selo:'Novidade', desc:'Para identificar as coisas da criança: chaveiro para pendurar na bolsa ou na mochila, ou a tag que encaixa ao longo do lápis. O nome vai em relevo, com coraçãozinho ou florzinha. Escreva o nome na observação do pedido. A partir de 10 tags (pode misturar chaveiro, lápis e mala) cada uma sai por R$ 7,50, e o desconto entra sozinho na sacola.', opcoes:[{n:'Chaveiro para bolsa ou mochila', p:15},{n:'Tag para encaixar no lápis', p:15}], modelos:['Coraçãozinho','Florzinha']},
+  {id:'tag-mala', cat:'Tags com nome', nome:'Tag de mala ou bolsa com nome', foto:'img/tag-mala.jpg', contem:true, selo:'Novidade', desc:'Tag maior, com o seu nome e um contato em relevo, para pendurar na mala, na bolsa ou na mochila. Escreva o nome e o contato na observação do pedido. A partir de 10 tags (pode misturar chaveiro, lápis e mala) cada uma sai por R$ 7,50, e o desconto entra sozinho na sacola.', preco:15, modelos:['Florzinha','Coraçãozinho']},
+  {id:'gancho-bolsa', cat:'Acessórios', nome:'Suporte de bolsa para mesa', foto:'img/gancho-bolsa.jpg', contem:false, selo:'Novidade', desc:'Apoie na borda da mesa e pendure a bolsa embaixo, longe do chão. Serve em mesas de até 4 cm de espessura.', preco:40},
   {id:'regua', cat:'Réguas', nome:'Régua de 15 cm com nome', foto:'img/regua.jpg', contem:true, selo:'Novidade',
    desc:'Régua com o seu nome em relevo e um personagem pernambucano. Escreva o nome na observação do pedido.',
    preco:15,
@@ -439,6 +438,7 @@ let PRODUTOS = [
 let CHAV_FOTOS = [];
 let CHAVEIROS = ['Snoopy','Hello Kitty','Stitch','Patinha amarela','Patinha preta e rosé','Concha rosé','Múmia fofinha','Caveirinha branca','Caveirinha amarela','Caveirinha preta','Baby Yoda','Darth Vader','Stormtrooper','Alien','Creeper','Cogumelo pixel','GTA','BTS','Monster','Anilha CrossFit','Câmera preta','Câmera verde'];
 let CHAVEIRO_PRECO = 10, ATACADO_QTD = 10, ATACADO_PRECO = 75;
+const TAG_IDS = ['tag-nome', 'tag-mala'], TAG_QTD = 10, TAG_PRECO_LOTE = 7.5;   // a partir de 10 tags com nome, R$ 7,50 cada
 
 /* clube: preço de lançamento até 28/02/2027; a partir de 01/03/2027 o site troca sozinho */
 const brlP = v => 'R$\u00a0' + v.toFixed(2).replace('.', ',');
@@ -585,12 +585,16 @@ const temAnual = () => sacola.some(i => i.chave === 'clube-anual');
 const soGratis = () => sacola.length > 0 && sacola.every(i => i.chave === 'clube-gratis');
 function contas() {
   const nChav = sacola.filter(i => i.chave.startsWith('chav|')).reduce((s, i) => s + i.qtd, 0);
-  const desconto = Math.floor(nChav / ATACADO_QTD) * (ATACADO_QTD * CHAVEIRO_PRECO - ATACADO_PRECO);
+  const descChav = Math.floor(nChav / ATACADO_QTD) * (ATACADO_QTD * CHAVEIRO_PRECO - ATACADO_PRECO);
+  const tags = sacola.filter(i => TAG_IDS.some(t => i.chave.startsWith(t + '|')) && i.preco !== null);
+  const nTag = tags.reduce((s, i) => s + i.qtd, 0);
+  const descTag = nTag >= TAG_QTD ? Math.max(0, tags.reduce((s, i) => s + i.preco * i.qtd, 0) - nTag * TAG_PRECO_LOTE) : 0;
+  const desconto = descChav + descTag;
   const conhecido = sacola.filter(i => i.preco !== null).reduce((s, i) => s + i.preco * i.qtd, 0) - desconto;
   const consulta = sacola.some(i => i.preco === null);
   const recife = $('ent-recife').checked;
   const entrega = soGratis() ? 0 : (recife ? (temAnual() ? 0 : ENTREGA_RECIFE) : null);
-  return {conhecido, consulta, entrega, desconto, nChav, total: conhecido + (entrega || 0)};
+  return {conhecido, consulta, entrega, desconto, descChav, descTag, nTag, nChav, total: conhecido + (entrega || 0)};
 }
 function desenharSacola() {
   if ($('chav-grade')) desenharChaveiros();
@@ -604,7 +608,7 @@ function desenharSacola() {
     <button type="button" class="rem" data-rem="${k}">Tirar</button>
   </div>`).join('');
   const c = contas();
-  $('resumo').innerHTML = `${c.desconto ? `<div><span>Atacado chaveiros (${c.nChav} un.)</span><span>− ${brl(c.desconto)}</span></div>` : ''}<div><span>Produtos</span><span>${brl(c.conhecido)}${c.consulta ? ' + a consultar' : ''}</span></div>
+  $('resumo').innerHTML = `${c.descChav ? `<div><span>Atacado chaveiros (${c.nChav} un.)</span><span>− ${brl(c.descChav)}</span></div>` : ''}${c.descTag ? `<div><span>Tags com nome, ${c.nTag} un. a ${brl(TAG_PRECO_LOTE)}</span><span>− ${brl(c.descTag)}</span></div>` : ''}<div><span>Produtos</span><span>${brl(c.conhecido)}${c.consulta ? ' + a consultar' : ''}</span></div>
     <div><span>Entrega</span><span>${c.entrega === null ? 'a cotar' : (c.entrega === 0 ? 'grátis' : brl(c.entrega))}</span></div>
     <div class="total"><span>Total</span><span>${brl(c.total)}${c.consulta || c.entrega === null ? ' +' : ''}</span></div>
     ${c.consulta || c.entrega === null ? '<p class="aviso">O valor que falta é confirmado no WhatsApp antes do pagamento.</p>' : ''}`;
@@ -615,7 +619,8 @@ function mensagem() {
   const L = ['Olá! Quero fazer um pedido pelo site Especiarias da Flor 🌸', 'Pedido: ' + codigo, ''];
   sacola.forEach(i => L.push(`• ${i.qtd}x ${i.nome}${i.det ? ' (' + i.det + ')' : ''}: ${i.preco === null ? 'preço a consultar' : (i.preco === 0 ? 'grátis' : brl(i.preco * i.qtd))}`));
   L.push('');
-  if (c.desconto) L.push(`Desconto atacado chaveiros: -${brl(c.desconto)}`);
+  if (c.descChav) L.push(`Desconto atacado chaveiros: -${brl(c.descChav)}`);
+  if (c.descTag) L.push(`Desconto ${c.nTag} tags com nome (R$ 7,50 cada): -${brl(c.descTag)}`);
   L.push(`Produtos: ${brl(c.conhecido)}${c.consulta ? ' + itens a consultar' : ''}`);
   if (!soGratis()) L.push(`Entrega: ${recife ? 'Recife, ' + (c.entrega === 0 ? 'grátis' : brl(c.entrega)) : 'fora do Recife, frete a cotar'}`);
   L.push(`Total: ${brl(c.total)}${c.consulta || c.entrega === null ? ' + valores a confirmar' : ''}`);
