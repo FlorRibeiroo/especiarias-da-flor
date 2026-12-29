@@ -11,6 +11,7 @@
 /* ===== CORES DA MARCA ===== */
 :root{color-scheme:light;--pink:#FF3D7F;--rosa:#FFE6F0;--creme:#FFF6EC;--tinta:#141B45;--mel:#FFC233;--salvia:#4E8C7A;--vinho:#C2185B;--linha:#DCE3F7;--noite:#0B1233;--anil:#1D2B6B;--azul:#3D63DD;--ceu:#F2F5FF;--lilas:#8E7CF0}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 body{margin:0;background:var(--ceu);color:var(--tinta);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
@@ -143,8 +144,6 @@ select,input[type=text],input[type=tel],textarea{width:100%;min-height:44px;bord
 .economia{background:var(--tinta);color:var(--mel);border-radius:999px;padding:4px 12px;font-weight:700;font-size:14px;align-self:flex-start}
 .clube{background:var(--tinta) radial-gradient(circle at 90% 10%,rgba(255,61,127,.35),transparent 45%)}
 .frete{background:#fff;border:2px dashed var(--pink);border-radius:14px;padding:12px;font-size:14px;display:grid;gap:8px}
-.frete .cep{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.frete code{font:700 18px "DM Sans";color:var(--vinho);letter-spacing:.04em}
 .mini{border:2px solid var(--pink);background:#fff;color:var(--vinho);border-radius:999px;padding:6px 14px;font-weight:700;min-height:36px;text-decoration:none;display:inline-flex;align-items:center}
 .politica{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:22px}
 .politica div{background:var(--rosa);border-radius:18px;padding:16px;font-size:15px}
@@ -307,6 +306,30 @@ section{padding:64px 0}
  .sobre-grid img{max-width:150px}
  section{padding:40px 0}.titulo{margin-bottom:22px}}
 
+/* regrinhas e área das assinantes */
+@media(max-width:900px){html{scroll-padding-top:120px}}
+#regrinhas .cta.contorno,#assinantes .cta.contorno{color:var(--anil)}
+.atalhos{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.regras{list-style:none;counter-reset:r;margin:0 0 28px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.regras li{counter-increment:r;background:#fff;border:1px solid #E3E8FA;border-radius:20px;padding:20px 20px 20px 72px;position:relative;box-shadow:0 10px 30px rgba(29,43,107,.08)}
+.regras li::before{content:counter(r);position:absolute;left:18px;top:18px;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--anil),var(--azul));color:#fff;font:600 19px Fraunces,serif}
+.regras h3{font-size:20px;margin:0 0 6px}
+.regras p{margin:0;color:#4A5280;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.assin-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px;align-items:start}
+@media(max-width:820px){.assin-grid{grid-template-columns:1fr}}
+.cartao{background:#fff;border:1px solid #E3E8FA;border-radius:22px;padding:24px;box-shadow:0 10px 30px rgba(29,43,107,.08);display:grid;gap:14px;margin:0}
+.cartao h3{font-size:22px}.cartao>p{margin:0;color:#4A5280}
+.cartao .campo input,.cartao .campo select{width:100%;min-height:44px;border:2px solid var(--linha);border-radius:12px;padding:8px 12px;background:#fff;color:var(--tinta)}
+.cartao .dois{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;align-items:end}
+.cartao .aceite{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.cartao .aceite input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--pink)}
+.cartao .cta[disabled]{opacity:.55;cursor:default}
+.cartao .link{background:none;border:0;padding:8px 0;color:var(--vinho);font-weight:700;text-decoration:underline;justify-self:start;min-height:44px}
+.cartao .msg{margin:0;font-weight:500;color:var(--vinho)}.cartao .msg:empty{display:none}.cartao .msg.bom{color:#2f6b5a}
+.isca{position:absolute;left:-9999px}
+.mural{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin:24px 0}
+.mural .cartao{align-content:start}.mural small{color:var(--vinho);font-weight:700}.mural p{white-space:pre-line;overflow-wrap:anywhere}
+
 /* acessibilidade */
 .pular{position:absolute;left:-999px;top:8px;z-index:200;background:var(--mel);color:var(--noite);padding:10px 16px;border-radius:10px;font-weight:700}
 .pular:focus{left:8px}
@@ -349,6 +372,7 @@ html.a11y-links a{text-decoration:underline!important;outline:2px dashed current
     <nav aria-label="Seções" id="menu">
       <a href="#inicio">Início</a>
       <a href="#clube">Clube</a>
+      <a href="#assinantes">Área das assinantes</a>
       <a href="#loja">Papelaria</a>
       <a href="#chaveiros">Chaveiros</a>
       <a href="#sobre">Sobre mim</a>
@@ -409,6 +433,79 @@ html.a11y-links a{text-decoration:underline!important;outline:2px dashed current
         <p class="kit">Cada kit é uma surpresa: 5 itens que mudam a cada leitura e conversam com o livro do bimestre.</p>
       </div>
       <div class="planos" id="planos"></div>
+    </div>
+    <div class="atalhos">
+      <a class="cta contorno" href="#regrinhas">Ler as regrinhas do clube</a>
+      <a class="cta pink" href="#assinantes">Já assinei: fazer meu cadastro</a>
+    </div>
+  </div>
+</section>
+
+<section class="painel" id="regrinhas">
+  <div class="wrap">
+    <div class="titulo"><div><h2>Regrinhas <em>do clube</em></h2>
+      <p>O nosso combinado para a roda ser boa para todo mundo.</p></div></div>
+    <ol class="regras" id="lista-regras">
+      <li><h3>Todo mundo é bem-vindo</h3><p>Entrar no clube, no grupinho e nos encontros é gratuito. Quem quer mais pode assinar e receber o kit surpresa e os convites de escrita.</p></li>
+      <li><h3>Uma leitura a cada 2 meses</h3><p>A gente indica o livro do bimestre e lê junto, cada uma no seu ritmo. O livro não vem no kit: cada pessoa providencia o seu.</p></li>
+      <li><h3>Um encontro a cada 2 meses</h3><p>O encontro é por meet ou live, para conversar sobre a leitura do bimestre. O bate-papo sobre o livro acontece ali.</p></li>
+      <li><h3>O grupinho é de recados</h3><p>O grupo do WhatsApp é formado a cada ano e serve para avisos, datas e novidades. Não é um grupo de conversa.</p></li>
+      <li><h3>Respeito, sempre</h3><p>Não aceitamos violência, racismo nem qualquer preconceito, em nenhum espaço do clube. Toda leitura e toda escrita têm valor.</p></li>
+      <li><h3>Convites de escrita</h3><p>Quem assina recebe um convite de escrita por mês, com temas semanais, para escrever um pouquinho de cada vez.</p></li>
+      <li><h3>O kit é surpresa</h3><p>São 5 itens a cada 2 meses, escolhidos para combinar com a leitura. Eles mudam de um kit para outro, e sempre vai um chá ou um cheirinho.</p></li>
+      <li><h3>Assinatura, pagamento e entrega</h3><p>Você escolhe o plano na loja, e o pagamento é combinado pelo WhatsApp, por Pix ou cartão. Na assinatura anual a entrega no Recife é grátis. Para fora do Recife, o frete é o dos Correios.</p></li>
+      <li><h3>A área das assinantes é sua</h3><p>Depois do pagamento confirmado, você recebe por e-mail um código de acesso. Ele é pessoal: não compartilhe.</p></li>
+      <li><h3>Seus dados bem guardados</h3><p>Pedimos só o necessário para cuidar da sua assinatura e enviar o kit. Você pode pedir para corrigir ou apagar seus dados quando quiser, pelo WhatsApp (81) 99819-7366.</p></li>
+    </ol>
+    <div class="chips"><a class="cta pink" href="regrinhas-do-clube.pdf" download="Regrinhas do clube - Especiarias da Flor.pdf">Baixar em PDF</a>
+    <a class="cta contorno" href="#clube">Voltar para o clube</a></div>
+  </div>
+</section>
+
+<section class="painel" id="assinantes">
+  <div class="wrap">
+    <div class="titulo"><div><h2>Área <em>das assinantes</em></h2>
+      <p id="assin-intro">Um cantinho só para quem assina o clube. O pagamento continua na <a href="#clube">loja</a>: aqui você faz o seu cadastro e entra na área com o seu código.</p></div></div>
+    <div id="assin-breve" class="cartao" hidden>
+      <h3>O cadastro abre em breve 🌸</h3>
+      <p>Enquanto isso, você já pode conhecer as regrinhas e escolher o seu plano.</p>
+      <div class="chips"><a class="cta pink" href="#clube">Ver os planos</a><a class="cta contorno" href="#regrinhas">Ler as regrinhas</a></div>
+    </div>
+    <div id="assin-porta" class="assin-grid" hidden>
+      <form class="cartao" id="form-entrar" novalidate>
+        <h3>Já tenho meu código</h3>
+        <label class="campo">E-mail<input type="email" id="ent-email" autocomplete="username" required></label>
+        <label class="campo">Código de acesso<input type="password" id="ent-codigo" autocomplete="current-password" required></label>
+        <button class="cta pink" type="submit">Entrar</button>
+        <button class="link" type="button" id="reenviar">Não achei meu código</button>
+        <p class="msg" id="msg-entrar" role="status"></p>
+      </form>
+      <form class="cartao" id="form-cadastro" novalidate>
+        <h3>Primeira vez? Faça seu cadastro</h3>
+        <p>Para quem já assinou ou está assinando agora. Leva um minutinho.</p>
+        <label class="campo">Nome completo<input type="text" id="cad-nome" autocomplete="name" maxlength="120" required></label>
+        <div class="dois">
+          <label class="campo">Data de nascimento<input type="date" id="cad-nasc" autocomplete="bday" min="1917-01-01" required></label>
+          <label class="campo">WhatsApp com DDD<input type="tel" id="cad-fone" autocomplete="tel-national" maxlength="30" required></label>
+        </div>
+        <div class="dois" id="cad-resp" hidden>
+          <label class="campo">Nome da pessoa responsável<input type="text" id="cad-resp-nome" maxlength="120"></label>
+          <label class="campo">WhatsApp da pessoa responsável<input type="tel" id="cad-resp-fone" maxlength="30"></label>
+        </div>
+        <label class="campo">E-mail (é por ele que chega o seu código)<input type="email" id="cad-email" autocomplete="email" maxlength="160" required></label>
+        <label class="campo">Plano<select id="cad-plano" required><option value="">Escolha</option><option value="bimestre">Assinatura do bimestre</option><option value="anual">Assinatura anual</option></select></label>
+        <label class="campo">Endereço para receber o kit<textarea id="cad-end" rows="3" maxlength="400" autocomplete="street-address" placeholder="Rua, número, complemento, bairro, cidade e CEP" required></textarea></label>
+        <label class="isca" aria-hidden="true">Deixe em branco<input type="text" id="cad-site" tabindex="-1" autocomplete="off"></label>
+        <label class="aceite"><input type="checkbox" id="cad-aceite" required><span>Li as <a href="#regrinhas">regrinhas</a> e autorizo o uso destes dados só para cuidar da minha assinatura, enviar o kit e os recados do clube.</span></label>
+        <button class="cta pink" type="submit">Enviar cadastro</button>
+        <p class="msg" id="msg-cadastro" role="status"></p>
+        <p class="aviso">Seus dados ficam numa planilha privada da Flor, no Google, e não aparecem no site. Para corrigir ou apagar, é só chamar no WhatsApp (81) 99819-7366.</p>
+      </form>
+    </div>
+    <div id="assin-area" hidden>
+      <div class="cartao"><h3 id="area-oi" tabindex="-1"></h3><p id="area-plano"></p>
+        <div class="chips"><a class="cta pink" href="regrinhas-do-clube.pdf" download="Regrinhas do clube - Especiarias da Flor.pdf">Baixar as regrinhas</a><button class="cta contorno" type="button" id="sair">Sair</button></div></div>
+      <div class="mural" id="mural"></div>
     </div>
   </div>
 </section>
@@ -485,7 +582,7 @@ html.a11y-links a{text-decoration:underline!important;outline:2px dashed current
     </ol>
     <div class="politica">
       <div><b>Entrega no Recife</b>R$ 20. Na assinatura anual do clube, a entrega no Recife é grátis.</div>
-      <div><b>Fora do Recife</b>Enviamos pelos Correios. Simule o frete na <a href="https://www.correios.com.br/estrutura-da-pagina/mais-acessados/precos-e-prazos" target="_blank" rel="noopener">calculadora dos Correios</a> com o CEP de origem <b style="display:inline;font:inherit;font-weight:700">52030-172</b> (Encruzilhada, Recife). O valor final é confirmado no WhatsApp.</div>
+      <div><b>Fora do Recife</b>Enviamos pelos Correios. Mande o seu CEP pelo WhatsApp e a gente calcula o frete para você antes do pagamento.</div>
       <div><b>Pagamento</b>Depois que você envia o pedido, mandamos pelo WhatsApp a chave Pix ou o link do cartão (InfinitePay).</div>
     </div>
   </div>
@@ -500,8 +597,7 @@ html.a11y-links a{text-decoration:underline!important;outline:2px dashed current
     </div>
     <div>
       <p>WhatsApp: <a id="whats-rodape" href="#">(81) 99819-7366</a></p>
-      <p>Rua Marechal Deodoro, 94, Encruzilhada, Recife/PE</p>
-      <p><a href="https://claude.ai/artifact/Cwh6wgPbAjHhq9mNX485Aw" target="_blank" rel="noopener" style="opacity:.8;font-size:14px">Área da administradora</a></p>
+      <p>Encruzilhada, Recife/PE</p>
     </div>
   </div>
 </footer>
@@ -525,9 +621,7 @@ html.a11y-links a{text-decoration:underline!important;outline:2px dashed current
         <label><input type="radio" name="entrega" id="ent-fora" value="fora"><span><b>Fora do Recife</b><br>Correios: frete cotado no WhatsApp</span></label>
       </div>
       <div class="frete" id="frete" hidden>
-        <span>Quer ter uma ideia do frete antes? Use a calculadora dos Correios com o nosso CEP de origem:</span>
-        <span class="cep"><code>52030-172</code><button type="button" class="mini" id="copiar-cep">Copiar CEP</button><a class="mini" href="https://www.correios.com.br/estrutura-da-pagina/mais-acessados/precos-e-prazos" target="_blank" rel="noopener">Calcular nos Correios</a></span>
-        <span>Origem: Rua Marechal Deodoro, 94, Encruzilhada, Recife/PE.</span>
+        <span>O frete é calculado pelos Correios com o CEP do seu endereço. A gente confirma o valor no WhatsApp, antes do pagamento.</span>
       </div>
     </fieldset>
     <fieldset>
@@ -757,7 +851,7 @@ $('planos').innerHTML = PLANOS.map(p => `<div class="plano${p.destaque ? ' desta
   <div class="valor">${esc(p.txt)}<small>${esc(p.sub || '')}</small></div>
   ${p.depois ? `<p class="lanc">${esc(p.depois)}</p>` : ''}
   <ul>${p.itens.map(i => `<li>${esc(i)}</li>`).join('')}</ul>
-  ${p.frete ? `<p class="frete-plano">Fora do Recife: enviamos pelos Correios. <a href="https://www.correios.com.br/estrutura-da-pagina/mais-acessados/precos-e-prazos" target="_blank" rel="noopener">Calcule o frete aqui</a> com o CEP de origem <b>52030-172</b>.</p>` : ''}
+  ${p.frete ? `<p class="frete-plano">Fora do Recife: enviamos pelos Correios, e a gente calcula o frete no WhatsApp com o seu CEP.</p>` : ''}
   ${p.id === 'clube-gratis'
     ? `<a class="cta pink" target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Oi, tudo bem? Quero participar do clube de leitura Especiarias da Flor (participação gratuita) 🌸 Meu nome é: ')}">${esc(p.botao)} pelo WhatsApp</a>`
     : `<button type="button" class="cta pink" data-plano="${p.id}">${esc(p.botao)}</button>`}
@@ -875,9 +969,6 @@ $('finalizar').addEventListener('click', e => {
   if ($('finalizar').getAttribute('aria-disabled') === 'true') { e.preventDefault(); return; }
   setTimeout(() => { codigo = novoCodigo(); atualizarLink(); }, 800);
 });
-$('copiar-cep').addEventListener('click', async () => {
-  try { await navigator.clipboard.writeText('52030172'); aviso('CEP copiado'); } catch (e) { aviso('CEP: 52030-172'); }
-});
 $('whats-rodape').href = 'https://wa.me/' + WHATSAPP;
 $('whats-rodape').target = '_blank'; $('whats-rodape').rel = 'noopener';
 
@@ -890,7 +981,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape') fechar(); });
 
 desenharFiltros(); desenharGrade(); desenharSacola();
 /* uma seção por vez: o menu abre cada parte do site */
-const PAINEIS = ['inicio', 'clube', 'loja', 'chaveiros', 'sobre', 'como-comprar'];
+const PAINEIS = ['inicio', 'clube', 'regrinhas', 'assinantes', 'loja', 'chaveiros', 'sobre', 'como-comprar'];
 function mostrarPainel(rolar) {
   const id = (location.hash || '#inicio').slice(1);
   const alvo = PAINEIS.includes(id) ? id : 'inicio';
@@ -923,6 +1014,77 @@ fetch('produtos.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : null).th
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 
+<script>
+/* cadastro e área das assinantes. Os dados vão para a planilha privada (veja cadastro/README.md) */
+(function () {
+  const CADASTRO_URL = '';   // endereço do Apps Script, termina em /exec. Vazio = "abre em breve"
+  const $ = i => document.getElementById(i);
+  $('assin-breve').hidden = !!CADASTRO_URL; $('assin-porta').hidden = !CADASTRO_URL;
+  if (!CADASTRO_URL) { $('assin-intro').hidden = true; return; }
+
+  async function pedir(dados) {
+    const c = new AbortController(), t = setTimeout(() => c.abort(), 40000);
+    try { return await (await fetch(CADASTRO_URL, {method: 'POST', body: JSON.stringify(dados), signal: c.signal})).json(); }
+    catch (e) { return {ok: false, erro: 'Não consegui conectar. Confira a internet e tente de novo.'}; }
+    finally { clearTimeout(t); }
+  }
+  const dizer = (id, txt, bom) => { $(id).textContent = txt; $(id).classList.toggle('bom', !!bom); };
+  const idade = s => { const n = new Date(s + 'T12:00'), h = new Date(); if (isNaN(n)) return null; let a = h.getFullYear() - n.getFullYear(); if (h.getMonth() < n.getMonth() || (h.getMonth() === n.getMonth() && h.getDate() < n.getDate())) a--; return a; };
+  const menor = () => { const a = idade($('cad-nasc').value); return a !== null && a >= 0 && a < 18; };
+  function valido(form, msg) {
+    const ruim = [...form.elements].find(e => e.willValidate && !e.checkValidity());
+    if (!ruim) return true;
+    const rot = ruim.type === 'checkbox' ? 'o aceite das regrinhas' : '"' + ruim.labels[0].firstChild.textContent.trim() + '"';
+    dizer(msg, 'Falta conferir ' + rot + '.'); ruim.focus(); return false;
+  }
+  async function enviar(form, msg, espera, dados) {
+    const b = form.querySelector('[type=submit]'), antes = b.textContent;
+    b.disabled = true; b.textContent = espera; dizer(msg, '');
+    const r = await pedir(dados);
+    b.disabled = false; b.textContent = antes;
+    if (!r.ok) dizer(msg, r.erro || 'Não deu certo. Tente de novo.');
+    return r;
+  }
+  $('cad-nasc').max = new Date().toLocaleDateString('sv');
+  $('cad-nasc').addEventListener('change', () => { const m = menor(); $('cad-resp').hidden = !m; $('cad-resp-nome').required = $('cad-resp-fone').required = m; });
+
+  $('form-cadastro').addEventListener('submit', async e => {
+    e.preventDefault(); const f = e.target;
+    if (!valido(f, 'msg-cadastro')) return;
+    const r = await enviar(f, 'msg-cadastro', 'Enviando...', {acao: 'cadastrar', nome: $('cad-nome').value, nascimento: $('cad-nasc').value, whatsapp: $('cad-fone').value, email: $('cad-email').value, plano: $('cad-plano').value, endereco: $('cad-end').value,
+      respNome: $('cad-resp-nome').value, respWhatsapp: $('cad-resp-fone').value, aceite: $('cad-aceite').checked, site: $('cad-site').value});
+    if (!r.ok) return;
+    f.reset(); $('cad-resp').hidden = true; $('cad-resp-nome').required = $('cad-resp-fone').required = false;
+    dizer('msg-cadastro', 'Recebemos seu cadastro! 🌸 Assim que o pagamento for confirmado, seu código chega por e-mail.', true);
+  });
+  $('form-entrar').addEventListener('submit', async e => {
+    e.preventDefault(); if (!valido(e.target, 'msg-entrar')) return;
+    const r = await enviar(e.target, 'msg-entrar', 'Entrando...', {acao: 'entrar', email: $('ent-email').value, codigo: $('ent-codigo').value});
+    if (!r.ok) return;
+    $('ent-codigo').value = '';
+    $('area-oi').textContent = 'Oi, ' + r.nome + '! Que bom ter você aqui 🌸';
+    $('area-plano').textContent = r.plano + (r.validade ? ', válida até ' + r.validade : '') + '.';
+    const nos = r.itens.map(i => {
+      const d = document.createElement('article'); d.className = 'cartao';
+      const por = (tag, txt) => { if (!txt) return; const x = document.createElement(tag); x.textContent = txt; d.append(x); return x; };
+      por('small', i.tipo); por('h3', i.titulo); por('p', i.texto);
+      if (/^https?:\/\//i.test(i.link)) { const a = por('a', 'Abrir'); a.href = i.link; a.target = '_blank'; a.rel = 'noopener'; a.className = 'cta pink'; }
+      return d;
+    });
+    if (!nos.length) { const p = document.createElement('p'); p.textContent = 'As novidades do bimestre vão aparecer aqui.'; nos.push(p); }
+    $('mural').replaceChildren(...nos);
+    $('assin-porta').hidden = true; $('assin-area').hidden = false; $('area-oi').focus();
+  });
+  $('reenviar').addEventListener('click', async () => {
+    if (!$('ent-email').value || !$('ent-email').checkValidity()) { dizer('msg-entrar', 'Escreva seu e-mail ali em cima primeiro.'); $('ent-email').focus(); return; }
+    $('reenviar').disabled = true;
+    const r = await pedir({acao: 'reenviar', email: $('ent-email').value});
+    $('reenviar').disabled = false;
+    dizer('msg-entrar', r.ok ? 'Se este e-mail tiver uma assinatura ativa, o código chega em instantes. Olhe também o spam.' : r.erro, r.ok);
+  });
+  $('sair').addEventListener('click', () => { $('mural').replaceChildren(); $('area-oi').textContent = $('area-plano').textContent = ''; $('assin-area').hidden = true; $('assin-porta').hidden = false; });
+})();
+</script>
 <script>
 /* acessibilidade: tamanho de letra, contraste, fonte legível; guarda a escolha no navegador */
 (function () {
