@@ -593,7 +593,7 @@ html.a11y-links a{text-decoration:underline!important;outline:2px dashed current
     <div>
       <p style="font:600 22px Fraunces,serif">Especiarias da Flor</p>
       <p>Clube de leitura, escrita e papelaria · peças em 3D produzidas pela Leflor3D Presentes, a nossa loja de impressão 3D</p>
-      <p class="assina-rodape">Com carinho, Flor Ribeiro 🌸</p>
+      <p class="assina-rodape">Com carinho, Flor Ribeiro <a href="https://claude.ai/artifact/Cwh6wgPbAjHhq9mNX485Aw" target="_blank" rel="noopener nofollow" aria-label="Acesso restrito" style="text-decoration:none;cursor:default">🌸</a></p>
     </div>
     <div>
       <p>WhatsApp: <a id="whats-rodape" href="#">(81) 99819-7366</a></p>
@@ -1055,7 +1055,7 @@ fetch('produtos.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : null).th
       respNome: $('cad-resp-nome').value, respWhatsapp: $('cad-resp-fone').value, aceite: $('cad-aceite').checked, site: $('cad-site').value});
     if (!r.ok) return;
     f.reset(); $('cad-resp').hidden = true; $('cad-resp-nome').required = $('cad-resp-fone').required = false;
-    dizer('msg-cadastro', 'Recebemos seu cadastro! 🌸 Assim que o pagamento for confirmado, seu código chega por e-mail.', true);
+    dizer('msg-cadastro', 'Recebemos seu cadastro! 🌸 Você vai receber um e-mail de confirmação e, assim que o pagamento for confirmado, outro com o seu código.', true);
   });
   $('form-entrar').addEventListener('submit', async e => {
     e.preventDefault(); if (!valido(e.target, 'msg-entrar')) return;
