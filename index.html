@@ -124,6 +124,8 @@ select,input[type=text],input[type=tel],textarea{width:100%;min-height:44px;bord
 .frete-plano{margin:4px 0 0;font-size:14px;line-height:1.5;background:rgba(255,255,255,.55);border-radius:12px;padding:10px 12px;text-align:justify}
 .frete-plano a{color:var(--vinho);font-weight:700}
 .plano.destaque .frete-plano{background:rgba(255,255,255,.4)}
+.plano .lanc{margin:0;font-size:14px;font-weight:700;color:var(--vinho);background:rgba(255,61,127,.1);border-radius:10px;padding:6px 10px}
+.plano.destaque .lanc{color:var(--tinta);background:rgba(255,255,255,.45)}
 .plano .gratis-nota{font-size:13px;color:#7a6580;margin:0}
 .ritmo .so-assin{display:inline-block;margin-left:6px;background:var(--mel);color:var(--tinta);font:700 11px "DM Sans";letter-spacing:.03em;text-transform:uppercase;border-radius:99px;padding:2px 8px;vertical-align:middle}
 
@@ -415,10 +417,11 @@ let PRODUTOS = [
    desc:'Clipe marca-página verde com brilho, com os personagens da série. Oito modelos ou o kit completo.', preco:10,
    modelos:['Modelo 01','Modelo 02','Modelo 03','Modelo 04','Modelo 05','Modelo 06','Modelo 07','Modelo 08','Kit com os 8']},
   {id:'mp-pe', cat:'Marca-páginas', nome:'Marca-páginas pernambucanos', foto:'img/mp-pe.jpg', contem:true,
-   desc:'Marca-páginas de 10 cm em duas cores, com personagens da cultura pernambucana.', preco:10,
-   modelos:['La Ursa','Sombrinha de frevo','Boneco de Olinda','Galo da Madrugada','Caboclo de lança','Alfaia de maracatu','Mandacaru','Coroa de maracatu']},
+   desc:'Marca-páginas de 10 cm em duas cores, com personagens da cultura pernambucana.', preco:null,
+   opcoes:[{n:'1 marca-página', p:12},{n:'Kit sortido, sem caixinha', p:20},{n:'Kit sortido com caixinha', p:30}],
+   modelos:['Sortidos (para o kit)','La Ursa','Sombrinha de frevo','Boneco de Olinda','Galo da Madrugada','Caboclo de lança','Alfaia de maracatu','Mandacaru','Coroa de maracatu']},
   {id:'mp-autorais', cat:'Marca-páginas', nome:'Marca-páginas autorais', foto:'img/mp-autorais.jpg', contem:true,
-   desc:'Desenhos exclusivos: Sankofa, livro, gatinho leitor, coruja, girassol e inicial com nome.', preco:10,
+   desc:'Desenhos exclusivos: Sankofa, livro, gatinho leitor, coruja, girassol e inicial com nome.', preco:12,
    modelos:['Sombrinha de frevo','Coração Sankofa','Livro apaixonado','Gatinho leitor','Coruja sábia','Girassol','Lua e estrelas','Inicial com nome (escreva o nome na observação)']},
 ];
 
@@ -426,10 +429,17 @@ let CHAV_FOTOS = [];
 let CHAVEIROS = ['Snoopy','Hello Kitty','Stitch','Patinha amarela','Patinha preta e rosé','Concha rosé','Múmia fofinha','Caveirinha branca','Caveirinha amarela','Caveirinha preta','Baby Yoda','Darth Vader','Stormtrooper','Alien','Creeper','Cogumelo pixel','GTA','BTS','Monster','Anilha CrossFit','Câmera preta','Câmera verde'];
 let CHAVEIRO_PRECO = 10, ATACADO_QTD = 10, ATACADO_PRECO = 75;
 
+/* clube: preço de lançamento até 28/02/2027; a partir de 01/03/2027 o site troca sozinho */
+const brlP = v => 'R$\u00a0' + v.toFixed(2).replace('.', ',');
+const LANCAMENTO_ATE = new Date(2027, 2, 1);   // 1º de março de 2027, 0h
+const BIM_LANC = 49.90, BIM_DEPOIS = 59.90, ANO_LANC = 359, ANO_DEPOIS = 419;
+const LANC = new Date() < LANCAMENTO_ATE;
+const BIM = LANC ? BIM_LANC : BIM_DEPOIS, ANO = LANC ? ANO_LANC : ANO_DEPOIS;
+
 const PLANOS = [
   {id:'clube-gratis', nome:'Participar do clube', valor:0, txt:'Grátis', itens:['Grupo informativo do clube no WhatsApp','Indicação do livro do bimestre (o livro não está incluso)','Encontro (meet ou live) a cada 2 meses'], botao:'Quero participar'},
-  {id:'clube-avulso', nome:'Assinatura do bimestre', valor:49.90, txt:'R$ 49,90', sub:' por bimestre', itens:['Tudo do plano grátis','Kit surpresa com 5 itens ligados à leitura','Convites de escrita mensais, com temas semanais','Entrega no Recife: R$ 20'], botao:'Assinar este bimestre', frete:true},
-  {id:'clube-anual', nome:'Assinatura anual', valor:359, txt:'R$ 359', sub:' por 1 ano (6 kits)', selo:'Mais vantajosa', itens:['Tudo do plano grátis','6 kits surpresa, com 5 itens cada, um a cada 2 meses','Convites de escrita o ano inteiro, com temas semanais','Entrega grátis no Recife','Cada kit sai por R$ 59,83 com entrega, contra R$ 69,90 no bimestre'], botao:'Assinar o ano todo', destaque:true, economia:'Economize R$ 60,40 no Recife', frete:true},
+  {id:'clube-avulso', nome:'Assinatura do bimestre', valor:BIM, txt:brlP(BIM), sub:' por bimestre', itens:['Tudo do plano grátis','Kit surpresa com 5 itens ligados à leitura','Convites de escrita mensais, com temas semanais','Entrega no Recife: R$ 20'], botao:'Assinar este bimestre', frete:true, depois: LANC ? 'Preço de lançamento para quem assinar até 28 de fevereiro. Depois: ' + brlP(BIM_DEPOIS) + ' por bimestre.' : ''},
+  {id:'clube-anual', nome:'Assinatura anual', valor:ANO, txt:brlP(ANO).replace(',00', ''), sub:' por 1 ano (6 kits)', selo:'Mais vantajosa', itens:['Tudo do plano grátis','6 kits surpresa, com 5 itens cada, um a cada 2 meses','Convites de escrita o ano inteiro, com temas semanais','Entrega grátis no Recife','Cada kit sai por ' + brlP(ANO / 6) + ' com entrega, contra ' + brlP(BIM + ENTREGA_RECIFE) + ' no bimestre'], botao:'Assinar o ano todo', destaque:true, economia:'Economize ' + brlP(6 * (BIM + ENTREGA_RECIFE) - ANO) + ' no Recife', frete:true, depois: LANC ? 'Preço de lançamento para quem assinar até 28 de fevereiro. Depois: ' + brlP(ANO_DEPOIS).replace(',00', '') + ' por ano.' : ''},
 ];
 /* ===================================================================== */
 
@@ -510,6 +520,7 @@ $('planos').innerHTML = PLANOS.map(p => `<div class="plano${p.destaque ? ' desta
   ${p.economia ? `<span class="economia">${esc(p.economia)}</span>` : ''}
   <h3>${esc(p.nome)}</h3>
   <div class="valor">${esc(p.txt)}<small>${esc(p.sub || '')}</small></div>
+  ${p.depois ? `<p class="lanc">${esc(p.depois)}</p>` : ''}
   <ul>${p.itens.map(i => `<li>${esc(i)}</li>`).join('')}</ul>
   ${p.frete ? `<p class="frete-plano">Fora do Recife: enviamos pelos Correios. <a href="https://www.correios.com.br/enviar/precos-e-prazos" target="_blank" rel="noopener">Calcule o frete aqui</a> com o CEP de origem <b>52030-172</b>.</p>` : ''}
   <button type="button" class="cta ${p.destaque ? 'pink' : 'pink'}" data-plano="${p.id}">${esc(p.botao)}</button>

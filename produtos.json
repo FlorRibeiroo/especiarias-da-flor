@@ -184,8 +184,23 @@
    "foto": "img/mp-pe.jpg",
    "contem": true,
    "desc": "Marca-páginas de 10 cm em duas cores, com personagens da cultura pernambucana.",
-   "preco": 10,
+   "preco": null,
+   "opcoes": [
+    {
+     "n": "1 marca-página",
+     "p": 12
+    },
+    {
+     "n": "Kit sortido, sem caixinha",
+     "p": 20
+    },
+    {
+     "n": "Kit sortido com caixinha",
+     "p": 30
+    }
+   ],
    "modelos": [
+    "Sortidos (para o kit)",
     "La Ursa",
     "Sombrinha de frevo",
     "Boneco de Olinda",
@@ -204,7 +219,7 @@
    "foto": "img/mp-autorais.jpg",
    "contem": true,
    "desc": "Desenhos exclusivos: Sankofa, livro, gatinho leitor, coruja, girassol e inicial com nome.",
-   "preco": 10,
+   "preco": 12,
    "modelos": [
     "Sombrinha de frevo",
     "Coração Sankofa",
