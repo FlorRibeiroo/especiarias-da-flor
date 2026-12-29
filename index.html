@@ -866,7 +866,7 @@ $('planos').innerHTML = PLANOS.map(p => `<div class="plano${p.destaque ? ' desta
   <ul>${p.itens.map(i => `<li>${esc(i)}</li>`).join('')}</ul>
   ${p.frete ? `<p class="frete-plano">Fora do Recife: enviamos pelos Correios, e a gente calcula o frete no WhatsApp com o seu CEP.</p>` : ''}
   ${p.id === 'clube-gratis'
-    ? `<a class="cta pink" target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Oi, tudo bem? Quero participar do clube de leitura Especiarias da Flor (participação gratuita) 🌸 Meu nome é: ')}">${esc(p.botao)} pelo WhatsApp</a>`
+    ? `<a class="cta pink" target="_blank" rel="noopener" href="https://form.jotform.com/263625800396057">${esc(p.botao)}: fazer meu cadastro</a>`
     : `<button type="button" class="cta pink" data-plano="${p.id}">${esc(p.botao)}</button>`}
 </div>`).join('');
 $('planos').addEventListener('click', e => {
