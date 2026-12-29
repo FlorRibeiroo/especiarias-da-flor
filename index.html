@@ -534,7 +534,9 @@ $('planos').innerHTML = PLANOS.map(p => `<div class="plano${p.destaque ? ' desta
   ${p.depois ? `<p class="lanc">${esc(p.depois)}</p>` : ''}
   <ul>${p.itens.map(i => `<li>${esc(i)}</li>`).join('')}</ul>
   ${p.frete ? `<p class="frete-plano">Fora do Recife: enviamos pelos Correios. <a href="https://www.correios.com.br/estrutura-da-pagina/mais-acessados/precos-e-prazos" target="_blank" rel="noopener">Calcule o frete aqui</a> com o CEP de origem <b>52030-172</b>.</p>` : ''}
-  <button type="button" class="cta ${p.destaque ? 'pink' : 'pink'}" data-plano="${p.id}">${esc(p.botao)}</button>
+  ${p.id === 'clube-gratis'
+    ? `<a class="cta pink" target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Oi, tudo bem? Quero participar do clube de leitura Especiarias da Flor (participação gratuita) 🌸 Meu nome é: ')}">${esc(p.botao)} pelo WhatsApp</a>`
+    : `<button type="button" class="cta pink" data-plano="${p.id}">${esc(p.botao)}</button>`}
 </div>`).join('');
 $('planos').addEventListener('click', e => {
   const b = e.target.closest('[data-plano]'); if (!b) return;
