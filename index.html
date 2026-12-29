@@ -125,6 +125,13 @@ select,input[type=text],input[type=tel],textarea{width:100%;min-height:44px;bord
 .prod p{min-height:4.7em}
 .prod h3{min-height:2.1em;display:flex;align-items:flex-end}
 .titulo p{max-width:46em}
+.sobre{background:#fff;border-top:1px solid #f0dfe6;border-bottom:1px solid #f0dfe6}
+.sobre-grid{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:40px;align-items:start}
+.sobre-grid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%;border:6px solid var(--creme);box-shadow:0 10px 30px rgba(42,21,48,.12)}
+.sobre-txt p{text-align:justify;hyphens:auto;-webkit-hyphens:auto;font-size:17px;line-height:1.7;margin:0 0 14px;max-width:46em}
+.sobre-txt .assina{font-family:Fraunces,Georgia,serif;font-style:italic;color:var(--pink);font-size:22px;text-align:left}
+@media(max-width:720px){.sobre-grid{grid-template-columns:1fr;gap:20px}.sobre-grid img{max-width:180px;margin:0 auto}}
+
 footer{background:var(--pink);color:var(--creme);padding:36px 0}
 footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
 footer p{margin:4px 0}
@@ -173,6 +180,7 @@ legend{font:600 19px Fraunces,serif;margin-bottom:6px}
     <nav aria-label="Seções">
       <a href="#clube">Clube</a>
       <a href="#loja">Papelaria</a>
+      <a href="#sobre">Sobre mim</a>
       <a href="#como-comprar">Como comprar</a>
     </nav>
     <button class="btn-sacola" id="abrir-sacola" aria-label="Abrir sacola">Sacola <b id="conta">0</b></button>
@@ -242,6 +250,21 @@ legend{font:600 19px Fraunces,serif;margin-bottom:6px}
 </section>
 
 
+
+<section class="sobre" id="sobre">
+  <div class="wrap">
+    <div class="titulo"><div><h2>Sobre <em>mim</em></h2></div></div>
+    <div class="sobre-grid">
+      <img src="img/flor.jpg" alt="Flor de páginas, símbolo da Especiarias da Flor">
+      <div class="sobre-txt">
+        <p>Sou Flor Ribeiro, mulher parda e nordestina, do Recife. Já fui muitas coisas ao mesmo tempo: enfermeira, pesquisadora de saúde e tecnologia, professora de programação, passista e educadora de frevo. Por muito tempo achei que eram caminhos separados, um sério e outro afetivo. Até perceber que todos falavam da mesma coisa: cuidar de gente e escutar a memória que mora no corpo e nas palavras.</p>
+        <p>A Especiarias da Flor nasceu desse encontro. Aqui, a papelaria é desenhada e impressa por mim, com La Ursa, sombrinha de frevo, caranguejo e mandacaru. E a leitura vira roda: a gente lê junto, conversa sobre o livro e escreve um pouquinho a cada semana. Em cada kit vai um saquinho de chá ou um cheirinho para o ambiente, porque ler também é um jeito de se cuidar.</p>
+        <p>Aprendi com Conceição Evaristo que, quando a gente escreve a própria vida, conta também a história de muitas. É isso que eu desejo para você: um cantinho florido e sem pressa, para ler, escrever e florescer.</p>
+        <p class="assina">Com carinho, Flor 🌸</p>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section id="como-comprar">
   <div class="wrap">
