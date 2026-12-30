@@ -692,6 +692,7 @@ let PRODUTOS = [
    modelos:['Gatinho','Sombrinha de frevo','Flor','Arco com nome']},
   {id:'mp-gatinho', cores:["Azul", "Amarelo", "Preto", "Branco", "Verde silk", "Rosé silk", "Rosa claro", "Marrom"], cat:'Marca-páginas', nome:'Marca-página gatinho', foto:'img/gatinho.jpg',
    desc:'Gatinho pendurado na página, com as patinhas na borda do livro.', preco:10},
+  {"id": "mp10-pingente", "cat": "Marca-páginas com pingente", "nome": "Marca-página com pingente de franja", "foto": "img/mp10-pingente.jpg", "contem": true, "selo": "Novo", "desc": "Qualquer um dos marca-páginas de 10 cm, com um pingente de franja preso no furinho do topo. Você escolhe o desenho e a cor da peça; a cor do pingente a gente combina pelo WhatsApp, conforme o que tiver disponível. Nas fotos, peças reais.", "preco": 10, "modelos": ["La Ursa", "Sombrinha de frevo", "Galo da Madrugada", "Caranguejo", "Boneco de Olinda", "Mandacaru", "Alfaia de maracatu", "Coroa de maracatu", "sombrinha de frevo (autoral)", "Coração Sankofa", "Livro apaixonado", "Gatinho leitor", "Coruja sábia", "Girassol", "Lua e estrelas", "Sinos de Natal", "Bengala de Natal", "Inicial no coração", "Lua", "Cometa", "Satélite", "Foguete", "Planeta"], "cores": ["Azul", "Amarelo", "Preto", "Branco", "Verde silk", "Rosé silk", "Rosa claro", "Marrom"]},
   {"id": "kit10-pe", "cat": "Marca-páginas pernambucanos", "nome": "Kit 9 marca-páginas pernambucanos", "foto": "img/kit10-pernambucanos.jpg", "contem": true, "selo": "Kit: de R$ 45 por R$ 40", "desc": "Kit com os 9 marca-páginas de 10 cm pernambucanos, todos na cor que você escolher. Separados seriam R$ 45,00; no kit saem por R$ 40,00 (R$ 5 de desconto).", "preco": 40, "cores": ["Azul", "Amarelo", "Preto", "Branco", "Verde silk", "Rosé silk", "Rosa claro", "Marrom"]},
   {"id": "mp10-la-ursa", "cat": "Marca-páginas pernambucanos", "nome": "Marca-página La Ursa", "foto": "img/mp10-la-ursa.jpg", "contem": true, "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo em sombrinha de frevo. Uma cor só, à sua escolha.", "preco": 5, "cores": ["Azul", "Amarelo", "Preto", "Branco", "Verde silk", "Rosé silk", "Rosa claro", "Marrom"]},
   {"id": "mp10-sombrinha", "cat": "Marca-páginas pernambucanos", "nome": "Marca-página Sombrinha de frevo", "foto": "img/mp10-sombrinha.jpg", "contem": true, "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo em sombrinha de frevo. Uma cor só, à sua escolha.", "preco": 5, "cores": ["Azul", "Amarelo", "Preto", "Branco", "Verde silk", "Rosé silk", "Rosa claro", "Marrom"]},
@@ -762,10 +763,10 @@ flor($('logo-mini'), '#FFF6EC', '#FF3D7F', '#FFC233');
 flor($('logo-grande'), '#FFF6EC', '#FF3D7F', '#FFC233');
 
 /* vitrine */
-const ORDEM_CATS = ['Marca-páginas pernambucanos','Marca-páginas autorais','Marca-páginas espaciais','Marca-páginas','Clipes','Tags com nome','Réguas','Mesa','Estante'];
+const ORDEM_CATS = ['Marca-páginas com pingente','Marca-páginas pernambucanos','Marca-páginas autorais','Marca-páginas espaciais','Marca-páginas','Clipes','Tags com nome','Réguas','Mesa','Estante'];
 const ordenarCats = l => [...new Set(l)].sort((a, b) => ((ORDEM_CATS.indexOf(a) + 1) || 99) - ((ORDEM_CATS.indexOf(b) + 1) || 99));
 const aba = c => c.startsWith('Marca-páginas') ? 'Marca-páginas' : c;
-const SUBTITULO = {'Marca-páginas pernambucanos':'Pernambucanos · 10 cm','Marca-páginas autorais':'Autorais · 10 cm','Marca-páginas espaciais':'Espaciais · 10 cm','Marca-páginas':'Clipe e kits'};
+const SUBTITULO = {'Marca-páginas com pingente':'Com pingente de franja · 10 cm','Marca-páginas pernambucanos':'Pernambucanos · 10 cm','Marca-páginas autorais':'Autorais · 10 cm','Marca-páginas espaciais':'Espaciais · 10 cm','Marca-páginas':'Clipe e kits'};
 let cats = [...new Set(ordenarCats(PRODUTOS.map(p => p.cat)).map(aba))];
 let filtro = cats[0];
 function desenharFiltros() {
@@ -809,7 +810,7 @@ $('filtros').addEventListener('click', e => {
 });
 /* a foto muda para a cor escolhida (só nos desenhos 3D) */
 const COR_HEX = {'Azul':[47,95,208],'Amarelo':[242,194,48],'Preto':[45,45,48],'Branco':[245,245,245],'Verde silk':[52,160,100],'Rosé silk':[226,150,160],'Rosa claro':[247,183,207],'Marrom':[122,74,42]};
-const SEM_TINGIR = ['mp-gatinho'];
+const SEM_TINGIR = ['mp-gatinho','mp10-pingente'];
 /* a foto abre na 1ª cor (azul); a versão rosa em img/ é só a base que o site recolore */
 function fotoInicial(p) { return p.cores && p.cores[0] === 'Azul' && !SEM_TINGIR.includes(p.id) && /^img\/[^/]+$/.test(p.foto) ? p.foto.replace('img/', 'img/azul/') : p.foto; }
 const fotoOriginal = {};
