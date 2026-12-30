@@ -676,9 +676,9 @@ let PRODUTOS = [
    desc:'Clipes marcadores fininhos com personagens do nosso Carnaval, numa caixinha de tampa de correr.',
    opcoes:[{n:'Kit 10 clipes + caixinha', p:25}]},
   {id:'porta-recados', cores:["Azul", "Amarelo", "Preto", "Branco", "Verde silk", "Rosé silk", "Rosa claro", "Marrom"], cat:'Mesa', nome:'Porta-recados', foto:'img/porta-recados.jpg', contem:true,
-   desc:'Personagem com clipe na cabeça para prender fotos e recadinhos, numa base de encaixe.',
+   desc:"Peça única de 5 x 2,8 x 1,7 cm, com o personagem pernambucano riscado em relevo fininho na frente e uma fenda justinha, aberta de lado a lado, para prender recado ou foto de qualquer largura. Peça inteira numa cor só, à sua escolha.",
    opcoes:[{n:'Porta-recados', p:12},{n:'Porta-recados + 5 clipes', p:18},{n:'Porta-recados + 10 clipes', p:22},{n:'Porta-recados + prendedor de caneta', p:18}],
-   modelos:PERSONAGENS},
+   modelos:PERSONAGENS, selo:'Novidade', fotosModelos:["img/porta-recados.jpg", "img/porta-recados/la_ursa.jpg", "img/porta-recados/sombrinha.jpg", "img/porta-recados/boneco.jpg", "img/porta-recados/galo.jpg", "img/porta-recados/caboclo.jpg", "img/porta-recados/alfaia.jpg", "img/porta-recados/mandacaru.jpg", "img/porta-recados/coroa.jpg", "img/porta-recados/caranguejo.jpg", "img/porta-recados/estandarte.jpg"]},
   {id:'prendedor', cores:["Azul", "Amarelo", "Preto", "Branco", "Verde silk", "Rosé silk", "Rosa claro", "Marrom"], cat:'Mesa', nome:'Prendedor de caneta', foto:'img/prendedor.jpg', contem:true, selo:'Novidade',
    desc:'Prende a caneta na capa do caderno. O personagem pernambucano vem riscado em relevo fininho na lateral do grampo, como nos nossos marca-páginas, e o anel segura a caneta. Peça inteira numa cor só, à sua escolha.',
    opcoes:[{n:'1 prendedor', p:8},{n:'3 prendedores', p:20}], modelos:PERSONAGENS,
@@ -834,15 +834,23 @@ $('filtros').addEventListener('click', e => {
 });
 /* a foto muda para a cor escolhida (só nos desenhos 3D) */
 const COR_HEX = {'Azul':[47,95,208],'Amarelo':[242,194,48],'Preto':[45,45,48],'Branco':[245,245,245],'Verde silk':[52,160,100],'Rosé silk':[226,150,160],'Rosa claro':[247,183,207],'Marrom':[122,74,42]};
-const SEM_TINGIR = ['mp-gatinho'];
+const SEM_TINGIR = ['mp-religiosos'];   /* fotos reais: a foto troca inteira (FOTOS_POR), sem tingir */
+/* foto certa para cada combinação de opção, modelo e cor (chave = índices na ordem dos eixos) */
+const FOTOS_POR = {"mp-gatinho": {"eixos": [], "fotos": {"": "img/gatinho-rosa.jpg"}}, "apoio-livro": {"eixos": ["modelo"], "fotos": {"0": "img/apoio/gatinho.jpg", "1": "img/apoio/sombrinha.jpg", "2": "img/apoio/flor.jpg", "3": "img/apoio/arco.jpg"}}, "tag-nome": {"eixos": ["opcao", "modelo"], "fotos": {"0|0": "img/tags/chaveiro-coracao.jpg", "0|1": "img/tags/chaveiro-flor.jpg", "1|0": "img/tags/lapis-coracao.jpg", "1|1": "img/tags/lapis-flor.jpg"}}, "tag-mala": {"eixos": ["modelo"], "fotos": {"0": "img/tags/mala-flor.jpg", "1": "img/tags/mala-coracao.jpg"}}, "mp-religiosos": {"eixos": ["opcao", "modelo", "cor"], "fotos": {"0|0|0": "img/religiosos/kit-azul.jpg", "0|0|1": "img/religiosos/kit-preto.jpg", "0|1|0": "img/religiosos/ecc-azul.jpg", "0|1|1": "img/religiosos/ecc-preto.jpg", "0|2|0": "img/religiosos/espirito_santo-azul.jpg", "0|2|1": "img/religiosos/espirito_santo-preto.jpg", "0|3|0": "img/religiosos/sagrada_familia-azul.jpg", "0|3|1": "img/religiosos/sagrada_familia-preto.jpg", "0|4|0": "img/religiosos/nossa_senhora-azul.jpg", "0|4|1": "img/religiosos/nossa_senhora-preto.jpg", "1|0|0": "img/religiosos/kit-azul.jpg", "1|0|1": "img/religiosos/kit-preto.jpg", "1|1|0": "img/religiosos/kit-azul.jpg", "1|1|1": "img/religiosos/kit-preto.jpg", "1|2|0": "img/religiosos/kit-azul.jpg", "1|2|1": "img/religiosos/kit-preto.jpg", "1|3|0": "img/religiosos/kit-azul.jpg", "1|3|1": "img/religiosos/kit-preto.jpg", "1|4|0": "img/religiosos/kit-azul.jpg", "1|4|1": "img/religiosos/kit-preto.jpg"}}, "porta-recados": {"eixos": ["opcao", "modelo"], "fotos": {"1|0": "img/porta-recados/clipes5-sortidos.jpg", "1|1": "img/porta-recados/clipes5-la_ursa.jpg", "1|2": "img/porta-recados/clipes5-sombrinha.jpg", "1|3": "img/porta-recados/clipes5-boneco.jpg", "1|4": "img/porta-recados/clipes5-galo.jpg", "1|5": "img/porta-recados/clipes5-caboclo.jpg", "1|6": "img/porta-recados/clipes5-alfaia.jpg", "1|7": "img/porta-recados/clipes5-mandacaru.jpg", "1|8": "img/porta-recados/clipes5-coroa.jpg", "1|9": "img/porta-recados/clipes5-caranguejo.jpg", "1|10": "img/porta-recados/clipes5-estandarte.jpg", "2|0": "img/porta-recados/clipes10-sortidos.jpg", "2|1": "img/porta-recados/clipes10-la_ursa.jpg", "2|2": "img/porta-recados/clipes10-sombrinha.jpg", "2|3": "img/porta-recados/clipes10-boneco.jpg", "2|4": "img/porta-recados/clipes10-galo.jpg", "2|5": "img/porta-recados/clipes10-caboclo.jpg", "2|6": "img/porta-recados/clipes10-alfaia.jpg", "2|7": "img/porta-recados/clipes10-mandacaru.jpg", "2|8": "img/porta-recados/clipes10-coroa.jpg", "2|9": "img/porta-recados/clipes10-caranguejo.jpg", "2|10": "img/porta-recados/clipes10-estandarte.jpg", "3|0": "img/porta-recados/prendedor-sortidos.jpg", "3|1": "img/porta-recados/prendedor-la_ursa.jpg", "3|2": "img/porta-recados/prendedor-sombrinha.jpg", "3|3": "img/porta-recados/prendedor-boneco.jpg", "3|4": "img/porta-recados/prendedor-galo.jpg", "3|5": "img/porta-recados/prendedor-caboclo.jpg", "3|6": "img/porta-recados/prendedor-alfaia.jpg", "3|7": "img/porta-recados/prendedor-mandacaru.jpg", "3|8": "img/porta-recados/prendedor-coroa.jpg", "3|9": "img/porta-recados/prendedor-caranguejo.jpg", "3|10": "img/porta-recados/prendedor-estandarte.jpg"}}};
+function fotoPor(p) {
+  const fp = p.fotosPor || FOTOS_POR[p.id]; if (!fp) return null;
+  const k = fp.eixos.map(e => { const s = $(({opcao: 'op', modelo: 'mod', cor: 'cor'})[e] + '-' + p.id); return s ? s.value : '0'; }).join('|');
+  return fp.fotos[k] || null;
+}
 /* a foto abre na 1ª cor (azul); a versão rosa em img/ é só a base que o site recolore */
 /* com pingente de franja: a foto troca pela versão desenhada com o furinho e a franja (img/franja/) */
 function comFranja(p) { const s = $('op-' + p.id); return !!(p.opcoes && s && /^Com pingente/.test(p.opcoes[+s.value].n)); }
 function fotoBase(p) {
+  const fp = fotoPor(p); if (fp) return fp;
   const m = $('mod-' + p.id), f = p.fotosModelos ? (p.fotosModelos[m ? +m.value : 0] || p.foto) : p.foto;
   return comFranja(p) && /^img\/[^/]+$/.test(f) ? f.replace('img/', 'img/franja/') : f;
 }
-function fotoInicial(p) { const f = fotoBase(p); return p.cores && p.cores[0] === 'Azul' && !SEM_TINGIR.includes(p.id) && !p.mascara && /^img\/((franja|reguas|prendedor)\/)?[^/]+$/.test(f) ? f.replace(/\/([^/]+)$/, '/azul/$1') : f; }
+function fotoInicial(p) { const f = fotoBase(p); return p.cores && p.cores[0] === 'Azul' && !SEM_TINGIR.includes(p.id) && !p.mascara && /^img\/((franja|reguas|prendedor|tags|apoio|porta-recados)\/)?[^/]+$/.test(f) ? f.replace(/\/([^/]+)$/, '/azul/$1') : f; }
 const fotoOriginal = {};
 /* marca-páginas de 10 cm: 2 cores (base + desenho). São os que têm a opção de pingente de franja */
 function duasCores(p) { return !!(p.cores && p.opcoes && p.opcoes.some(o => /^Com pingente/.test(o.n))); }
@@ -857,7 +865,8 @@ function coresDe(p) {
 }
 function tingir(p, nomeCor, nomeCor2, nomeCor3) {
   const img = $('foto-' + p.id); const alvo = COR_HEX[nomeCor]; const alvo2 = nomeCor2 ? COR_HEX[nomeCor2] : null;
-  if (!img || !alvo || SEM_TINGIR.includes(p.id)) return;
+  if (img && SEM_TINGIR.includes(p.id)) { img.src = fotoBase(p); return; }
+  if (!img || !alvo) return;
   if (p.mascara) return tingirMascara(p, img, alvo, alvo2 || alvo, (nomeCor3 && COR_HEX[nomeCor3]) || alvo2 || alvo);
   const src = fotoBase(p);
   const base = new Image();
@@ -932,7 +941,7 @@ $('grade').addEventListener('change', e => {
 $('grade').addEventListener('change', e => {
   const m = e.target.id && e.target.id.match(/^mod-(.+)$/); if (!m) return;
   const p = PRODUTOS.find(x => x.id === m[1]); const img = $('foto-' + m[1]);
-  if (!p || !p.fotosModelos || !img) return;
+  if (!p || !(p.fotosModelos || p.fotosPor || FOTOS_POR[p.id]) || !img) return;
   const c = $('cor-' + p.id);
   if (p.cores && c && !SEM_TINGIR.includes(p.id)) tingir(p, ...coresDe(p)); else img.src = fotoInicial(p);
 });

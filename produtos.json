@@ -32,7 +32,7 @@
       "nome": "Porta-recados",
       "foto": "img/porta-recados.jpg",
       "contem": true,
-      "desc": "Personagem com clipe na cabeça para prender fotos e recadinhos, numa base de encaixe.",
+      "desc": "Peça única de 5 x 2,8 x 1,7 cm, com o personagem pernambucano riscado em relevo fininho na frente e uma fenda justinha, aberta de lado a lado, para prender recado ou foto de qualquer largura. Peça inteira numa cor só, à sua escolha.",
       "opcoes": [
         {
           "n": "Porta-recados",
@@ -74,6 +74,20 @@
         "Rosé silk",
         "Rosa claro",
         "Marrom"
+      ],
+      "selo": "Novidade",
+      "fotosModelos": [
+        "img/porta-recados.jpg",
+        "img/porta-recados/la_ursa.jpg",
+        "img/porta-recados/sombrinha.jpg",
+        "img/porta-recados/boneco.jpg",
+        "img/porta-recados/galo.jpg",
+        "img/porta-recados/caboclo.jpg",
+        "img/porta-recados/alfaia.jpg",
+        "img/porta-recados/mandacaru.jpg",
+        "img/porta-recados/coroa.jpg",
+        "img/porta-recados/caranguejo.jpg",
+        "img/porta-recados/estandarte.jpg"
       ]
     },
     {
