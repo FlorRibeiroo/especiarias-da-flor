@@ -257,9 +257,9 @@
       "nome": "Kit 9 marca-páginas pernambucanos",
       "foto": "img/kit10-pernambucanos.jpg",
       "contem": true,
-      "selo": "Kit: de R$ 90 por R$ 85",
-      "desc": "Kit com os 9 marca-páginas de 10 cm pernambucanos, todos na cor que você escolher. Separados seriam R$ 90,00; no kit saem por R$ 85,00 (R$ 5 de desconto).",
-      "preco": 85,
+      "selo": "Kit: de R$ 45 por R$ 40",
+      "desc": "Kit com os 9 marca-páginas de 10 cm pernambucanos, todos na cor que você escolher. Separados seriam R$ 45,00; no kit saem por R$ 40,00 (R$ 5 de desconto).",
+      "preco": 40,
       "cores": [
         "Azul",
         "Amarelo",
@@ -279,7 +279,7 @@
       "foto": "img/mp10-la-ursa.jpg",
       "contem": true,
       "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo em sombrinha de frevo. Uma cor só, à sua escolha.",
-      "preco": 10,
+      "preco": 5,
       "visivel": true,
       "cores": [
         "Azul",
@@ -299,7 +299,7 @@
       "foto": "img/mp10-sombrinha.jpg",
       "contem": true,
       "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo em sombrinha de frevo. Uma cor só, à sua escolha.",
-      "preco": 10,
+      "preco": 5,
       "visivel": true,
       "cores": [
         "Azul",
@@ -319,7 +319,7 @@
       "foto": "img/mp10-galo.jpg",
       "contem": true,
       "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo em sombrinha de frevo. Uma cor só, à sua escolha.",
-      "preco": 10,
+      "preco": 5,
       "visivel": true,
       "cores": [
         "Azul",
@@ -339,7 +339,7 @@
       "foto": "img/mp10-caranguejo.jpg",
       "contem": true,
       "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo em sombrinha de frevo. Uma cor só, à sua escolha.",
-      "preco": 10,
+      "preco": 5,
       "visivel": true,
       "cores": [
         "Azul",
@@ -359,7 +359,7 @@
       "foto": "img/mp10-boneco.jpg",
       "contem": true,
       "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo em sombrinha de frevo. Uma cor só, à sua escolha.",
-      "preco": 10,
+      "preco": 5,
       "visivel": true,
       "cores": [
         "Azul",
@@ -379,7 +379,7 @@
       "foto": "img/mp10-mandacaru.jpg",
       "contem": true,
       "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo em sombrinha de frevo. Uma cor só, à sua escolha.",
-      "preco": 10,
+      "preco": 5,
       "visivel": true,
       "cores": [
         "Azul",
@@ -399,7 +399,7 @@
       "foto": "img/mp10-alfaia.jpg",
       "contem": true,
       "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo em sombrinha de frevo. Uma cor só, à sua escolha.",
-      "preco": 10,
+      "preco": 5,
       "visivel": true,
       "cores": [
         "Azul",
@@ -419,7 +419,7 @@
       "foto": "img/mp10-coroa.jpg",
       "contem": true,
       "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo em sombrinha de frevo. Uma cor só, à sua escolha.",
-      "preco": 10,
+      "preco": 5,
       "visivel": true,
       "cores": [
         "Azul",
@@ -439,7 +439,7 @@
       "foto": "img/autoral-sombrinha.jpg",
       "contem": true,
       "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Desenho autoral da sombrinha. Uma cor só, à sua escolha.",
-      "preco": 10,
+      "preco": 5,
       "visivel": true,
       "cores": [
         "Azul",
@@ -458,9 +458,9 @@
       "nome": "Kit 9 marca-páginas autorais",
       "foto": "img/kit10-autorais.jpg",
       "contem": true,
-      "selo": "Kit: de R$ 90 por R$ 85",
-      "desc": "Kit com os 9 marca-páginas de 10 cm autorais, todos na cor que você escolher. Separados seriam R$ 90,00; no kit saem por R$ 85,00 (R$ 5 de desconto).",
-      "preco": 85,
+      "selo": "Kit: de R$ 45 por R$ 40",
+      "desc": "Kit com os 9 marca-páginas de 10 cm autorais, todos na cor que você escolher. Separados seriam R$ 45,00; no kit saem por R$ 40,00 (R$ 5 de desconto).",
+      "preco": 40,
       "cores": [
         "Azul",
         "Amarelo",
@@ -480,7 +480,7 @@
       "foto": "img/autoral-sankofa.jpg",
       "contem": true,
       "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo em sombrinha de frevo. Uma cor só, à sua escolha.",
-      "preco": 10,
+      "preco": 5,
       "visivel": true,
       "cores": [
         "Azul",
@@ -500,7 +500,7 @@
       "foto": "img/autoral-livro.jpg",
       "contem": true,
       "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo em sombrinha de frevo. Uma cor só, à sua escolha.",
-      "preco": 10,
+      "preco": 5,
       "visivel": true,
       "cores": [
         "Azul",
@@ -520,7 +520,7 @@
       "foto": "img/autoral-gatinho.jpg",
       "contem": true,
       "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo em sombrinha de frevo. Uma cor só, à sua escolha.",
-      "preco": 10,
+      "preco": 5,
       "visivel": true,
       "cores": [
         "Azul",
@@ -540,7 +540,7 @@
       "foto": "img/autoral-coruja.jpg",
       "contem": true,
       "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo em sombrinha de frevo. Uma cor só, à sua escolha.",
-      "preco": 10,
+      "preco": 5,
       "visivel": true,
       "cores": [
         "Azul",
@@ -560,7 +560,7 @@
       "foto": "img/autoral-girassol.jpg",
       "contem": true,
       "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo em sombrinha de frevo. Uma cor só, à sua escolha.",
-      "preco": 10,
+      "preco": 5,
       "visivel": true,
       "cores": [
         "Azul",
@@ -580,7 +580,7 @@
       "foto": "img/autoral-lua.jpg",
       "contem": true,
       "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo em sombrinha de frevo. Uma cor só, à sua escolha.",
-      "preco": 10,
+      "preco": 5,
       "visivel": true,
       "cores": [
         "Azul",
@@ -600,7 +600,7 @@
       "foto": "img/autoral-sinos.jpg",
       "contem": true,
       "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo em sombrinha de frevo. Uma cor só, à sua escolha.",
-      "preco": 10,
+      "preco": 5,
       "visivel": true,
       "cores": [
         "Azul",
@@ -620,7 +620,7 @@
       "foto": "img/autoral-bengala.jpg",
       "contem": true,
       "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo em sombrinha de frevo. Uma cor só, à sua escolha.",
-      "preco": 10,
+      "preco": 5,
       "visivel": true,
       "cores": [
         "Azul",
@@ -640,7 +640,7 @@
       "foto": "img/autoral-inicial.jpg",
       "contem": true,
       "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo em sombrinha de frevo. Escreva a letra na observação do pedido. Uma cor só, à sua escolha.",
-      "preco": 10,
+      "preco": 5,
       "visivel": true,
       "cores": [
         "Azul",
@@ -659,9 +659,9 @@
       "nome": "Kit 5 marca-páginas espaciais",
       "foto": "img/kit10-espaciais.jpg",
       "contem": true,
-      "selo": "Kit: de R$ 50 por R$ 45",
-      "desc": "Kit com os 5 marca-páginas de 10 cm espaciais, todos na cor que você escolher. Separados seriam R$ 50,00; no kit saem por R$ 45,00 (R$ 5 de desconto).",
-      "preco": 45,
+      "selo": "Kit: de R$ 25 por R$ 20",
+      "desc": "Kit com os 5 marca-páginas de 10 cm espaciais, todos na cor que você escolher. Separados seriam R$ 25,00; no kit saem por R$ 20,00 (R$ 5 de desconto).",
+      "preco": 20,
       "cores": [
         "Azul",
         "Amarelo",
@@ -681,7 +681,7 @@
       "foto": "img/espacial10-lua.jpg",
       "contem": true,
       "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo com céu estrelado. Uma cor só, à sua escolha.",
-      "preco": 10,
+      "preco": 5,
       "visivel": true,
       "cores": [
         "Azul",
@@ -701,7 +701,7 @@
       "foto": "img/espacial10-cometa.jpg",
       "contem": true,
       "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo com céu estrelado. Uma cor só, à sua escolha.",
-      "preco": 10,
+      "preco": 5,
       "visivel": true,
       "cores": [
         "Azul",
@@ -721,7 +721,7 @@
       "foto": "img/espacial10-satelite.jpg",
       "contem": true,
       "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo com céu estrelado. Uma cor só, à sua escolha.",
-      "preco": 10,
+      "preco": 5,
       "visivel": true,
       "cores": [
         "Azul",
@@ -741,7 +741,7 @@
       "foto": "img/espacial10-foguete.jpg",
       "contem": true,
       "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo com céu estrelado. Uma cor só, à sua escolha.",
-      "preco": 10,
+      "preco": 5,
       "visivel": true,
       "cores": [
         "Azul",
@@ -761,7 +761,7 @@
       "foto": "img/espacial10-planeta.jpg",
       "contem": true,
       "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo com céu estrelado. Uma cor só, à sua escolha.",
-      "preco": 10,
+      "preco": 5,
       "visivel": true,
       "cores": [
         "Azul",
