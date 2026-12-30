@@ -1616,11 +1616,12 @@
       "foto": "img/pt-capsula-floresta.jpg",
       "contem": true,
       "selo": "Novidade",
-      "desc": "Chaveiro porta-trecos em forma de cápsula, com tampa de rosca e o corpinho todo desenhado com os bichinhos da floresta em relevo. Guarda remédio, fone pequeno, grampos, moedinhas. 2,6 x 4,9 cm. Vem com argolinha de chaveiro em cima. Você escolhe a cor do corpo e a cor da tampa (podem ser iguais). Pode vir com pingente de franja pendurado junto da argolinha (+R$ 3); a cor do pingente é sortida. Você escolhe só as cores do porta-trecos.",
+      "desc": "Chaveiro porta-trecos em forma de cápsula, com tampa de rosca e o corpinho todo desenhado com os bichinhos da floresta em relevo. Guarda remédio, fone pequeno, grampos, moedinhas. 2,6 x 4,9 cm. Vem com argolinha de chaveiro em cima. Você escolhe a cor do corpo, a cor da tampa e a cor do desenho da tampa. Pode vir com pingente de franja pendurado junto da argolinha (+R$ 3); a cor do pingente é sortida. Você escolhe só as cores do porta-trecos.",
       "preco": 20,
       "rotulosCores": [
         "Cor do corpo",
-        "Cor da tampa"
+        "Cor da tampa",
+        "Cor do desenho da tampa"
       ],
       "cores": [
         "Azul",
@@ -1642,7 +1643,12 @@
           "p": 23
         }
       ],
-      "mascara": true
+      "mascara": true,
+      "coresPadrao": {
+        "cor": 4,
+        "cor2": 7,
+        "cor3": 1
+      }
     },
     {
       "id": "pt-redondinho",
@@ -1651,7 +1657,7 @@
       "foto": "img/pt-redondinho-pe.jpg",
       "contem": true,
       "selo": "Novidade",
-      "desc": "Chaveiro porta-trecos redondinho com tampa de rosca cheia de La Ursinhas. O corpinho pode vir com personagens pernambucanos ou só com La Ursinhas, em relevo. 4,4 x 2,5 cm. Vem com argolinha de chaveiro em cima. Você escolhe a cor do corpo e a cor da tampa (podem ser iguais). Pode vir com pingente de franja pendurado junto da argolinha (+R$ 3); a cor do pingente é sortida. Você escolhe só as cores do porta-trecos.",
+      "desc": "Chaveiro porta-trecos redondinho com tampa de rosca cheia de La Ursinhas. O corpinho pode vir com personagens pernambucanos ou só com La Ursinhas, em relevo. 4,4 x 2,5 cm. Vem com argolinha de chaveiro em cima. Você escolhe a cor do corpo, a cor da tampa e a cor do desenho da tampa. Pode vir com pingente de franja pendurado junto da argolinha (+R$ 3); a cor do pingente é sortida. Você escolhe só as cores do porta-trecos.",
       "preco": 25,
       "rotuloModelos": "Desenho do corpo",
       "modelos": [
@@ -1664,7 +1670,8 @@
       ],
       "rotulosCores": [
         "Cor do corpo",
-        "Cor da tampa"
+        "Cor da tampa",
+        "Cor das La Ursinhas da tampa"
       ],
       "cores": [
         "Azul",
@@ -1686,7 +1693,12 @@
           "p": 28
         }
       ],
-      "mascara": true
+      "mascara": true,
+      "coresPadrao": {
+        "cor": 0,
+        "cor2": 1,
+        "cor3": 2
+      }
     },
     {
       "id": "pt-flor",
@@ -1695,11 +1707,12 @@
       "foto": "img/pt-flor-literatura.jpg",
       "contem": true,
       "selo": "Novidade",
-      "desc": "Chaveiro porta-trecos com a tampa de rosca em forma de flor e o corpinho desenhado com livros e cantinhos de leitura em relevo. 5,5 x 3,1 cm. Vem com argolinha de chaveiro em cima. Você escolhe a cor do corpo e a cor da tampa (podem ser iguais). Pode vir com pingente de franja pendurado junto da argolinha (+R$ 3); a cor do pingente é sortida. Você escolhe só as cores do porta-trecos.",
+      "desc": "Chaveiro porta-trecos com a tampa de rosca em forma de flor e o corpinho desenhado com livros e cantinhos de leitura em relevo. 5,5 x 3,1 cm. Vem com argolinha de chaveiro em cima. Você escolhe a cor do corpo, a cor da tampa e a cor do desenho da tampa. Pode vir com pingente de franja pendurado junto da argolinha (+R$ 3); a cor do pingente é sortida. Você escolhe só as cores do porta-trecos.",
       "preco": 30,
       "rotulosCores": [
         "Cor do corpo",
-        "Cor da tampa"
+        "Cor da tampa",
+        "Cor da flor da tampa"
       ],
       "cores": [
         "Azul",
@@ -1721,7 +1734,12 @@
           "p": 33
         }
       ],
-      "mascara": true
+      "mascara": true,
+      "coresPadrao": {
+        "cor": 6,
+        "cor2": 3,
+        "cor3": 1
+      }
     },
     {
       "id": "mp-religiosos",
