@@ -679,9 +679,10 @@ let PRODUTOS = [
    desc:'Personagem com clipe na cabeça para prender fotos e recadinhos, numa base de encaixe.',
    opcoes:[{n:'Porta-recados', p:12},{n:'Porta-recados + 5 clipes', p:18},{n:'Porta-recados + 10 clipes', p:22},{n:'Porta-recados + prendedor de caneta', p:18}],
    modelos:PERSONAGENS},
-  {id:'prendedor', cores:["Azul", "Amarelo", "Preto", "Branco", "Verde silk", "Rosé silk", "Rosa claro", "Marrom"], cat:'Mesa', nome:'Prendedor de caneta', foto:'img/prendedor.jpg', contem:true,
-   desc:'Prende a caneta na capa do caderno. Fininho, com personagem pernambucano.',
-   opcoes:[{n:'1 prendedor', p:8},{n:'3 prendedores', p:20}], modelos:PERSONAGENS},
+  {id:'prendedor', cores:["Azul", "Amarelo", "Preto", "Branco", "Verde silk", "Rosé silk", "Rosa claro", "Marrom"], cat:'Mesa', nome:'Prendedor de caneta', foto:'img/prendedor.jpg', contem:true, selo:'Novidade',
+   desc:'Prende a caneta na capa do caderno. O personagem pernambucano vem riscado em relevo fininho na lateral do grampo, como nos nossos marca-páginas, e o anel segura a caneta. Peça inteira numa cor só, à sua escolha.',
+   opcoes:[{n:'1 prendedor', p:8},{n:'3 prendedores', p:20}], modelos:PERSONAGENS,
+   fotosModelos:["img/prendedor.jpg", "img/prendedor/la_ursa.jpg", "img/prendedor/sombrinha.jpg", "img/prendedor/boneco.jpg", "img/prendedor/galo.jpg", "img/prendedor/caboclo.jpg", "img/prendedor/alfaia.jpg", "img/prendedor/mandacaru.jpg", "img/prendedor/coroa.jpg", "img/prendedor/caranguejo.jpg", "img/prendedor/estandarte.jpg"]},
   {id:'tag-nome', cores:["Azul", "Amarelo", "Preto", "Branco", "Verde silk", "Rosé silk", "Rosa claro", "Marrom"], cat:'Tags com nome', nome:'Tag com nome: chaveiro ou lápis', foto:'img/tag-nome.jpg', contem:true, selo:'Novidade', desc:'Para identificar as coisas da criança: chaveiro para pendurar na bolsa ou na mochila, ou a tag que encaixa ao longo do lápis. O nome vai em relevo, com coraçãozinho ou com a flor da nossa marca. Escreva o nome na observação do pedido. A partir de 10 tags (pode misturar chaveiro, lápis e mala) cada uma sai por R$ 7,50, e o desconto entra sozinho na sacola.', opcoes:[{n:'Chaveiro para bolsa ou mochila', p:15},{n:'Tag para encaixar no lápis', p:15}], modelos:['Coraçãozinho','Flor da nossa marca']},
   {id:'tag-mala', cores:["Azul", "Amarelo", "Preto", "Branco", "Verde silk", "Rosé silk", "Rosa claro", "Marrom"], cat:'Tags com nome', nome:'Tag de mala ou bolsa com nome', foto:'img/tag-mala.jpg', contem:true, selo:'Novidade', desc:'Tag maior, com o seu nome e um contato em relevo, para pendurar na mala, na bolsa ou na mochila. Escreva o nome e o contato na observação do pedido. A partir de 10 tags (pode misturar chaveiro, lápis e mala) cada uma sai por R$ 7,50, e o desconto entra sozinho na sacola.', preco:15, modelos:['Flor da nossa marca','Coraçãozinho']},
   {id:'regua', cores:["Azul", "Amarelo", "Preto", "Branco", "Verde silk", "Rosé silk", "Rosa claro", "Marrom"], cat:'Réguas', nome:'Régua de 15 cm com nome', foto:'img/regua.jpg', contem:true, selo:'Novidade',
@@ -841,7 +842,7 @@ function fotoBase(p) {
   const m = $('mod-' + p.id), f = p.fotosModelos ? (p.fotosModelos[m ? +m.value : 0] || p.foto) : p.foto;
   return comFranja(p) && /^img\/[^/]+$/.test(f) ? f.replace('img/', 'img/franja/') : f;
 }
-function fotoInicial(p) { const f = fotoBase(p); return p.cores && p.cores[0] === 'Azul' && !SEM_TINGIR.includes(p.id) && !p.mascara && /^img\/((franja|reguas)\/)?[^/]+$/.test(f) ? f.replace(/\/([^/]+)$/, '/azul/$1') : f; }
+function fotoInicial(p) { const f = fotoBase(p); return p.cores && p.cores[0] === 'Azul' && !SEM_TINGIR.includes(p.id) && !p.mascara && /^img\/((franja|reguas|prendedor)\/)?[^/]+$/.test(f) ? f.replace(/\/([^/]+)$/, '/azul/$1') : f; }
 const fotoOriginal = {};
 /* marca-páginas de 10 cm: 2 cores (base + desenho). São os que têm a opção de pingente de franja */
 function duasCores(p) { return !!(p.cores && p.opcoes && p.opcoes.some(o => /^Com pingente/.test(o.n))); }

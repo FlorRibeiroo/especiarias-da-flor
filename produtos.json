@@ -82,7 +82,7 @@
       "nome": "Prendedor de caneta",
       "foto": "img/prendedor.jpg",
       "contem": true,
-      "desc": "Prende a caneta na capa do caderno. Fininho, com personagem pernambucano.",
+      "desc": "Prende a caneta na capa do caderno. O personagem pernambucano vem riscado em relevo fininho na lateral do grampo, como nos nossos marca-páginas, e o anel segura a caneta. Peça inteira numa cor só, à sua escolha.",
       "opcoes": [
         {
           "n": "1 prendedor",
@@ -116,6 +116,20 @@
         "Rosé silk",
         "Rosa claro",
         "Marrom"
+      ],
+      "selo": "Novidade",
+      "fotosModelos": [
+        "img/prendedor.jpg",
+        "img/prendedor/la_ursa.jpg",
+        "img/prendedor/sombrinha.jpg",
+        "img/prendedor/boneco.jpg",
+        "img/prendedor/galo.jpg",
+        "img/prendedor/caboclo.jpg",
+        "img/prendedor/alfaia.jpg",
+        "img/prendedor/mandacaru.jpg",
+        "img/prendedor/coroa.jpg",
+        "img/prendedor/caranguejo.jpg",
+        "img/prendedor/estandarte.jpg"
       ]
     },
     {
