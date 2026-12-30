@@ -1617,7 +1617,7 @@
       "contem": true,
       "selo": "Novidade",
       "desc": "Chaveiro porta-trecos em forma de cápsula, com tampa de rosca e o corpinho todo desenhado com os bichinhos da floresta em relevo. Guarda remédio, fone pequeno, grampos, moedinhas. 2,6 x 4,9 cm. Vem com argolinha de chaveiro em cima. Você escolhe a cor do corpo e a cor da tampa (podem ser iguais). Pode vir com pingente de franja pendurado junto da argolinha (+R$ 3); a cor do pingente é sortida. Você escolhe só as cores do porta-trecos. A foto mostra um exemplo de cores.",
-      "preco": 15,
+      "preco": 20,
       "rotulosCores": [
         "Cor do corpo",
         "Cor da tampa"
@@ -1635,11 +1635,11 @@
       "opcoes": [
         {
           "n": "Sem pingente",
-          "p": 15
+          "p": 20
         },
         {
           "n": "Com pingente de franja",
-          "p": 18
+          "p": 23
         }
       ]
     },
@@ -1651,7 +1651,7 @@
       "contem": true,
       "selo": "Novidade",
       "desc": "Chaveiro porta-trecos redondinho com tampa de rosca cheia de La Ursinhas. O corpinho pode vir com personagens pernambucanos ou só com La Ursinhas, em relevo. 4,4 x 2,5 cm. Vem com argolinha de chaveiro em cima. Você escolhe a cor do corpo e a cor da tampa (podem ser iguais). Pode vir com pingente de franja pendurado junto da argolinha (+R$ 3); a cor do pingente é sortida. Você escolhe só as cores do porta-trecos. A foto mostra um exemplo de cores.",
-      "preco": 18,
+      "preco": 25,
       "rotuloModelos": "Desenho do corpo",
       "modelos": [
         "Personagens pernambucanos",
@@ -1678,11 +1678,11 @@
       "opcoes": [
         {
           "n": "Sem pingente",
-          "p": 18
+          "p": 25
         },
         {
           "n": "Com pingente de franja",
-          "p": 21
+          "p": 28
         }
       ]
     },
@@ -1694,7 +1694,7 @@
       "contem": true,
       "selo": "Novidade",
       "desc": "Chaveiro porta-trecos com a tampa de rosca em forma de flor e o corpinho desenhado com livros e cantinhos de leitura em relevo. 5,5 x 3,1 cm. Vem com argolinha de chaveiro em cima. Você escolhe a cor do corpo e a cor da tampa (podem ser iguais). Pode vir com pingente de franja pendurado junto da argolinha (+R$ 3); a cor do pingente é sortida. Você escolhe só as cores do porta-trecos. A foto mostra um exemplo de cores.",
-      "preco": 20,
+      "preco": 30,
       "rotulosCores": [
         "Cor do corpo",
         "Cor da tampa"
@@ -1712,11 +1712,11 @@
       "opcoes": [
         {
           "n": "Sem pingente",
-          "p": 20
+          "p": 30
         },
         {
           "n": "Com pingente de franja",
-          "p": 23
+          "p": 33
         }
       ]
     },
