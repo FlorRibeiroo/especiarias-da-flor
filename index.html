@@ -685,9 +685,10 @@ let PRODUTOS = [
   {id:'tag-nome', cores:["Azul", "Amarelo", "Preto", "Branco", "Verde silk", "Rosé silk", "Rosa claro", "Marrom"], cat:'Tags com nome', nome:'Tag com nome: chaveiro ou lápis', foto:'img/tag-nome.jpg', contem:true, selo:'Novidade', desc:'Para identificar as coisas da criança: chaveiro para pendurar na bolsa ou na mochila, ou a tag que encaixa ao longo do lápis. O nome vai em relevo, com coraçãozinho ou com a flor da nossa marca. Escreva o nome na observação do pedido. A partir de 10 tags (pode misturar chaveiro, lápis e mala) cada uma sai por R$ 7,50, e o desconto entra sozinho na sacola.', opcoes:[{n:'Chaveiro para bolsa ou mochila', p:15},{n:'Tag para encaixar no lápis', p:15}], modelos:['Coraçãozinho','Flor da nossa marca']},
   {id:'tag-mala', cores:["Azul", "Amarelo", "Preto", "Branco", "Verde silk", "Rosé silk", "Rosa claro", "Marrom"], cat:'Tags com nome', nome:'Tag de mala ou bolsa com nome', foto:'img/tag-mala.jpg', contem:true, selo:'Novidade', desc:'Tag maior, com o seu nome e um contato em relevo, para pendurar na mala, na bolsa ou na mochila. Escreva o nome e o contato na observação do pedido. A partir de 10 tags (pode misturar chaveiro, lápis e mala) cada uma sai por R$ 7,50, e o desconto entra sozinho na sacola.', preco:15, modelos:['Flor da nossa marca','Coraçãozinho']},
   {id:'regua', cores:["Azul", "Amarelo", "Preto", "Branco", "Verde silk", "Rosé silk", "Rosa claro", "Marrom"], cat:'Réguas', nome:'Régua de 15 cm com nome', foto:'img/regua.jpg', contem:true, selo:'Novidade',
-   desc:'Régua com o seu nome em relevo e um personagem pernambucano. Escreva o nome na observação do pedido.',
+   desc:'Régua com o seu nome em relevo e o desenho que você escolher: personagens pernambucanos, a flor da nossa marca, desenhos autorais e espaciais. Escreva o nome na observação do pedido.',
    preco:15,
-   modelos:['La Ursa','Sombrinha de frevo','Galo da Madrugada','Caranguejo','Mandacaru']},
+   modelos:["La Ursa", "Sombrinha de frevo", "Boneco de Olinda", "Galo da Madrugada", "Caboclo de lança", "Alfaia de maracatu", "Mandacaru", "Coroa de maracatu", "Caranguejo", "Estandarte", "Flor da nossa marca", "Coração Sankofa", "Livro apaixonado", "Gatinho leitor", "Coruja sábia", "Girassol", "Lua e estrelas", "Foguete", "Planeta", "Cometa", "Satélite"],
+   fotosModelos:["img/reguas/la_ursa.jpg", "img/reguas/sombrinha_de_frevo.jpg", "img/reguas/boneco_de_olinda.jpg", "img/reguas/galo_da_madrugada.jpg", "img/reguas/caboclo_de_lanca.jpg", "img/reguas/alfaia_de_maracatu.jpg", "img/reguas/mandacaru.jpg", "img/reguas/coroa_de_maracatu.jpg", "img/reguas/caranguejo.jpg", "img/reguas/estandarte.jpg", "img/reguas/flor_da_nossa_marca.jpg", "img/reguas/coracao_sankofa.jpg", "img/reguas/livro_apaixonado.jpg", "img/reguas/gatinho_leitor.jpg", "img/reguas/coruja_sabia.jpg", "img/reguas/girassol.jpg", "img/reguas/lua_e_estrelas.jpg", "img/reguas/foguete.jpg", "img/reguas/planeta.jpg", "img/reguas/cometa.jpg", "img/reguas/satelite.jpg"]},
   {id:'apoio-livro', cores:["Azul", "Amarelo", "Preto", "Branco", "Verde silk", "Rosé silk", "Rosa claro", "Marrom"], cat:'Estante', nome:'Apoio de livro personalizado', foto:'img/apoio-livro.jpg', contem:true, selo:'Novidade',
    desc:'Apoio de estante em L com o seu nome em relevo. Preço por unidade: para segurar os dois lados da fileira, peça 2. Escreva o nome na observação.', preco:20,
    modelos:['Gatinho','Sombrinha de frevo','Flor','Arco com nome']},
@@ -785,7 +786,7 @@ function desenharGrade() {
     const v = precoDe(p, 0);
     return tit + `<article class="prod">
       ${p.selo ? `<span class="selo">${esc(p.selo)}</span>` : ''}
-      <div class="foto${p.contem ? ' contem' : ''}"><img id="foto-${p.id}" src="${esc(p.fotosModelos && p.fotosModelos[0] ? p.fotosModelos[0] : fotoInicial(p))}" alt="${esc(p.nome)}" loading="lazy"></div>
+      <div class="foto${p.contem ? ' contem' : ''}"><img id="foto-${p.id}" src="${esc(fotoInicial(p))}" alt="${esc(p.nome)}" loading="lazy"></div>
       <div class="info">
         <h3>${esc(p.nome)}</h3>
         <p>${esc(p.desc)}</p>
@@ -816,8 +817,11 @@ const SEM_TINGIR = ['mp-gatinho'];
 /* a foto abre na 1ª cor (azul); a versão rosa em img/ é só a base que o site recolore */
 /* com pingente de franja: a foto troca pela versão desenhada com o furinho e a franja (img/franja/) */
 function comFranja(p) { const s = $('op-' + p.id); return !!(p.opcoes && s && /^Com pingente/.test(p.opcoes[+s.value].n)); }
-function fotoBase(p) { return comFranja(p) && /^img\/[^/]+$/.test(p.foto) ? p.foto.replace('img/', 'img/franja/') : p.foto; }
-function fotoInicial(p) { const f = fotoBase(p); return p.cores && p.cores[0] === 'Azul' && !SEM_TINGIR.includes(p.id) && /^img\/(franja\/)?[^/]+$/.test(f) ? f.replace(/^img\/(franja\/)?/, 'img/$1azul/') : f; }
+function fotoBase(p) {
+  const m = $('mod-' + p.id), f = p.fotosModelos ? (p.fotosModelos[m ? +m.value : 0] || p.foto) : p.foto;
+  return comFranja(p) && /^img\/[^/]+$/.test(f) ? f.replace('img/', 'img/franja/') : f;
+}
+function fotoInicial(p) { const f = fotoBase(p); return p.cores && p.cores[0] === 'Azul' && !SEM_TINGIR.includes(p.id) && /^img\/((franja|reguas)\/)?[^/]+$/.test(f) ? f.replace(/\/([^/]+)$/, '/azul/$1') : f; }
 const fotoOriginal = {};
 /* marca-páginas de 10 cm: 2 cores (base + desenho). São os que têm a opção de pingente de franja */
 function duasCores(p) { return !!(p.cores && p.opcoes && p.opcoes.some(o => /^Com pingente/.test(o.n))); }
@@ -882,7 +886,9 @@ $('grade').addEventListener('change', e => {
 $('grade').addEventListener('change', e => {
   const m = e.target.id && e.target.id.match(/^mod-(.+)$/); if (!m) return;
   const p = PRODUTOS.find(x => x.id === m[1]); const img = $('foto-' + m[1]);
-  if (p && p.fotosModelos && img) img.src = p.fotosModelos[+e.target.value] || p.foto;
+  if (!p || !p.fotosModelos || !img) return;
+  const c = $('cor-' + p.id);
+  if (p.cores && c && !SEM_TINGIR.includes(p.id)) tingir(p, ...coresDe(p)); else img.src = fotoInicial(p);
 });
 $('grade').addEventListener('click', e => {
   const t = e.target;
