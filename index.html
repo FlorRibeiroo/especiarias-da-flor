@@ -276,6 +276,15 @@ nav a,.loja-layout .filtros button{flex:none}
 .paleta{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}.bolinha{width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,.55);cursor:pointer;padding:0;box-shadow:0 0 0 1px rgba(0,0,0,.25)}.bolinha.ativa{outline:3px solid #f7b7cf;outline-offset:2px}
 .sub-cat{grid-column:1/-1;margin:18px 0 -4px;font-family:'Fraunces',serif;font-size:22px;color:var(--anil);border-bottom:2px solid #E3E8FA;padding-bottom:6px}
 .sub-cat:first-child{margin-top:0}
+.colecoes{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-bottom:6px}
+.colecoes-tit{grid-column:1/-1;margin:0;font-family:'Fraunces',serif;font-size:22px;color:var(--anil)}
+.colecoes button{display:flex;align-items:center;gap:10px;text-align:left;background:#fff;border:2px solid #E3E8FA;border-radius:16px;padding:8px 10px;min-height:64px;color:var(--tinta);cursor:pointer}
+.colecoes button img{width:48px;height:48px;object-fit:cover;border-radius:10px;flex:none;background:var(--ceu)}
+.colecoes button b{display:block;font-size:15px;line-height:1.2}
+.colecoes button small{display:block;font-size:12.5px;opacity:.75;line-height:1.3}
+.colecoes button[aria-pressed=true]{border-color:var(--anil);background:linear-gradient(120deg,var(--anil),var(--azul));color:#fff}
+.colecoes button[aria-pressed=true] small{opacity:.9}
+@media (max-width:640px){.colecoes{grid-template-columns:1fr 1fr;gap:8px}.colecoes button{min-height:58px;gap:8px;padding:8px}.colecoes button img{width:36px;height:36px}.colecoes button b{font-size:14px;overflow-wrap:anywhere}}
 /* espaçamento e larguras iguais em todas as seções */
 section{padding:64px 0}
 .titulo{display:block;margin-bottom:32px}
@@ -790,6 +799,8 @@ const aba = c => c.startsWith('Marca-páginas') ? 'Marca-páginas' : c;
 const SUBTITULO = {'Marca-páginas com pingente':'Com pingente de franja · 10 cm','Marca-páginas pernambucanos':'Pernambucanos · 10 cm','Marca-páginas autorais':'Autorais · 10 cm','Marca-páginas espaciais':'Espaciais · 10 cm','Marca-páginas medievais':'Medievais marítimos · papiro · 15 cm','Marca-páginas egípcios':'Egípcios · obelisco ou cartucho · 15 cm','Marca-páginas':'Clipe e kits'};
 let cats = [...new Set(ordenarCats(PRODUTOS.map(p => p.cat)).map(aba))];
 let filtro = cats[0];
+let colecao = null;
+const COLECAO = {'Marca-páginas com pingente':['Com pingente','10 cm'],'Marca-páginas pernambucanos':['Pernambucanos','10 cm'],'Marca-páginas autorais':['Autorais','10 cm'],'Marca-páginas espaciais':['Espaciais','10 cm'],'Marca-páginas medievais':['Medievais marítimos','15 cm'],'Marca-páginas egípcios':['Egípcios','15 cm'],'Marca-páginas':['Gatinho e religiosos','clipe']};
 function desenharFiltros() {
   $('filtros').innerHTML = cats.map(c => `<button type="button" data-cat="${esc(c)}" aria-pressed="${c === filtro}">${esc(c)} <small>${PRODUTOS.filter(p => aba(p.cat) === c).length}</small></button>`).join('');
 }
@@ -798,9 +809,20 @@ function precoDe(p, iop) {
   return p.preco ?? null;
 }
 function desenharGrade() {
-  const lista = PRODUTOS.filter(p => aba(p.cat) === filtro).sort((a, b) => ((ORDEM_CATS.indexOf(a.cat) + 1) || 99) - ((ORDEM_CATS.indexOf(b.cat) + 1) || 99));
+  let lista = PRODUTOS.filter(p => aba(p.cat) === filtro).sort((a, b) => ((ORDEM_CATS.indexOf(a.cat) + 1) || 99) - ((ORDEM_CATS.indexOf(b.cat) + 1) || 99));
+  /* marca-páginas: um botão por coleção; mostra só os modelos da coleção escolhida */
+  let topo = '';
+  if (filtro === 'Marca-páginas') {
+    const cols = ordenarCats(lista.map(p => p.cat));
+    if (!cols.includes(colecao)) colecao = cols[0];
+    topo = `<h3 class="colecoes-tit">Escolha a coleção</h3><div class="colecoes" role="group" aria-label="Coleções de marca-páginas">${cols.map(c => {
+      const ps = lista.filter(p => p.cat === c), [nome, det] = (COLECAO[c] || [c, '']);
+      return `<button type="button" data-colecao="${esc(c)}" aria-pressed="${c === colecao}"><img src="${esc(fotoInicial(ps[0]))}" alt="" loading="lazy"><span><b>${esc(nome)}</b><small>${esc(det)}${det ? ' · ' : ''}${ps.length} ${ps.length > 1 ? 'opções' : 'opção'}</small></span></button>`;
+    }).join('')}</div><h3 class="sub-cat">${esc(SUBTITULO[colecao] || colecao)}</h3>`;
+    lista = lista.filter(p => p.cat === colecao);
+  }
   const subs = new Set(lista.map(p => p.cat)).size > 1;
-  $('grade').innerHTML = lista.map((p, i) => {
+  $('grade').innerHTML = topo + lista.map((p, i) => {
     const tit = subs && (i === 0 || lista[i - 1].cat !== p.cat) ? `<h3 class="sub-cat">${esc(SUBTITULO[p.cat] || p.cat)}</h3>` : '';
     const sel = (lab, k, arr, d = 0) => `<label class="campo">${lab}<select id="${k}-${p.id}">${arr.map((o, i) => `<option value="${i}"${i === d ? ' selected' : ''}>${esc(o.n ? o.n + ' · ' + brl(o.p) : o)}</option>`).join('')}</select></label>`;
     const v = precoDe(p, 0);
@@ -828,6 +850,11 @@ function desenharGrade() {
   for (const k in fotoOriginal) delete fotoOriginal[k];
   if (typeof tingirTodos === 'function') setTimeout(tingirTodos, 0);
 }
+$('grade').addEventListener('click', e => {
+  const b = e.target.closest('button[data-colecao]'); if (!b) return;
+  colecao = b.dataset.colecao; desenharGrade();
+  const t = document.querySelector('#grade .sub-cat'); if (t) t.scrollIntoView({behavior: 'smooth', block: 'start'});
+});
 $('filtros').addEventListener('click', e => {
   const b = e.target.closest('button[data-cat]'); if (!b) return;
   filtro = b.dataset.cat; desenharFiltros(); desenharGrade();
