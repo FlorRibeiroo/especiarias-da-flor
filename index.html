@@ -272,6 +272,7 @@ aside .cab{background:linear-gradient(90deg,var(--noite),var(--anil))}
 aside{background:var(--ceu)}
 .fundo{background:rgba(11,18,51,.55)}
 nav a,.loja-layout .filtros button{flex:none}
+.paleta{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}.bolinha{width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,.55);cursor:pointer;padding:0;box-shadow:0 0 0 1px rgba(0,0,0,.25)}.bolinha.ativa{outline:3px solid #f7b7cf;outline-offset:2px}
 .sub-cat{grid-column:1/-1;margin:18px 0 -4px;font-family:'Fraunces',serif;font-size:22px;color:var(--anil);border-bottom:2px solid #E3E8FA;padding-bottom:6px}
 .sub-cat:first-child{margin-top:0}
 /* espaçamento e larguras iguais em todas as seções */
@@ -791,6 +792,7 @@ function desenharGrade() {
         ${p.opcoes ? sel('Opção', 'op', p.opcoes) : ''}
         ${p.modelos ? sel('Modelo', 'mod', p.modelos) : ''}
         ${p.cores ? sel('Cor', 'cor', p.cores) : ''}
+        ${p.cores && p.cores.length > 2 ? `<div class="paleta" role="group" aria-label="Cores disponíveis">${p.cores.map((c, i) => `<button type="button" class="bolinha${i === 0 ? ' ativa' : ''}" data-paleta="${p.id}" data-i="${i}" title="${esc(c)}" aria-label="${esc(c)}" style="background:rgb(${(COR_HEX[c] || [200,200,200]).join(',')})"></button>`).join('')}</div>` : ''}
         <div class="linha-qtd">
           <div class="qtd"><button type="button" data-menos="${p.id}" aria-label="Menos">−</button><span id="q-${p.id}">1</span><button type="button" data-mais="${p.id}" aria-label="Mais">+</button></div>
           <button type="button" class="add" data-add="${p.id}">Pôr na sacola</button>
@@ -837,8 +839,14 @@ function tingir(p, nomeCor) {
 function tingirTodos() {
   PRODUTOS.filter(p => aba(p.cat) === filtro && p.cores).forEach(p => { const s = $('cor-' + p.id); if (s) tingir(p, p.cores[+s.value]); });
 }
+$('grade').addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('[data-paleta]'); if (!b) return;
+  const s = $('cor-' + b.dataset.paleta); if (!s) return;
+  s.value = b.dataset.i; s.dispatchEvent(new Event('change', {bubbles: true}));
+});
 $('grade').addEventListener('change', e => {
   const m = e.target.id && e.target.id.match(/^cor-(.+)$/); if (!m) return;
+  document.querySelectorAll('[data-paleta="' + m[1] + '"]').forEach(x => x.classList.toggle('ativa', x.dataset.i === e.target.value));
   const p = PRODUTOS.find(x => x.id === m[1]); if (p && p.cores) tingir(p, p.cores[+e.target.value]);
 });
 /* foto muda conforme o modelo escolhido */
