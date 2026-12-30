@@ -784,7 +784,7 @@ function desenharGrade() {
     const v = precoDe(p, 0);
     return tit + `<article class="prod">
       ${p.selo ? `<span class="selo">${esc(p.selo)}</span>` : ''}
-      <div class="foto${p.contem ? ' contem' : ''}"><img id="foto-${p.id}" src="${esc(p.fotosModelos && p.fotosModelos[0] ? p.fotosModelos[0] : p.foto)}" alt="${esc(p.nome)}" loading="lazy"></div>
+      <div class="foto${p.contem ? ' contem' : ''}"><img id="foto-${p.id}" src="${esc(p.fotosModelos && p.fotosModelos[0] ? p.fotosModelos[0] : fotoInicial(p))}" alt="${esc(p.nome)}" loading="lazy"></div>
       <div class="info">
         <h3>${esc(p.nome)}</h3>
         <p>${esc(p.desc)}</p>
@@ -810,11 +810,13 @@ $('filtros').addEventListener('click', e => {
 /* a foto muda para a cor escolhida (só nos desenhos 3D) */
 const COR_HEX = {'Azul':[47,95,208],'Amarelo':[242,194,48],'Preto':[45,45,48],'Branco':[245,245,245],'Verde silk':[52,160,100],'Rosé silk':[226,150,160],'Rosa claro':[247,183,207],'Marrom':[122,74,42]};
 const SEM_TINGIR = ['mp-gatinho'];
+/* a foto abre na 1ª cor (azul); a versão rosa em img/ é só a base que o site recolore */
+function fotoInicial(p) { return p.cores && p.cores[0] === 'Azul' && !SEM_TINGIR.includes(p.id) && /^img\/[^/]+$/.test(p.foto) ? p.foto.replace('img/', 'img/azul/') : p.foto; }
 const fotoOriginal = {};
 function tingir(p, nomeCor) {
   const img = $('foto-' + p.id); const alvo = COR_HEX[nomeCor];
   if (!img || !alvo || SEM_TINGIR.includes(p.id)) return;
-  const src = fotoOriginal[p.id] || (fotoOriginal[p.id] = img.getAttribute('src'));
+  const src = fotoOriginal[p.id] || (fotoOriginal[p.id] = p.foto);
   const base = new Image();
   base.onload = () => {
     try {
@@ -866,7 +868,7 @@ $('grade').addEventListener('click', e => {
     const g = k => $(k + '-' + p.id);
     const iop = g('op') ? +g('op').value : 0;
     const det = [p.opcoes ? p.opcoes[iop].n : '', p.modelos ? p.modelos[+g('mod').value] : '', p.cores ? p.cores[+g('cor').value] : ''].filter(Boolean).join(' · ');
-    adicionar({chave: p.id + '|' + det, nome: p.nome, det, preco: precoDe(p, iop), foto: p.foto, qtd: +$('q-' + p.id).textContent});
+    adicionar({chave: p.id + '|' + det, nome: p.nome, det, preco: precoDe(p, iop), foto: fotoInicial(p), qtd: +$('q-' + p.id).textContent});
     t.textContent = 'Na sacola ✓'; t.classList.add('ok');
     setTimeout(() => { t.textContent = 'Pôr na sacola'; t.classList.remove('ok'); }, 1400);
   }
