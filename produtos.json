@@ -258,7 +258,7 @@
       "foto": "img/mp10-pingente.jpg",
       "contem": true,
       "selo": "Novo",
-      "desc": "Qualquer um dos marca-páginas de 10 cm, com um pingente de franja preso no furinho do topo. Você escolhe o desenho e a cor da peça; a cor do pingente a gente combina pelo WhatsApp, conforme o que tiver disponível. Nas fotos, peças reais.",
+      "desc": "Qualquer um dos marca-páginas de 10 cm, com um pingente de franja preso no furinho do topo. Você escolhe o desenho e a cor da peça. A cor do pingente é sortida, conforme o que tivermos na hora. Nas fotos, peças reais.",
       "preco": 10,
       "modelos": [
         "La Ursa",
@@ -303,7 +303,7 @@
       "foto": "img/kit10-pernambucanos.jpg",
       "contem": true,
       "selo": "Kit: de R$ 45 por R$ 40",
-      "desc": "Kit com os 9 marca-páginas de 10 cm pernambucanos, todos na cor que você escolher. Separados seriam R$ 45,00; no kit saem por R$ 40,00 (R$ 5 de desconto).",
+      "desc": "Kit com os 9 marca-páginas de 10 cm pernambucanos, todos na cor que você escolher. Separados seriam R$ 45,00; no kit saem por R$ 40,00 (R$ 5 de desconto). Com pingente de franja em todos: R$ 85,00 (de R$ 90,00); a cor dos pingentes é sortida.",
       "preco": 40,
       "cores": [
         "Azul",
@@ -315,7 +315,17 @@
         "Rosa claro",
         "Marrom"
       ],
-      "visivel": true
+      "visivel": true,
+      "opcoes": [
+        {
+          "n": "Sem pingente",
+          "p": 40
+        },
+        {
+          "n": "Com pingente de franja",
+          "p": 85
+        }
+      ]
     },
     {
       "id": "mp10-la-ursa",
@@ -323,7 +333,7 @@
       "nome": "Marca-página La Ursa",
       "foto": "img/mp10-la-ursa.jpg",
       "contem": true,
-      "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo em sombrinha de frevo. Uma cor só, à sua escolha.",
+      "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo em sombrinha de frevo. Uma cor só, à sua escolha. Pode vir com pingente de franja (+R$ 5); a cor do pingente é sortida.",
       "preco": 5,
       "visivel": true,
       "cores": [
@@ -335,6 +345,16 @@
         "Rosé silk",
         "Rosa claro",
         "Marrom"
+      ],
+      "opcoes": [
+        {
+          "n": "Sem pingente",
+          "p": 5
+        },
+        {
+          "n": "Com pingente de franja",
+          "p": 10
+        }
       ]
     },
     {
@@ -343,7 +363,7 @@
       "nome": "Marca-página Sombrinha de frevo",
       "foto": "img/mp10-sombrinha.jpg",
       "contem": true,
-      "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo em sombrinha de frevo. Uma cor só, à sua escolha.",
+      "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo em sombrinha de frevo. Uma cor só, à sua escolha. Pode vir com pingente de franja (+R$ 5); a cor do pingente é sortida.",
       "preco": 5,
       "visivel": true,
       "cores": [
@@ -355,6 +375,16 @@
         "Rosé silk",
         "Rosa claro",
         "Marrom"
+      ],
+      "opcoes": [
+        {
+          "n": "Sem pingente",
+          "p": 5
+        },
+        {
+          "n": "Com pingente de franja",
+          "p": 10
+        }
       ]
     },
     {
@@ -363,7 +393,7 @@
       "nome": "Marca-página Galo da Madrugada",
       "foto": "img/mp10-galo.jpg",
       "contem": true,
-      "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo em sombrinha de frevo. Uma cor só, à sua escolha.",
+      "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo em sombrinha de frevo. Uma cor só, à sua escolha. Pode vir com pingente de franja (+R$ 5); a cor do pingente é sortida.",
       "preco": 5,
       "visivel": true,
       "cores": [
@@ -375,6 +405,16 @@
         "Rosé silk",
         "Rosa claro",
         "Marrom"
+      ],
+      "opcoes": [
+        {
+          "n": "Sem pingente",
+          "p": 5
+        },
+        {
+          "n": "Com pingente de franja",
+          "p": 10
+        }
       ]
     },
     {
@@ -383,7 +423,7 @@
       "nome": "Marca-página Caranguejo",
       "foto": "img/mp10-caranguejo.jpg",
       "contem": true,
-      "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo em sombrinha de frevo. Uma cor só, à sua escolha.",
+      "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo em sombrinha de frevo. Uma cor só, à sua escolha. Pode vir com pingente de franja (+R$ 5); a cor do pingente é sortida.",
       "preco": 5,
       "visivel": true,
       "cores": [
@@ -395,6 +435,16 @@
         "Rosé silk",
         "Rosa claro",
         "Marrom"
+      ],
+      "opcoes": [
+        {
+          "n": "Sem pingente",
+          "p": 5
+        },
+        {
+          "n": "Com pingente de franja",
+          "p": 10
+        }
       ]
     },
     {
@@ -403,7 +453,7 @@
       "nome": "Marca-página Boneco de Olinda",
       "foto": "img/mp10-boneco.jpg",
       "contem": true,
-      "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo em sombrinha de frevo. Uma cor só, à sua escolha.",
+      "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo em sombrinha de frevo. Uma cor só, à sua escolha. Pode vir com pingente de franja (+R$ 5); a cor do pingente é sortida.",
       "preco": 5,
       "visivel": true,
       "cores": [
@@ -415,6 +465,16 @@
         "Rosé silk",
         "Rosa claro",
         "Marrom"
+      ],
+      "opcoes": [
+        {
+          "n": "Sem pingente",
+          "p": 5
+        },
+        {
+          "n": "Com pingente de franja",
+          "p": 10
+        }
       ]
     },
     {
@@ -423,7 +483,7 @@
       "nome": "Marca-página Mandacaru",
       "foto": "img/mp10-mandacaru.jpg",
       "contem": true,
-      "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo em sombrinha de frevo. Uma cor só, à sua escolha.",
+      "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo em sombrinha de frevo. Uma cor só, à sua escolha. Pode vir com pingente de franja (+R$ 5); a cor do pingente é sortida.",
       "preco": 5,
       "visivel": true,
       "cores": [
@@ -435,6 +495,16 @@
         "Rosé silk",
         "Rosa claro",
         "Marrom"
+      ],
+      "opcoes": [
+        {
+          "n": "Sem pingente",
+          "p": 5
+        },
+        {
+          "n": "Com pingente de franja",
+          "p": 10
+        }
       ]
     },
     {
@@ -443,7 +513,7 @@
       "nome": "Marca-página Alfaia de maracatu",
       "foto": "img/mp10-alfaia.jpg",
       "contem": true,
-      "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo em sombrinha de frevo. Uma cor só, à sua escolha.",
+      "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo em sombrinha de frevo. Uma cor só, à sua escolha. Pode vir com pingente de franja (+R$ 5); a cor do pingente é sortida.",
       "preco": 5,
       "visivel": true,
       "cores": [
@@ -455,6 +525,16 @@
         "Rosé silk",
         "Rosa claro",
         "Marrom"
+      ],
+      "opcoes": [
+        {
+          "n": "Sem pingente",
+          "p": 5
+        },
+        {
+          "n": "Com pingente de franja",
+          "p": 10
+        }
       ]
     },
     {
@@ -463,7 +543,7 @@
       "nome": "Marca-página Coroa de maracatu",
       "foto": "img/mp10-coroa.jpg",
       "contem": true,
-      "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo em sombrinha de frevo. Uma cor só, à sua escolha.",
+      "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo em sombrinha de frevo. Uma cor só, à sua escolha. Pode vir com pingente de franja (+R$ 5); a cor do pingente é sortida.",
       "preco": 5,
       "visivel": true,
       "cores": [
@@ -475,6 +555,16 @@
         "Rosé silk",
         "Rosa claro",
         "Marrom"
+      ],
+      "opcoes": [
+        {
+          "n": "Sem pingente",
+          "p": 5
+        },
+        {
+          "n": "Com pingente de franja",
+          "p": 10
+        }
       ]
     },
     {
@@ -483,7 +573,7 @@
       "nome": "Marca-página sombrinha de frevo (autoral)",
       "foto": "img/autoral-sombrinha.jpg",
       "contem": true,
-      "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Desenho autoral da sombrinha. Uma cor só, à sua escolha.",
+      "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Desenho autoral da sombrinha. Uma cor só, à sua escolha. Pode vir com pingente de franja (+R$ 5); a cor do pingente é sortida.",
       "preco": 5,
       "visivel": true,
       "cores": [
@@ -495,6 +585,16 @@
         "Rosé silk",
         "Rosa claro",
         "Marrom"
+      ],
+      "opcoes": [
+        {
+          "n": "Sem pingente",
+          "p": 5
+        },
+        {
+          "n": "Com pingente de franja",
+          "p": 10
+        }
       ]
     },
     {
@@ -504,7 +604,7 @@
       "foto": "img/kit10-autorais.jpg",
       "contem": true,
       "selo": "Kit: de R$ 45 por R$ 40",
-      "desc": "Kit com os 9 marca-páginas de 10 cm autorais, todos na cor que você escolher. Separados seriam R$ 45,00; no kit saem por R$ 40,00 (R$ 5 de desconto).",
+      "desc": "Kit com os 9 marca-páginas de 10 cm autorais, todos na cor que você escolher. Separados seriam R$ 45,00; no kit saem por R$ 40,00 (R$ 5 de desconto). Com pingente de franja em todos: R$ 85,00 (de R$ 90,00); a cor dos pingentes é sortida.",
       "preco": 40,
       "cores": [
         "Azul",
@@ -516,7 +616,17 @@
         "Rosa claro",
         "Marrom"
       ],
-      "visivel": true
+      "visivel": true,
+      "opcoes": [
+        {
+          "n": "Sem pingente",
+          "p": 40
+        },
+        {
+          "n": "Com pingente de franja",
+          "p": 85
+        }
+      ]
     },
     {
       "id": "aut-sankofa",
@@ -524,7 +634,7 @@
       "nome": "Marca-página Coração Sankofa",
       "foto": "img/autoral-sankofa.jpg",
       "contem": true,
-      "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo em sombrinha de frevo. Uma cor só, à sua escolha.",
+      "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo em sombrinha de frevo. Uma cor só, à sua escolha. Pode vir com pingente de franja (+R$ 5); a cor do pingente é sortida.",
       "preco": 5,
       "visivel": true,
       "cores": [
@@ -536,6 +646,16 @@
         "Rosé silk",
         "Rosa claro",
         "Marrom"
+      ],
+      "opcoes": [
+        {
+          "n": "Sem pingente",
+          "p": 5
+        },
+        {
+          "n": "Com pingente de franja",
+          "p": 10
+        }
       ]
     },
     {
@@ -544,7 +664,7 @@
       "nome": "Marca-página Livro apaixonado",
       "foto": "img/autoral-livro.jpg",
       "contem": true,
-      "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo em sombrinha de frevo. Uma cor só, à sua escolha.",
+      "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo em sombrinha de frevo. Uma cor só, à sua escolha. Pode vir com pingente de franja (+R$ 5); a cor do pingente é sortida.",
       "preco": 5,
       "visivel": true,
       "cores": [
@@ -556,6 +676,16 @@
         "Rosé silk",
         "Rosa claro",
         "Marrom"
+      ],
+      "opcoes": [
+        {
+          "n": "Sem pingente",
+          "p": 5
+        },
+        {
+          "n": "Com pingente de franja",
+          "p": 10
+        }
       ]
     },
     {
@@ -564,7 +694,7 @@
       "nome": "Marca-página Gatinho leitor",
       "foto": "img/autoral-gatinho.jpg",
       "contem": true,
-      "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo em sombrinha de frevo. Uma cor só, à sua escolha.",
+      "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo em sombrinha de frevo. Uma cor só, à sua escolha. Pode vir com pingente de franja (+R$ 5); a cor do pingente é sortida.",
       "preco": 5,
       "visivel": true,
       "cores": [
@@ -576,6 +706,16 @@
         "Rosé silk",
         "Rosa claro",
         "Marrom"
+      ],
+      "opcoes": [
+        {
+          "n": "Sem pingente",
+          "p": 5
+        },
+        {
+          "n": "Com pingente de franja",
+          "p": 10
+        }
       ]
     },
     {
@@ -584,7 +724,7 @@
       "nome": "Marca-página Coruja sábia",
       "foto": "img/autoral-coruja.jpg",
       "contem": true,
-      "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo em sombrinha de frevo. Uma cor só, à sua escolha.",
+      "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo em sombrinha de frevo. Uma cor só, à sua escolha. Pode vir com pingente de franja (+R$ 5); a cor do pingente é sortida.",
       "preco": 5,
       "visivel": true,
       "cores": [
@@ -596,6 +736,16 @@
         "Rosé silk",
         "Rosa claro",
         "Marrom"
+      ],
+      "opcoes": [
+        {
+          "n": "Sem pingente",
+          "p": 5
+        },
+        {
+          "n": "Com pingente de franja",
+          "p": 10
+        }
       ]
     },
     {
@@ -604,7 +754,7 @@
       "nome": "Marca-página Girassol",
       "foto": "img/autoral-girassol.jpg",
       "contem": true,
-      "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo em sombrinha de frevo. Uma cor só, à sua escolha.",
+      "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo em sombrinha de frevo. Uma cor só, à sua escolha. Pode vir com pingente de franja (+R$ 5); a cor do pingente é sortida.",
       "preco": 5,
       "visivel": true,
       "cores": [
@@ -616,6 +766,16 @@
         "Rosé silk",
         "Rosa claro",
         "Marrom"
+      ],
+      "opcoes": [
+        {
+          "n": "Sem pingente",
+          "p": 5
+        },
+        {
+          "n": "Com pingente de franja",
+          "p": 10
+        }
       ]
     },
     {
@@ -624,7 +784,7 @@
       "nome": "Marca-página Lua e estrelas",
       "foto": "img/autoral-lua.jpg",
       "contem": true,
-      "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo em sombrinha de frevo. Uma cor só, à sua escolha.",
+      "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo em sombrinha de frevo. Uma cor só, à sua escolha. Pode vir com pingente de franja (+R$ 5); a cor do pingente é sortida.",
       "preco": 5,
       "visivel": true,
       "cores": [
@@ -636,6 +796,16 @@
         "Rosé silk",
         "Rosa claro",
         "Marrom"
+      ],
+      "opcoes": [
+        {
+          "n": "Sem pingente",
+          "p": 5
+        },
+        {
+          "n": "Com pingente de franja",
+          "p": 10
+        }
       ]
     },
     {
@@ -644,7 +814,7 @@
       "nome": "Marca-página Sinos de Natal",
       "foto": "img/autoral-sinos.jpg",
       "contem": true,
-      "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo em sombrinha de frevo. Uma cor só, à sua escolha.",
+      "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo em sombrinha de frevo. Uma cor só, à sua escolha. Pode vir com pingente de franja (+R$ 5); a cor do pingente é sortida.",
       "preco": 5,
       "visivel": true,
       "cores": [
@@ -656,6 +826,16 @@
         "Rosé silk",
         "Rosa claro",
         "Marrom"
+      ],
+      "opcoes": [
+        {
+          "n": "Sem pingente",
+          "p": 5
+        },
+        {
+          "n": "Com pingente de franja",
+          "p": 10
+        }
       ]
     },
     {
@@ -664,7 +844,7 @@
       "nome": "Marca-página Bengala de Natal",
       "foto": "img/autoral-bengala.jpg",
       "contem": true,
-      "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo em sombrinha de frevo. Uma cor só, à sua escolha.",
+      "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo em sombrinha de frevo. Uma cor só, à sua escolha. Pode vir com pingente de franja (+R$ 5); a cor do pingente é sortida.",
       "preco": 5,
       "visivel": true,
       "cores": [
@@ -676,6 +856,16 @@
         "Rosé silk",
         "Rosa claro",
         "Marrom"
+      ],
+      "opcoes": [
+        {
+          "n": "Sem pingente",
+          "p": 5
+        },
+        {
+          "n": "Com pingente de franja",
+          "p": 10
+        }
       ]
     },
     {
@@ -684,7 +874,7 @@
       "nome": "Marca-página Inicial no coração",
       "foto": "img/autoral-inicial.jpg",
       "contem": true,
-      "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo em sombrinha de frevo. Escreva a letra na observação do pedido. Uma cor só, à sua escolha.",
+      "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo em sombrinha de frevo. Escreva a letra na observação do pedido. Uma cor só, à sua escolha. Pode vir com pingente de franja (+R$ 5); a cor do pingente é sortida.",
       "preco": 5,
       "visivel": true,
       "cores": [
@@ -696,6 +886,16 @@
         "Rosé silk",
         "Rosa claro",
         "Marrom"
+      ],
+      "opcoes": [
+        {
+          "n": "Sem pingente",
+          "p": 5
+        },
+        {
+          "n": "Com pingente de franja",
+          "p": 10
+        }
       ]
     },
     {
@@ -705,7 +905,7 @@
       "foto": "img/kit10-espaciais.jpg",
       "contem": true,
       "selo": "Kit: de R$ 25 por R$ 20",
-      "desc": "Kit com os 5 marca-páginas de 10 cm espaciais, todos na cor que você escolher. Separados seriam R$ 25,00; no kit saem por R$ 20,00 (R$ 5 de desconto).",
+      "desc": "Kit com os 5 marca-páginas de 10 cm espaciais, todos na cor que você escolher. Separados seriam R$ 25,00; no kit saem por R$ 20,00 (R$ 5 de desconto). Com pingente de franja em todos: R$ 45,00 (de R$ 50,00); a cor dos pingentes é sortida.",
       "preco": 20,
       "cores": [
         "Azul",
@@ -717,7 +917,17 @@
         "Rosa claro",
         "Marrom"
       ],
-      "visivel": true
+      "visivel": true,
+      "opcoes": [
+        {
+          "n": "Sem pingente",
+          "p": 20
+        },
+        {
+          "n": "Com pingente de franja",
+          "p": 45
+        }
+      ]
     },
     {
       "id": "esp-lua",
@@ -725,7 +935,7 @@
       "nome": "Marca-página Lua",
       "foto": "img/espacial10-lua.jpg",
       "contem": true,
-      "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo com céu estrelado. Uma cor só, à sua escolha.",
+      "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo com céu estrelado. Uma cor só, à sua escolha. Pode vir com pingente de franja (+R$ 5); a cor do pingente é sortida.",
       "preco": 5,
       "visivel": true,
       "cores": [
@@ -737,6 +947,16 @@
         "Rosé silk",
         "Rosa claro",
         "Marrom"
+      ],
+      "opcoes": [
+        {
+          "n": "Sem pingente",
+          "p": 5
+        },
+        {
+          "n": "Com pingente de franja",
+          "p": 10
+        }
       ]
     },
     {
@@ -745,7 +965,7 @@
       "nome": "Marca-página Cometa",
       "foto": "img/espacial10-cometa.jpg",
       "contem": true,
-      "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo com céu estrelado. Uma cor só, à sua escolha.",
+      "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo com céu estrelado. Uma cor só, à sua escolha. Pode vir com pingente de franja (+R$ 5); a cor do pingente é sortida.",
       "preco": 5,
       "visivel": true,
       "cores": [
@@ -757,6 +977,16 @@
         "Rosé silk",
         "Rosa claro",
         "Marrom"
+      ],
+      "opcoes": [
+        {
+          "n": "Sem pingente",
+          "p": 5
+        },
+        {
+          "n": "Com pingente de franja",
+          "p": 10
+        }
       ]
     },
     {
@@ -765,7 +995,7 @@
       "nome": "Marca-página Satélite",
       "foto": "img/espacial10-satelite.jpg",
       "contem": true,
-      "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo com céu estrelado. Uma cor só, à sua escolha.",
+      "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo com céu estrelado. Uma cor só, à sua escolha. Pode vir com pingente de franja (+R$ 5); a cor do pingente é sortida.",
       "preco": 5,
       "visivel": true,
       "cores": [
@@ -777,6 +1007,16 @@
         "Rosé silk",
         "Rosa claro",
         "Marrom"
+      ],
+      "opcoes": [
+        {
+          "n": "Sem pingente",
+          "p": 5
+        },
+        {
+          "n": "Com pingente de franja",
+          "p": 10
+        }
       ]
     },
     {
@@ -785,7 +1025,7 @@
       "nome": "Marca-página Foguete",
       "foto": "img/espacial10-foguete.jpg",
       "contem": true,
-      "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo com céu estrelado. Uma cor só, à sua escolha.",
+      "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo com céu estrelado. Uma cor só, à sua escolha. Pode vir com pingente de franja (+R$ 5); a cor do pingente é sortida.",
       "preco": 5,
       "visivel": true,
       "cores": [
@@ -797,6 +1037,16 @@
         "Rosé silk",
         "Rosa claro",
         "Marrom"
+      ],
+      "opcoes": [
+        {
+          "n": "Sem pingente",
+          "p": 5
+        },
+        {
+          "n": "Com pingente de franja",
+          "p": 10
+        }
       ]
     },
     {
@@ -805,7 +1055,7 @@
       "nome": "Marca-página Planeta",
       "foto": "img/espacial10-planeta.jpg",
       "contem": true,
-      "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo com céu estrelado. Uma cor só, à sua escolha.",
+      "desc": "Marca-página de 10 cm numa peça só, firme: o topo fica para fora do livro, o clipe prende na página e o desenho fica para dentro. Topo com céu estrelado. Uma cor só, à sua escolha. Pode vir com pingente de franja (+R$ 5); a cor do pingente é sortida.",
       "preco": 5,
       "visivel": true,
       "cores": [
@@ -817,6 +1067,16 @@
         "Rosé silk",
         "Rosa claro",
         "Marrom"
+      ],
+      "opcoes": [
+        {
+          "n": "Sem pingente",
+          "p": 5
+        },
+        {
+          "n": "Com pingente de franja",
+          "p": 10
+        }
       ]
     },
     {
