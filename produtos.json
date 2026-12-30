@@ -1074,6 +1074,238 @@
       ]
     },
     {
+      "id": "med-caravela",
+      "cat": "Marca-páginas medievais",
+      "nome": "Marca-página medieval Caravela",
+      "foto": "img/medieval-caravela.jpg",
+      "contem": true,
+      "desc": "Marca-página de 15 cm em forma de papiro medieval, com rolinhos em cima e embaixo e bordas onduladas, da coleção marítima. Uma barrinha alta encosta no topo das páginas: a parte de cima, com a miniatura do desenho, fica para fora do livro, e a moldura de manuscrito com o desenho grande fica dentro. 4,9 x 15 cm. Duas cores: você escolhe a cor da base e a cor do desenho (podem ser iguais). Pode vir com pingente de franja (+R$ 3); a cor do pingente é sortida. Você escolhe só as cores do marca-página.",
+      "preco": 12,
+      "cores": [
+        "Azul",
+        "Amarelo",
+        "Preto",
+        "Branco",
+        "Verde silk",
+        "Rosé silk",
+        "Rosa claro",
+        "Marrom"
+      ],
+      "opcoes": [
+        {
+          "n": "Sem pingente",
+          "p": 12
+        },
+        {
+          "n": "Com pingente de franja",
+          "p": 15
+        }
+      ]
+    },
+    {
+      "id": "med-rosa-dos-ventos",
+      "cat": "Marca-páginas medievais",
+      "nome": "Marca-página medieval Rosa dos ventos",
+      "foto": "img/medieval-rosa-dos-ventos.jpg",
+      "contem": true,
+      "desc": "Marca-página de 15 cm em forma de papiro medieval, com rolinhos em cima e embaixo e bordas onduladas, da coleção marítima. Uma barrinha alta encosta no topo das páginas: a parte de cima, com a miniatura do desenho, fica para fora do livro, e a moldura de manuscrito com o desenho grande fica dentro. 4,9 x 15 cm. Duas cores: você escolhe a cor da base e a cor do desenho (podem ser iguais). Pode vir com pingente de franja (+R$ 3); a cor do pingente é sortida. Você escolhe só as cores do marca-página.",
+      "preco": 12,
+      "cores": [
+        "Azul",
+        "Amarelo",
+        "Preto",
+        "Branco",
+        "Verde silk",
+        "Rosé silk",
+        "Rosa claro",
+        "Marrom"
+      ],
+      "opcoes": [
+        {
+          "n": "Sem pingente",
+          "p": 12
+        },
+        {
+          "n": "Com pingente de franja",
+          "p": 15
+        }
+      ]
+    },
+    {
+      "id": "med-ancora",
+      "cat": "Marca-páginas medievais",
+      "nome": "Marca-página medieval Âncora",
+      "foto": "img/medieval-ancora.jpg",
+      "contem": true,
+      "desc": "Marca-página de 15 cm em forma de papiro medieval, com rolinhos em cima e embaixo e bordas onduladas, da coleção marítima. Uma barrinha alta encosta no topo das páginas: a parte de cima, com a miniatura do desenho, fica para fora do livro, e a moldura de manuscrito com o desenho grande fica dentro. 4,9 x 15 cm. Duas cores: você escolhe a cor da base e a cor do desenho (podem ser iguais). Pode vir com pingente de franja (+R$ 3); a cor do pingente é sortida. Você escolhe só as cores do marca-página.",
+      "preco": 12,
+      "cores": [
+        "Azul",
+        "Amarelo",
+        "Preto",
+        "Branco",
+        "Verde silk",
+        "Rosé silk",
+        "Rosa claro",
+        "Marrom"
+      ],
+      "opcoes": [
+        {
+          "n": "Sem pingente",
+          "p": 12
+        },
+        {
+          "n": "Com pingente de franja",
+          "p": 15
+        }
+      ]
+    },
+    {
+      "id": "med-polvo",
+      "cat": "Marca-páginas medievais",
+      "nome": "Marca-página medieval Polvo",
+      "foto": "img/medieval-polvo.jpg",
+      "contem": true,
+      "desc": "Marca-página de 15 cm em forma de papiro medieval, com rolinhos em cima e embaixo e bordas onduladas, da coleção marítima. Uma barrinha alta encosta no topo das páginas: a parte de cima, com a miniatura do desenho, fica para fora do livro, e a moldura de manuscrito com o desenho grande fica dentro. 4,9 x 15 cm. Duas cores: você escolhe a cor da base e a cor do desenho (podem ser iguais). Pode vir com pingente de franja (+R$ 3); a cor do pingente é sortida. Você escolhe só as cores do marca-página.",
+      "preco": 12,
+      "cores": [
+        "Azul",
+        "Amarelo",
+        "Preto",
+        "Branco",
+        "Verde silk",
+        "Rosé silk",
+        "Rosa claro",
+        "Marrom"
+      ],
+      "opcoes": [
+        {
+          "n": "Sem pingente",
+          "p": 12
+        },
+        {
+          "n": "Com pingente de franja",
+          "p": 15
+        }
+      ]
+    },
+    {
+      "id": "med-serpente-marinha",
+      "cat": "Marca-páginas medievais",
+      "nome": "Marca-página medieval Serpente marinha",
+      "foto": "img/medieval-serpente-marinha.jpg",
+      "contem": true,
+      "desc": "Marca-página de 15 cm em forma de papiro medieval, com rolinhos em cima e embaixo e bordas onduladas, da coleção marítima. Uma barrinha alta encosta no topo das páginas: a parte de cima, com a miniatura do desenho, fica para fora do livro, e a moldura de manuscrito com o desenho grande fica dentro. 4,9 x 15 cm. Duas cores: você escolhe a cor da base e a cor do desenho (podem ser iguais). Pode vir com pingente de franja (+R$ 3); a cor do pingente é sortida. Você escolhe só as cores do marca-página.",
+      "preco": 12,
+      "cores": [
+        "Azul",
+        "Amarelo",
+        "Preto",
+        "Branco",
+        "Verde silk",
+        "Rosé silk",
+        "Rosa claro",
+        "Marrom"
+      ],
+      "opcoes": [
+        {
+          "n": "Sem pingente",
+          "p": 12
+        },
+        {
+          "n": "Com pingente de franja",
+          "p": 15
+        }
+      ]
+    },
+    {
+      "id": "med-baleia",
+      "cat": "Marca-páginas medievais",
+      "nome": "Marca-página medieval Baleia",
+      "foto": "img/medieval-baleia.jpg",
+      "contem": true,
+      "desc": "Marca-página de 15 cm em forma de papiro medieval, com rolinhos em cima e embaixo e bordas onduladas, da coleção marítima. Uma barrinha alta encosta no topo das páginas: a parte de cima, com a miniatura do desenho, fica para fora do livro, e a moldura de manuscrito com o desenho grande fica dentro. 4,9 x 15 cm. Duas cores: você escolhe a cor da base e a cor do desenho (podem ser iguais). Pode vir com pingente de franja (+R$ 3); a cor do pingente é sortida. Você escolhe só as cores do marca-página.",
+      "preco": 12,
+      "cores": [
+        "Azul",
+        "Amarelo",
+        "Preto",
+        "Branco",
+        "Verde silk",
+        "Rosé silk",
+        "Rosa claro",
+        "Marrom"
+      ],
+      "opcoes": [
+        {
+          "n": "Sem pingente",
+          "p": 12
+        },
+        {
+          "n": "Com pingente de franja",
+          "p": 15
+        }
+      ]
+    },
+    {
+      "id": "med-farol",
+      "cat": "Marca-páginas medievais",
+      "nome": "Marca-página medieval Farol",
+      "foto": "img/medieval-farol.jpg",
+      "contem": true,
+      "desc": "Marca-página de 15 cm em forma de papiro medieval, com rolinhos em cima e embaixo e bordas onduladas, da coleção marítima. Uma barrinha alta encosta no topo das páginas: a parte de cima, com a miniatura do desenho, fica para fora do livro, e a moldura de manuscrito com o desenho grande fica dentro. 4,9 x 15 cm. Duas cores: você escolhe a cor da base e a cor do desenho (podem ser iguais). Pode vir com pingente de franja (+R$ 3); a cor do pingente é sortida. Você escolhe só as cores do marca-página.",
+      "preco": 12,
+      "cores": [
+        "Azul",
+        "Amarelo",
+        "Preto",
+        "Branco",
+        "Verde silk",
+        "Rosé silk",
+        "Rosa claro",
+        "Marrom"
+      ],
+      "opcoes": [
+        {
+          "n": "Sem pingente",
+          "p": 12
+        },
+        {
+          "n": "Com pingente de franja",
+          "p": 15
+        }
+      ]
+    },
+    {
+      "id": "med-cavalo-marinho",
+      "cat": "Marca-páginas medievais",
+      "nome": "Marca-página medieval Cavalo-marinho",
+      "foto": "img/medieval-cavalo-marinho.jpg",
+      "contem": true,
+      "desc": "Marca-página de 15 cm em forma de papiro medieval, com rolinhos em cima e embaixo e bordas onduladas, da coleção marítima. Uma barrinha alta encosta no topo das páginas: a parte de cima, com a miniatura do desenho, fica para fora do livro, e a moldura de manuscrito com o desenho grande fica dentro. 4,9 x 15 cm. Duas cores: você escolhe a cor da base e a cor do desenho (podem ser iguais). Pode vir com pingente de franja (+R$ 3); a cor do pingente é sortida. Você escolhe só as cores do marca-página.",
+      "preco": 12,
+      "cores": [
+        "Azul",
+        "Amarelo",
+        "Preto",
+        "Branco",
+        "Verde silk",
+        "Rosé silk",
+        "Rosa claro",
+        "Marrom"
+      ],
+      "opcoes": [
+        {
+          "n": "Sem pingente",
+          "p": 12
+        },
+        {
+          "n": "Com pingente de franja",
+          "p": 15
+        }
+      ]
+    },
+    {
       "id": "mp-religiosos",
       "cat": "Marca-páginas",
       "nome": "Marca-páginas religiosos",
