@@ -247,17 +247,17 @@
     {
       "id": "apoio-livro",
       "cat": "Estante",
-      "nome": "Apoio de livro personalizado",
+      "nome": "Apoio de livro com desenho",
       "foto": "img/apoio-livro.jpg",
       "contem": true,
       "selo": "Novidade",
-      "desc": "Apoio de estante em L com o seu nome em relevo. Preço por unidade: para segurar os dois lados da fileira, peça 2. Escreva o nome na observação.",
+      "desc": "Apoio de estante em L com a silhueta recortada e um desenho em relevo na frente. Preço por unidade: para segurar os dois lados da fileira, peça 2.",
       "preco": 20,
       "modelos": [
-        "Gatinho",
-        "Sombrinha de frevo",
-        "Flor",
-        "Arco com nome"
+        "Gatinho com livro",
+        "Sombrinha com La Ursa",
+        "Flor com a flor da nossa marca",
+        "Arco com lua e estrelas"
       ],
       "visivel": true,
       "cores": [
